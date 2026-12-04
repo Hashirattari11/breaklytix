@@ -749,7 +749,7 @@ export default function LandingPage() {
                 Never let a broken API catch you <span className="lp-serif" style={{ color: "#c8f542" }}>off guard</span>.
               </h1>
               <p style={{ fontSize: 18, lineHeight: 1.7, color: "rgba(255,255,255,0.68)", margin: "0 0 30px", maxWidth: 540 }}>
-                Paste a public GitHub repo and see which third-party APIs it uses — and whether any official provider notice may affect it. No account needed.
+                Breaklytix is API change monitoring for the code you ship: see which third-party APIs a public GitHub repo uses, then track provider changelogs for breaking changes. No account needed.
               </p>
               <InstantScanBox />
               <div className="lp-hero-cta" style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start", marginTop: 22 }}>

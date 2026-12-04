@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL, pageOpenGraph } from "@/lib/site";
 import SeoLandingPage from "@/components/SeoLandingPage";
 
+const SEO_TITLE = "API Change Monitoring for Your Codebase";
+const SEO_DESCRIPTION = "API change monitoring that tracks 44 provider changelogs and maps breaking changes to the exact files in your GitHub repositories.";
+
 export const metadata: Metadata = {
-  title: "API Change Monitoring for Your Codebase",
-  description:
-    "Breaklytix monitors API changelogs and maps every change to the files and lines that use the affected endpoint.",
+  title: SEO_TITLE,
+  description: SEO_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/api-change-monitoring` },
   robots: { index: true, follow: true },
   openGraph: pageOpenGraph("/api-change-monitoring"),
@@ -38,6 +40,20 @@ const sections = [
       "Third-party APIs change on their own schedule. A renamed field, a removed endpoint or a new authentication requirement can break an integration silently. API change monitoring gives your team time to react before users see the failure.",
     ],
   },
+  {
+    heading: "What a useful API change alert contains",
+    paragraphs: [
+      "An actionable alert names the provider and the exact published change, links the official changelog entry, and lists the repositories, files and lines where your code calls the affected endpoint. It also carries a confidence rating so you can tell a concrete match from a loose provider-name overlap.",
+      "That is the difference between a changelog digest and code-level monitoring. To see how alerts are created and delivered, read how the alert lifecycle works.",
+    ],
+    bullets: [
+      "Provider, change type and official source link",
+      "Detected API usage mapped to file and line",
+      "Confidence rating for triage",
+    ],
+    relatedHref: "/docs/alerts",
+    relatedLabel: "how alerts are created and delivered",
+  },
 ];
 
 const faqs = [
@@ -63,8 +79,8 @@ export default function Page() {
   return (
     <SeoLandingPage
       path="/api-change-monitoring"
-      title="API Change Monitoring for Your Codebase"
-      description="Breaklytix monitors third-party API changelogs and maps every change to the files and lines in your repositories. Catch breaking API changes before they reach production."
+      title={SEO_TITLE}
+      description={SEO_DESCRIPTION}
       h1="API Change Monitoring"
       intro="Breaklytix watches the changelogs of the third-party APIs your code depends on and tells you, file by file, when a published change may affect your integration. Stop learning about breaking API changes from production errors."
       sections={sections}

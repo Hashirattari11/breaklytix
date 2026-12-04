@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DOC_SECTIONS, docsBySection, DOCS } from "@/lib/docs";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
 import { LogoMark } from "@/components/Logo";
@@ -53,6 +54,15 @@ export default function DocsPage() {
             </div>
           </section>
         ))}
+
+        <section style={{ marginTop: 40 }}>
+          <h2 className="h2" style={{ fontSize: 20, marginBottom: 10 }}>From the engineering blog</h2>
+          <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 8, fontSize: 14.5, lineHeight: 1.6 }}>
+            <li><Link href="/blog/reading-api-changelogs" style={{ color: "var(--accent-text, #4d7c0f)" }}>How to read an API changelog without missing impact</Link></li>
+            <li><Link href="/blog/deprecation-vs-breaking-change" style={{ color: "var(--accent-text, #4d7c0f)" }}>API deprecation vs breaking change: what to watch and when to act</Link></li>
+            <li><Link href="/blog/find-code-affected-by-api-change" style={{ color: "var(--accent-text, #4d7c0f)" }}>How to find the code affected by an API change</Link></li>
+          </ul>
+        </section>
 
         <p className="p" style={{ textAlign: "center", color: "var(--muted-strong, #55555f)", fontSize: 13, marginTop: 40 }}>
           {DOCS.length} articles covering every feature of Breaklytix.

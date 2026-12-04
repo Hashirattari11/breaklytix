@@ -82,8 +82,16 @@ if (robots.status !== 200) {
   if (!robots.text.includes(`Sitemap: ${SITE}/sitemap.xml`)) {
     fail("robots.txt is missing the sitemap directive");
   }
+  if (!robots.text.includes("Allow: /")) {
+    fail("robots.txt must allow crawling so Googlebot can see the noindex signal");
+  }
+  // Policy (Phase 1 SEO audit): private routes are excluded with noindex meta,
+  // NOT robots.txt disallow. A disallow hides the noindex and recreates the
+  // stale "Blocked by robots.txt" report in Search Console.
   for (const path of ["/dashboard", "/admin", "/auth", "/legal-acceptance"]) {
-    if (!robots.text.includes(path)) fail(`robots.txt does not disallow ${path}`);
+    if (new RegExp(`Disallow:\\s*${path}`, "i").test(robots.text)) {
+      fail(`robots.txt must not disallow ${path} (use noindex instead)`);
+    }
   }
 }
 

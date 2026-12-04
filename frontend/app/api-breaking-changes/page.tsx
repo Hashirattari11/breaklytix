@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
 import SeoLandingPage from "@/components/SeoLandingPage";
 
+const SEO_TITLE = "API Breaking Changes: Detect Them Before Production";
+const SEO_DESCRIPTION = "Detect API breaking changes from official provider changelogs and see the exact files and lines in your code that need review.";
+
 export const metadata: Metadata = {
-  title: "API Breaking Changes: Detect Them Early",
-  description:
-    "Breaklytix detects API breaking changes published by your providers and maps each one to the exact files that call the endpoint.",
+  title: SEO_TITLE,
+  description: SEO_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/api-breaking-changes` },
   robots: { index: true, follow: true },
   openGraph: pageOpenGraph("/api-breaking-changes"),
@@ -38,6 +40,20 @@ const sections = [
       "Because alerts arrive while the change is still a release note, your team can update the affected code, run tests and ship a fix before the provider removes or alters the behaviour.",
     ],
   },
+  {
+    heading: "Six categories of breaking change",
+    paragraphs: [
+      "Most breaking API changes fall into a small set of patterns: a removed or renamed endpoint, a changed request or response field, a new required parameter, an authentication change, a version deprecation that reaches removal, or a rate-limit change.",
+      "Breaklytix classifies published changelog entries into these kinds of change and matches them against the API usage detected in your repositories. For the full taxonomy, see what counts as a breaking API change.",
+    ],
+    bullets: [
+      "Removed or renamed endpoints",
+      "Changed request / response fields and new required parameters",
+      "Authentication, version and rate-limit changes",
+    ],
+    relatedHref: "/docs/breaking-api-changes",
+    relatedLabel: "what counts as a breaking API change",
+  },
 ];
 
 const faqs = [
@@ -63,8 +79,8 @@ export default function Page() {
   return (
     <SeoLandingPage
       path="/api-breaking-changes"
-      title="API Breaking Changes: Detect Them Before Production"
-      description="Breaklytix detects API breaking changes published by your providers and maps each one to the exact files and lines in your code that use the affected endpoint."
+      title={SEO_TITLE}
+      description={SEO_DESCRIPTION}
       h1="API Breaking Changes"
       intro="Breaklytix detects API breaking changes the moment a provider publishes them and maps each one to the exact files and lines in your code that use the affected endpoint. Find out before production does."
       sections={sections}

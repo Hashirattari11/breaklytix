@@ -139,6 +139,45 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      // Defense-in-depth for private routes: the authoritative exclusion is the
+      // root layout's `robots: noindex,nofollow` meta tag. This header repeats it
+      // at the HTTP layer. robots.txt deliberately still allows crawling so
+      // Googlebot can SEE the noindex signal (see app/robots.ts).
+      // Patterns are exact private prefixes — no public marketing/docs path
+      // matches them. /scan/{id} share pages use noindex,follow in their own
+      // metadata, so the header mirrors that instead of forcing nofollow.
+      {
+        source: "/login",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/auth/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/dashboard/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/admin/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/legal-acceptance",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/checkout",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/authorize/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/scan/:id",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
       // Public, non-personalised pages. The root layout sets
       // `dynamic = "force-dynamic"` (required so dashboard routes never
       // prerender a tree that reads useSearchParams), which makes Next emit

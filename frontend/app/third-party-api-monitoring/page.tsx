@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
 import SeoLandingPage from "@/components/SeoLandingPage";
 
+const SEO_TITLE = "Third-Party API Monitoring for Your Code";
+const SEO_DESCRIPTION = "Monitor the third-party APIs your repositories depend on: detect API usage in code and alert on breaking changes from provider changelogs.";
+
 export const metadata: Metadata = {
-  title: "Third-Party API Monitoring for Your Code",
-  description:
-    "Breaklytix monitors third-party APIs your repos depend on, scanning code for usage and alerting on breaking changes.",
+  title: SEO_TITLE,
+  description: SEO_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/third-party-api-monitoring` },
   robots: { index: true, follow: true },
   openGraph: pageOpenGraph("/third-party-api-monitoring"),
@@ -38,6 +40,20 @@ const sections = [
       "Most teams do not have a complete list of the third-party APIs their code calls. Breaklytix builds that list by scanning imports, packages, endpoint strings and environment variable names, so you always know what your application depends on.",
     ],
   },
+  {
+    heading: "From provider changelog to your code",
+    paragraphs: [
+      "Third-party API monitoring works in two passes. First a repository scan builds an inventory of the providers, SDKs and endpoints your code actually calls. Then official changelogs are fetched daily, classified and matched against that inventory.",
+      "Only a concrete overlap raises an alert, with the repository, file and line attached. To understand the fetch and classification pipeline, read how provider coverage and detection work.",
+    ],
+    bullets: [
+      "Inventory of providers used in your code",
+      "Daily fetch of official provider changelogs",
+      "Alerts only on concrete code overlap",
+    ],
+    relatedHref: "/docs/providers",
+    relatedLabel: "how provider coverage and detection work",
+  },
 ];
 
 const faqs = [
@@ -63,8 +79,8 @@ export default function Page() {
   return (
     <SeoLandingPage
       path="/third-party-api-monitoring"
-      title="Third-Party API Monitoring for Your Repositories"
-      description="Breaklytix monitors the third-party APIs your repositories depend on, scanning code for API usage and alerting you when a provider publishes a breaking change."
+      title={SEO_TITLE}
+      description={SEO_DESCRIPTION}
       h1="Third-Party API Monitoring"
       intro="Breaklytix monitors the third-party APIs your repositories depend on. It scans your code to find every provider you use and alerts you when a provider publishes a change that may affect your integration."
       sections={sections}

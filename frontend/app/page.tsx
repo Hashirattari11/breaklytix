@@ -4,10 +4,13 @@ import { SITE_URL, SITE_DESCRIPTION, pageOpenGraph } from "../lib/site";
 import { jsonLdHtml } from "../lib/jsonld";
 import { LANDING_FAQ } from "../lib/landing-faq";
 
+const PAGE_TITLE = "API Change Monitoring & Code Impact | Breaklytix";
+const PAGE_DESCRIPTION =
+  "API change monitoring that tracks 44 provider changelogs, detects breaking changes and maps them to the exact files in your GitHub repositories.";
+
 export const metadata: Metadata = {
-  title: "Breaklytix — Know What API Changes Will Break Your Code",
-  description:
-    "Breaklytix monitors third-party API provider changelogs, detects breaking changes, and maps their impact to the exact files in your GitHub repositories.",
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: SITE_URL + "/" },
   robots: { index: true, follow: true },
   // pageOpenGraph("/") supplies url + type + siteName, matching every other
@@ -16,8 +19,8 @@ export const metadata: Metadata = {
   // site name attached to the homepage share card.
   openGraph: {
     ...pageOpenGraph("/"),
-    title: "Breaklytix — Know What API Changes Will Break Your Code",
-    description: SITE_DESCRIPTION,
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
   },
 };
 

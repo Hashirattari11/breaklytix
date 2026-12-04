@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
 import { DOCS } from "@/lib/docs";
 import { DOC_SEO } from "@/lib/docs-seo";
+import { BLOG_ARTICLES, categories } from "@/lib/blog";
 
 /**
  * Single source of truth for `/sitemap.xml`.
@@ -77,6 +78,27 @@ function legalEntries(): SitemapEntry[] {
   }));
 }
 
+// Editorial pages use their REAL published/updated dates (never build time).
+// Category pages take the newest article date they contain.
+function blogEntries(): SitemapEntry[] {
+  const articles = BLOG_ARTICLES.map((a) => ({
+    url: `${SITE_URL}/blog/${a.slug}`,
+    lastModified: a.updatedAt,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+  const cats = categories().map((c) => ({
+    url: `${SITE_URL}/blog/category/${c.slug}`,
+    lastModified: BLOG_ARTICLES.filter((a) => a.category === c.slug).reduce(
+      (latest, a) => (a.updatedAt > latest ? a.updatedAt : latest),
+      BLOG_ARTICLES[0]?.updatedAt
+    ),
+    changeFrequency: "monthly" as const,
+    priority: 0.4,
+  }));
+  return [{ url: `${SITE_URL}/blog`, lastModified: BLOG_ARTICLES[0]?.updatedAt, changeFrequency: "weekly", priority: 0.7 }, ...cats, ...articles];
+}
+
 export function allEntries(): MetadataRoute.Sitemap {
-  return [...coreEntries(), ...docEntries(), ...legalEntries()];
+  return [...coreEntries(), ...docEntries(), ...legalEntries(), ...blogEntries()];
 }

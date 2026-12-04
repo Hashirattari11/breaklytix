@@ -237,6 +237,14 @@ export default function ProvidersPage() {
           ))}
         </dl>
 
+        <p style={{ fontSize: 14, lineHeight: 1.7, color: "var(--muted-strong, #55555f)", margin: "0 0 28px", maxWidth: 760 }}>
+          Want to know how a changelog entry becomes an alert?{" "}
+          <Link href="/docs/providers" style={{ color: "var(--accent-text, #4d7c0f)", fontWeight: 600 }}>
+            How provider coverage and detection work
+          </Link>{" "}
+          explains the daily fetch, classification and code matching pipeline.
+        </p>
+
         <nav aria-label="Provider categories" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 36 }}>
           {grouped.map((g) => (
             <a
@@ -290,8 +298,9 @@ export default function ProvidersPage() {
                           target="_blank"
                           rel="noopener noreferrer nofollow"
                           style={{ color: "var(--accent-text, #4f46e5)" }}
+                          aria-label={`${p.displayName} official changelog`}
                         >
-                          Official changelog ↗
+                          {p.displayName} official changelog ↗
                         </a>
                         {p.changelogConfig.releaseNotesUrl &&
                           p.changelogConfig.releaseNotesUrl !== p.changelogConfig.changelogUrl && (
@@ -300,8 +309,9 @@ export default function ProvidersPage() {
                               target="_blank"
                               rel="noopener noreferrer nofollow"
                               style={{ color: "var(--muted-strong, #55555f)" }}
+                              aria-label={`${p.displayName} release notes`}
                             >
-                              Release notes ↗
+                              {p.displayName} release notes ↗
                             </a>
                           )}
                       </div>

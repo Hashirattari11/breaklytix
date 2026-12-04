@@ -4,7 +4,13 @@ import { LogoMark } from "./Logo";
 import { SITE_NAME, SITE_URL, pageOpenGraph } from "@/lib/site";
 import { jsonLdHtml } from "@/lib/jsonld";
 
-export type SeoSection = { heading: string; paragraphs: string[]; bullets?: string[] };
+export type SeoSection = {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+  relatedHref?: string;
+  relatedLabel?: string;
+};
 export type SeoFaq = { q: string; a: string };
 
 export default function SeoLandingPage({
@@ -34,7 +40,7 @@ export default function SeoLandingPage({
         "@type": "WebPage",
         "@id": `${url}#page`,
         url,
-        name: title,
+        name: `${title} · ${SITE_NAME}`,
         description,
         isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/` },
       },
@@ -108,6 +114,15 @@ export default function SeoLandingPage({
               <ul style={{ margin: "8px 0 0", paddingLeft: 20, display: "grid", gap: 8, lineHeight: 1.7, fontSize: 15.5 }}>
                 {s.bullets.map((b, i) => <li key={i}>{b}</li>)}
               </ul>
+            ) : null}
+            {s.relatedHref && s.relatedLabel ? (
+              <p style={{ margin: "12px 0 0", fontSize: 14.5, lineHeight: 1.65 }}>
+                Learn more:{" "}
+                <Link href={s.relatedHref} style={{ color: "var(--accent-text, #4d7c0f)", fontWeight: 600 }}>
+                  {s.relatedLabel}
+                </Link>
+                .
+              </p>
             ) : null}
           </section>
         ))}

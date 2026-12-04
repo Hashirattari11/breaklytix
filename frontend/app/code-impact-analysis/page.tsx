@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
 import SeoLandingPage from "@/components/SeoLandingPage";
 
+const SEO_TITLE = "Code Impact Analysis for API Changes";
+const SEO_DESCRIPTION = "Map every provider change to the repositories, files and lines that call the affected endpoint, so you know exactly what to fix.";
+
 export const metadata: Metadata = {
-  title: "Code Impact Analysis for API Changes",
-  description:
-    "Breaklytix maps each provider change to the repositories, files and lines that use the affected endpoint, so you know exactly what to fix and where.",
+  title: SEO_TITLE,
+  description: SEO_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/code-impact-analysis` },
   robots: { index: true, follow: true },
   openGraph: pageOpenGraph("/code-impact-analysis"),
@@ -38,6 +40,20 @@ const sections = [
       "A provider change that does not touch anything your code calls is not reported as a risk. Breaklytix only surfaces changes with a concrete overlap beyond the provider name, so alerts stay relevant.",
     ],
   },
+  {
+    heading: "Where the usage map comes from",
+    paragraphs: [
+      "The impact map is built by static analysis of connected repositories: SDK imports, package dependencies, HTTP endpoint strings, object and method calls, and environment variable names. Each detection keeps its file path and line number.",
+      "That is what lets a published provider change become a specific file to open rather than a generic warning. See how the repository scanner builds this map and where its honest blind spots are.",
+    ],
+    bullets: [
+      "SDK imports, packages, endpoints and symbols",
+      "Environment variable names tied to providers",
+      "File path and line stored per detection",
+    ],
+    relatedHref: "/docs/repository-scanner",
+    relatedLabel: "how the repository scanner works",
+  },
 ];
 
 const faqs = [
@@ -63,8 +79,8 @@ export default function Page() {
   return (
     <SeoLandingPage
       path="/code-impact-analysis"
-      title="Code Impact Analysis for API Changes"
-      description="Breaklytix maps each provider change to the repositories, files and lines that use the affected endpoint, so you know exactly what to fix and where."
+      title={SEO_TITLE}
+      description={SEO_DESCRIPTION}
       h1="Code Impact Analysis"
       intro="Breaklytix performs code impact analysis for every provider change: it maps each published change to the repositories, files and lines that use the affected endpoint. Know exactly what to fix and where."
       sections={sections}

@@ -17,6 +17,7 @@ const TOC = [
   { id: "email", label: "1. Email Support" },
   { id: "issues", label: "2. GitHub Issues" },
   { id: "legal", label: "3. Legal & Other Inquiries" },
+  { id: "reports", label: "4. What to include in your report" },
 ];
 
 export default function ContactPage() {
@@ -26,7 +27,7 @@ export default function ContactPage() {
       <ContactPageJsonLd />
       <LegalTitle
         title="Contact & Support"
-        updated="September 8, 2026"
+        updated="December 4, 2026"
         intro={`We’re happy to help with product questions, bug reports, billing questions, and security reports.`}
         toc={TOC}
       />
@@ -70,6 +71,21 @@ export default function ContactPage() {
             </Link>
           ))}
         </nav>
+      </LegalSection>
+      <LegalSection id="reports" title="4. What to include in your report">
+        <p>
+          For a product issue, include the repository name, the provider and the date of the changelog
+          entry if the report concerns an alert, plus the affected file or function. Steps to reproduce
+          and a screenshot of the dashboard state help us confirm the problem quickly.
+        </p>
+        <p>
+          For billing questions, include the plan name and the email used to sign in. For privacy or
+          account requests, include the email or GitHub login associated with the account.
+        </p>
+        <p>
+          Please never send API keys, GitHub tokens, passwords or other secrets in an email, issue or
+          screenshot. If a credential was exposed, rotate it first and tell us only that it happened.
+        </p>
       </LegalSection>
     </LegalLayout>
   );
