@@ -1,6 +1,22 @@
 # Breaklytix Deployment Readiness
 
-**Date:** 2026-12-10 · **Decision: NOT DEPLOYED.** Explicit authorization is required (project rule).
+**Date:** 2026-12-10 · **Update (same day):** the frontend and backend were deployed after explicit authorization (`b67962c`), and live verification was run. Remaining external configuration is listed in §2.
+
+---
+
+## 0. Live verification after deployment
+
+| Check | Result |
+|---|---|
+| `/changelogs` + 4 provider pages | 200, `index, follow`, 1 H1 |
+| `/changelogs/<unknown>` | 404, noindex |
+| Sitemap | 46 URLs, 5 changelog pages |
+| `/docs` README badge section | Live |
+| `POST /webhooks/github` | 503 "Webhook is not configured" (fail closed, as designed) |
+| `GET /channels` unauthenticated | 401 |
+| `POST /dependencies/analyze` unauthenticated | 401 |
+| `GET /changelog/providers` | 200 (44 providers) |
+| Provider pages with real data | Stripe 1 entry, OpenAI 50, Twilio 39, Shopify 50 (all with official source URLs and real dates) |
 
 ---
 
@@ -14,7 +30,7 @@
 | Frontend production build | exit 0 |
 | SEO validator (46 URLs) | 0 failures |
 | DB migration file prepared | `db/migration_feature_roadmap.sql` |
-| Deployment executed | **No** |
+| Deployment executed | **Yes** (authorized): frontend + backend, commit `b67962c` |
 
 ## 2. Required before verification on production
 
@@ -47,6 +63,6 @@
 
 ## 5. Deployment verdict
 
-**Backend and frontend builds are deployment-safe** (all checks pass). Feature 2 is operationally safe because it fails closed. Features 4, 5 and 7 degrade gracefully when their DB tables or backend data are missing.
+**Deployed and live.** All builds passed. Feature 2 fails closed (503) until `GITHUB_WEBHOOK_SECRET` is set and the GitHub App webhook is configured. Features 4 and 7 degrade gracefully: channel management returns 503/empty until `db/migration_feature_roadmap.sql` is applied, and the changelog hub already serves real verified data.
 
-**Not deployed, awaiting explicit authorization.**
+Remaining work is external configuration only (§2), not product code.
