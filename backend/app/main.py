@@ -15,7 +15,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from .config import settings
 from .deps import require_internal_secret
 from .ratelimit import RateLimitMiddleware
-from .routers import auth, billing, cli, fixes, internal, repos, slack, public_api, agency, admin, health, notifications, impact, consent, digital_twin, instant_scan
+from .routers import auth, billing, cli, fixes, internal, repos, slack, public_api, agency, admin, health, notifications, impact, consent, digital_twin, instant_scan, channels, github_webhooks, changelog_public, dependencies
 from .routers.admin import router as admin_router
 from .changelog.router import router as changelog_router
 
@@ -160,6 +160,11 @@ app.include_router(notifications.router)
 app.include_router(impact.router)
 app.include_router(digital_twin.router)
 app.include_router(instant_scan.router)
+app.include_router(channels.router)
+app.include_router(github_webhooks.router)
+app.include_router(github_webhooks.policy_router)
+app.include_router(changelog_public.router)
+app.include_router(dependencies.router)
 
 
 @app.get("/", tags=["meta"])

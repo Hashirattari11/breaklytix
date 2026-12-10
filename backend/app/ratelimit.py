@@ -24,6 +24,9 @@ from collections import defaultdict, deque
 # engine bounds concurrency instead, so visitors can run unlimited scans.
 _RATE_RULES: list[tuple[str, int, int, tuple[str, ...] | None]] = [
     ("/auth/", 20, 60, None),
+    # GitHub webhook: GitHub can deliver bursts after an outage; 120/min per
+    # IP is generous for legitimate retries and still bounds a forged flood.
+    ("/webhooks/github", 120, 60, ("POST",)),
 ]
 
 _MAX_TRACKED_KEYS = 20_000

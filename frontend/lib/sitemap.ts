@@ -49,6 +49,18 @@ const LEGAL_PAGES: { path: string; priority: number }[] = [
 // including the two long-form guides — are reference material and stay monthly.
 const FLAGSHIP_DOC = "breaking-api-changes";
 
+// Public API changelog hub. Only providers whose public data source is
+// verified get a page (see frontend/lib/changelogs.ts). The date is the real
+// creation date of these pages, not a build timestamp.
+const CHANGELOG_CREATED = "2026-12-10";
+const CHANGELOG_PATHS = [
+  "/changelogs",
+  "/changelogs/openai",
+  "/changelogs/stripe",
+  "/changelogs/twilio",
+  "/changelogs/shopify",
+];
+
 function coreEntries(): SitemapEntry[] {
   return CORE_PAGES.map(({ path, priority, changeFrequency }) => ({
     // Next normalises the home canonical to `https://breaklytix.site` (no
@@ -100,5 +112,11 @@ function blogEntries(): SitemapEntry[] {
 }
 
 export function allEntries(): MetadataRoute.Sitemap {
-  return [...coreEntries(), ...docEntries(), ...legalEntries(), ...blogEntries()];
+  const changelog = CHANGELOG_PATHS.map((path) => ({
+    url: absolute(path),
+    lastModified: CHANGELOG_CREATED,
+    changeFrequency: "weekly" as const,
+    priority: path === "/changelogs" ? 0.7 : 0.6,
+  }));
+  return [...coreEntries(), ...docEntries(), ...legalEntries(), ...blogEntries(), ...changelog];
 }

@@ -66,6 +66,41 @@ def _try_slack_alert(repo: dict, event: dict, severity: str) -> None:
         # Best-effort mirroring; never let Slack break the email path.
         pass
 
+
+def _channel_severity(event: dict, fallback: str) -> str:
+    """Map the alert's severity vocabulary to the notification channel levels."""
+    sev = str(event.get("severity") or fallback or "").upper()
+    if sev == "CRITICAL":
+        return "critical"
+    if sev in ("HIGH", "MEDIUM", "WARNING"):
+        return "warning"
+    return "info"
+
+
+def _try_channel_alerts(repo: dict, event: dict, severity: str) -> None:
+    """Mirror an alert to the owner's Discord/Teams webhooks, best-effort.
+
+    Idempotent per (user, channel, event, repo) via the delivery history, so a
+    retried alert never spams the channel. Never raises into the email path.
+    """
+    try:
+        from .notify_channels import deliver_to_user
+        provider = str(event.get("api_name") or "API").capitalize()
+        description = (event.get("description") or "Provider published an API change.").strip()[:500]
+        source = event.get("source_url")
+        text = description + (f"\nSource: {source}" if source else "")
+        deliver_to_user(
+            repo["user_id"],
+            event_key=f"alert:{event.get('id')}:{repo.get('id')}",
+            severity=_channel_severity(event, severity),
+            title=f"{provider} API change may affect {repo['full_name']}",
+            text=text,
+            link=(source or None),
+        )
+    except Exception:
+        # Best-effort mirroring; never let webhooks break the email path.
+        pass
+
 _WORD = re.compile(r"[A-Za-z_]{3,}")
 
 
@@ -388,6 +423,8 @@ def _email_repo_alert_group(event: dict, repo: dict, detections: list[dict], cou
 
     # Phase 5 §2: mirror to Slack (best-effort) before/independent of email.
     _try_slack_alert(repo, event, severity)
+    # Feature 4: mirror to Discord / Microsoft Teams (best-effort, deduped).
+    _try_channel_alerts(repo, event, severity)
 
     owner = (db().table("users").select("email").eq("id", repo["user_id"]).limit(1).execute()).data
     if not owner or not owner[0].get("email"):

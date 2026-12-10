@@ -64,6 +64,21 @@ export default function DocsPage() {
           </ul>
         </section>
 
+        <section style={{ marginTop: 40 }}>
+          <h2 className="h2" style={{ fontSize: 20, marginBottom: 10 }}>README badge</h2>
+          <p style={{ fontSize: 14.5, lineHeight: 1.7, margin: "0 0 10px" }}>
+            Show the latest public scan status of a repository in its README:
+          </p>
+          <pre style={{ background: "var(--p-surface-2, #17171a)", border: "1px solid var(--border)", borderRadius: 10, padding: "12px 14px", overflowX: "auto", fontSize: 13 }}>
+            <code>{`[![API watch](https://breaklytix.site/badge/owner/repo.svg)](https://breaklytix.site)`}</code>
+          </pre>
+          <p style={{ fontSize: 13.5, lineHeight: 1.7, color: "var(--muted-strong, #55555f)", margin: 0 }}>
+            The badge reports &ldquo;not scanned&rdquo; until a public scan exists for that repository.
+            It only uses public scan summaries &mdash; no private repository data is exposed &mdash; and is
+            cached for 5&ndash;10 minutes.
+          </p>
+        </section>
+
         <p className="p" style={{ textAlign: "center", color: "var(--muted-strong, #55555f)", fontSize: 13, marginTop: 40 }}>
           {DOCS.length} articles covering every feature of Breaklytix.
         </p>
