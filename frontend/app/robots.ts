@@ -17,9 +17,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        // Private routes are noindex (via the root layout) rather than
-        // blocked, so Googlebot can crawl them and see that signal.
-        allow: "/",
+        // Everything is crawlable. Private routes are listed explicitly only
+        // so a strict crawler cannot misread them as blocked: they must be
+        // fetched for Googlebot to see their `noindex` meta tag / X-Robots-Tag.
+        // A robots.txt disallow would hide that signal (the stale
+        // "Blocked by robots.txt" report in Search Console).
+        allow: ["/", "/dashboard", "/admin", "/auth", "/login", "/legal-acceptance"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
