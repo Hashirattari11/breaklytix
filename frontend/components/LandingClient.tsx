@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { isAuthed } from "../lib/auth";
 import { track, type AnalyticsEvent } from "../lib/analytics";
-import { PROVIDER_REGISTRY } from "../lib/providers/registry";
 import type { ProviderCategory } from "../lib/providers/types";
 import { LEGAL_LINKS } from "./LegalLayout";
 import { LogoMark } from "./Logo";
@@ -14,9 +13,15 @@ import ShipNLaunchBadge from "./ShipNLaunchBadge";
 import InstantScanBox from "./InstantScanBox";
 import dynamic from "next/dynamic";
 
-// Below-the-fold interactive story: split into its own chunk and skip SSR so
-// the initial landing bundle + server render stay lean (faster first paint).
+// Below-the-fold sections are split into their own chunks and skip SSR so the
+// initial landing bundle + server render stay lean (faster first paint).
 const InteractiveStory = dynamic(() => import("./InteractiveStory"), { ssr: false });
+const LandingApis = dynamic(() => import("./LandingApis"), {
+  ssr: false,
+  loading: () => (
+    <section id="apis" className="section" style={{ background: "var(--surface)", minHeight: 620 }} aria-hidden="true" />
+  ),
+});
 import { SUPPORT_EMAIL } from "../lib/site";
 import { LANDING_FAQ } from "../lib/landing-faq";
 
@@ -69,24 +74,7 @@ function CountUp({ target, suffix = "" }: { target: number; suffix?: string }) {
   return <span ref={ref}>{val.toLocaleString()}{suffix}</span>;
 }
 
-/* ─── Provider category → color helpers ─── */
-const CATEGORY_COLORS: Record<ProviderCategory, string> = {
-  payment: "#635bff",
-  communication: "#f22f46",
-  cloud: "#c8f542",
-  ai: "#c8f542",
-  analytics: "#f59e0b",
-  database: "#22c55e",
-  devtools: "#1f2328",
-  media: "#ec4899",
-  other: "#64748b",
-};
-function categoryColor(cat: ProviderCategory): string {
-  return CATEGORY_COLORS[cat] || "#64748b";
-}
-function capitalize(s: string): string {
-  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
-}
+/* ─── Provider category helpers moved to components/LandingApis.tsx (lazy chunk) ─── */
 
 /* ─── GitHub CTA (existing real OAuth flow — no fake signup) ─── */
 function GithubCta({
@@ -391,7 +379,6 @@ export default function LandingPage() {
   const pains = [useReveal(), useReveal(), useReveal()];
   const diff = useReveal(0.2);
   const steps = [useReveal(), useReveal(), useReveal(), useReveal()];
-  const apisRef = useReveal(0.1);
   const preview = useReveal(0.2);
   const pricing = [useReveal(), useReveal(), useReveal()];
   const faq = useReveal(0.1);
@@ -957,30 +944,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ═══════ SUPPORTED APIs ═══════ */}
-        <section id="apis" className="section" style={{ background: "var(--surface)" }} aria-labelledby="apis-title">
-          <div className="container">
-            <div className="section-header">
-              <h2 id="apis-title" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 800, lineHeight: 1.2, margin: "0 0 12px" }}>Supported APIs</h2>
-              <p className="section-subheadline">
-                We detect and monitor <strong style={{ color: "var(--accent)" }}>{PROVIDER_REGISTRY.length} third-party APIs</strong> — payments, communication, cloud, AI, analytics, databases and more.
-              </p>
-            </div>
-            <div ref={apisRef.ref} className="lp-apis-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 20, maxWidth: 1200, margin: "0 auto", opacity: apisRef.visible ? 1 : 0, transition: "opacity 0.6s ease" }}>
-              {PROVIDER_REGISTRY.map((api) => {
-                const color = categoryColor(api.category);
-                return (
-                  <div key={api.id} className="lp-api-card">
-                    <div className="lp-api-logo" style={{ background: color }}>{api.displayName.charAt(0)}</div>
-                    <h3 style={{ fontSize: 16, fontWeight: 700, margin: "0 0 4px" }}>{api.displayName}</h3>
-                    <span style={{ display: "inline-flex", alignItems: "center", padding: "2px 8px", borderRadius: 999, fontSize: 11, fontWeight: 600, background: "var(--green-bg)", color: "var(--green)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 12 }}>{api.monitoringStatus === "supported" ? "Monitored" : "Detected"}</span>
-                    <p style={{ fontSize: 12, color: "var(--muted)", margin: 0, lineHeight: 1.5 }}>{capitalize(api.category)} · {api.detectionEnabled ? "Detection active" : "Detection ready"}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        {/* ═══════ SUPPORTED APIs (lazy chunk) ═══════ */}
+        <LandingApis />
 
         {/* ═══════ PRICING ═══════ */}
         <section id="pricing" className="section" style={{ background: "var(--bg)" }} aria-labelledby="pricing-title">
