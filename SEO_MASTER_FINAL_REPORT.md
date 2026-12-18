@@ -70,7 +70,8 @@ Earlier in this engagement: edge cache for new routes, GTM deferred to `afterInt
 | Backend pytest (previous full run) | 527 passed |
 | `npm run seo:validate` | **47 URLs, 54 internal links, 0 failures, 0 warnings** |
 | Rendered crawl | 47/47 200, 1 H1 each, HTTPS self-canonical, index/follow, 0 JSON-LD errors |
-| Deploy | `vercel --prod` run; see live check in §16 note |
+| Deploy | `vercel --prod` → **Ready** (`autofix-f8p8legdy`), commit `8bb3d8d` |
+| **Live post-deploy crawl** | **47/47 URLs 200**, 1 H1 each, HTTPS self-canonical, `index, follow`, **0 JSON-LD errors**, 34 FAQ pages, 43 edge-cached; `/docs/glossary` live with FAQ schema |
 
 ## 15. Remaining issues
 - No keyword tool export → no volume/difficulty/competition figures; intent-based mapping only.
