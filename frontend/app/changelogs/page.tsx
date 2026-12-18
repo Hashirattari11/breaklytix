@@ -59,7 +59,7 @@ export default function ChangelogHubPage() {
         </div>
       </header>
 
-      <main style={{ maxWidth: 860, margin: "0 auto", padding: "48px 24px 96px" }}>
+      <main id="main-content" style={{ maxWidth: 860, margin: "0 auto", padding: "48px 24px 96px" }}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
         <BreadcrumbJsonLd name="API Changelog Hub" path="/changelogs" />
         <h1 className="h1" style={{ fontSize: 38, lineHeight: 1.15, marginBottom: 14 }}>API changelog hub</h1>

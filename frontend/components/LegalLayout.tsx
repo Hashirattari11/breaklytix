@@ -105,7 +105,7 @@ export default function LegalLayout({ children }: { children: ReactNode }) {
           </Link>
         </div>
       </header>
-      <main style={{ maxWidth: 760, margin: "0 auto", padding: "56px 24px 96px" }}>{children}</main>
+      <main id="main-content" style={{ maxWidth: 760, margin: "0 auto", padding: "56px 24px 96px" }}>{children}</main>
       <LegalFooter />
     </>
   );

@@ -76,6 +76,7 @@ gtag('js', new Date());`,
         />
       </head>
       <body className={inter.className}>
+        <a href="#main-content" className="skip-link">Skip to content</a>
         {/* No-flash theme: applies stored/system preference before first paint.
             Runtime changes are handled by lib/theme.ts (dashboard + settings). */}
         <script

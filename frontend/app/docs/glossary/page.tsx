@@ -178,7 +178,7 @@ export default function GlossaryPage() {
         </div>
       </header>
 
-      <main style={{ maxWidth: 860, margin: "0 auto", padding: "48px 24px 96px" }}>
+      <main id="main-content" style={{ maxWidth: 860, margin: "0 auto", padding: "48px 24px 96px" }}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
         <nav aria-label="Breadcrumb" style={{ fontSize: 13, color: "var(--muted)", marginBottom: 24 }}>
           <Link href="/">Home</Link> <span aria-hidden="true">›</span>{" "}

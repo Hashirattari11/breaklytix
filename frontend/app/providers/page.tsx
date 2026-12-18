@@ -198,7 +198,7 @@ export default function ProvidersPage() {
         </div>
       </header>
 
-      <main style={{ maxWidth: 1120, margin: "0 auto", padding: "56px 24px 80px" }}>
+      <main id="main-content" style={{ maxWidth: 1120, margin: "0 auto", padding: "56px 24px 80px" }}>
         <header style={{ maxWidth: 760, marginBottom: 40 }}>
           <div style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: 0.8, color: "var(--muted-strong, #55555f)", marginBottom: 10 }}>
             Coverage

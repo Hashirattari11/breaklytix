@@ -32,7 +32,7 @@ export default function BlogShell({ children, breadcrumb }: { children: ReactNod
           </nav>
         </div>
       </header>
-      <main style={{ maxWidth: 860, margin: "0 auto", padding: "48px 24px 96px" }}>
+      <main id="main-content" style={{ maxWidth: 860, margin: "0 auto", padding: "48px 24px 96px" }}>
         {breadcrumb ? (
           <nav aria-label="Breadcrumb" style={{ fontSize: 13, color: "var(--muted)", marginBottom: 24 }}>
             {breadcrumb}

@@ -37,7 +37,7 @@ export default function DocsPage() {
 
       <DocsSearch />
 
-      <main className="p-docs-main" style={{ maxWidth: 1000, margin: "0 auto", padding: "0 24px 80px" }}>
+      <main id="main-content" className="p-docs-main" style={{ maxWidth: 1000, margin: "0 auto", padding: "0 24px 80px" }}>
         {groups.map((group) => (
           <section key={group.section} className="p-docs-section" style={{ marginBottom: 40 }}>
             <h2 className="h2" style={{ marginBottom: 4 }}>{group.section}</h2>

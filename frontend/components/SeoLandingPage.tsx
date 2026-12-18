@@ -96,7 +96,7 @@ export default function SeoLandingPage({
         </div>
       </header>
 
-      <main style={{ maxWidth: 820, margin: "0 auto", padding: "56px 24px 96px" }}>
+      <main id="main-content" style={{ maxWidth: 820, margin: "0 auto", padding: "56px 24px 96px" }}>
         <h1 className="h1" style={{ fontSize: 38, lineHeight: 1.15, marginBottom: 14 }}>
           {h1}
         </h1>

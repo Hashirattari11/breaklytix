@@ -720,7 +720,7 @@ export default function LandingPage() {
         </div>
       </header>
 
-      <main>
+      <main id="main-content">
         {/* ═══════ HERO ═══════ */}
         <section className="lp-hero" style={{ position: "relative", minHeight: "100vh", display: "flex", alignItems: "center", padding: "120px 24px 80px" }} aria-labelledby="hero-title">
           <div className="lp-hero-bg" />

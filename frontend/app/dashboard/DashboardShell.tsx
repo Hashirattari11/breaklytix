@@ -250,7 +250,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               <Link href="/dashboard" className="brand"><LogoMark size={26} withWordmark /></Link>
             </div>
           </header>
-          <main className="dashboard-content">
+          <main id="main-content" className="dashboard-content">
             <div className="dashboard-container">{children}</div>
           </main>
         </div>
