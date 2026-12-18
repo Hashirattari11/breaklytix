@@ -93,7 +93,7 @@ export default function InstantScanBox() {
     >
       <form onSubmit={onSubmit} noValidate>
         <label htmlFor="instant-scan-url" style={{ display: "block", fontSize: 14.5, fontWeight: 700, color: "white", marginBottom: 10 }}>
-          Is your code using an API that&apos;s about to change?
+          Scan a public repo for third-party API usage
         </label>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <input
