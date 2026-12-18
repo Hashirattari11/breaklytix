@@ -84,3 +84,27 @@ All 29 findings are in test fixtures or an intentionally public verification key
 - Lighthouse: SEO 100; Accessibility 88 and console issues remain real improvement targets. Local Performance 69 is an artifact of the dev environment; production PSI lab is 99.
 - gitleaks: 29 findings, all classified as fixtures/public key — no live secret exposed in repo.
 - No application code was changed for these tests.
+
+---
+
+## 6. Post-fix verification (same day)
+
+After fixing the issues above:
+
+| Check | Before | After |
+|---|---:|---:|
+| Lighthouse Accessibility | 88 | **100** |
+| Lighthouse Best Practices | 92 | **100** |
+| Lighthouse SEO | 100 | **100** |
+| Failing audits | 5 | **0** |
+
+Fixes applied:
+- **CSP**: `script-src` now allows `https://www.googletagmanager.com`; `connect-src` allows `https://www.googletagmanager.com`, `https://www.google-analytics.com`, `https://region1.google-analytics.com` (GTM + GA4 beacons were blocked).
+- **ARIA**: story step dots `role="tablist"` → `role="group"`; `aria-current` now `"step"`.
+- **Target size**: 9 px dots → 24×24 px buttons.
+- **Contrast**: `.aha-label` / `.aha-action-meta` `#8b8b93` → `#a8a8b0`.
+- **Skip link** globally + `id="main-content"` landmarks.
+- **Dashboard**: server-rendered H1 and panel headings H3 → H2 (no hierarchy skip).
+
+Deployed and verified live: commit `92af71d`, deployment `autofix-54td4x5u7`.
+
