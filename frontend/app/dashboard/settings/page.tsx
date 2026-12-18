@@ -222,6 +222,7 @@ export default function SettingsPage() {
   if (!user) {
     return (
       <main className="container page" style={{ textAlign: "center", paddingTop: 80 }}>
+        <h1 style={{ fontSize: 22, margin: "0 0 16px" }}>Settings</h1>
         <Spinner /> Loading…
       </main>
     );

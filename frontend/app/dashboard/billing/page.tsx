@@ -71,6 +71,7 @@ export default function BillingPage() {
       <>
         <Nav />
         <main className="container page" style={{ textAlign: "center", paddingTop: 80 }}>
+          <h1 style={{ fontSize: 22, margin: "0 0 16px" }}>Billing &amp; Subscription</h1>
           <Spinner /> Loading billing…
         </main>
       </>
