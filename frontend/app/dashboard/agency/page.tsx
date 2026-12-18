@@ -194,7 +194,7 @@ function AgencyPageContent() {
   if (!status?.is_agency) return (
     <div style={{ padding: "0 24px 64px", maxWidth: 1200, margin: "0 auto" }}>
       <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: "60px 40px", textAlign: "center" }}>
-        <div style={{ fontSize: 48, marginBottom: 16 }}>🔒</div>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" strokeWidth="1.8" aria-hidden="true" style={{ marginBottom: 16 }}><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
         <h2 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>Agency Access Required</h2>
         <p style={{ color: "var(--muted)", marginBottom: 24 }}>This feature is available for agency accounts only. Contact support to enable it.</p>
         <Link href="/dashboard" className="btn btn-primary" style={{ borderRadius: 10 }}>Back to Dashboard</Link>

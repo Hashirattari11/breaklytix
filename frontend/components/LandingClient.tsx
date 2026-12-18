@@ -990,7 +990,7 @@ export default function LandingPage() {
           <div className="container">
             <div className="section-header">
               <h2 id="faq-title" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 800, lineHeight: 1.2, margin: "0 0 12px" }}>Frequently asked questions</h2>
-              <p className="section-subheadline">Everything you need to know about how Breaklytix keeps your integrations from breaking.</p>
+              <p className="section-subheadline">How Breaklytix monitors provider changelogs and keeps your integrations from breaking.</p>
             </div>
             <div
               className="lp-faq-list"

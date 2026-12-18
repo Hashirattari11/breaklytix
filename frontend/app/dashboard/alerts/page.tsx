@@ -158,7 +158,7 @@ function AlertsPage() {
           <div className="alert-board-loading"><Spinner /> Loading…</div>
         ) : filtered.length === 0 ? (
           <div className="empty">
-            {alerts.length === 0 ? "No alerts yet. You're all clear. 🎉" : "No alerts match the current filters."}
+            {alerts.length === 0 ? "No alerts yet. Nothing is open." : "No alerts match the current filters."}
           </div>
         ) : (
           <ul className="alert-list">

@@ -89,7 +89,7 @@ function DigitalTwinPage() {
         ← Back to Dashboard
       </Link>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between", margin: "8px 0 4px" }}>
-        <h1 style={{ margin: 0 }}>⚡ API Digital Twin</h1>
+        <h1 style={{ margin: 0 }}>API Digital Twin</h1>
         <div style={{ minWidth: 220 }}>
           <RepositorySelector value={repositoryId} onChange={() => { /* URL write triggers reload */ }} />
         </div>

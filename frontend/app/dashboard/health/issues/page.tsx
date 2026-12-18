@@ -92,7 +92,7 @@ function IssuesPage() {
       <div className="issues-page">
         <h1>Reliability Issues</h1>
         <div className="empty-state" role="alert" style={{ borderColor: "rgba(239,68,68,0.4)" }}>
-          <p>⚠️ {error}</p>
+          <p>{error}</p>
           <button className="btn btn-primary" onClick={load}>Try again</button>
         </div>
       </div>

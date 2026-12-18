@@ -143,8 +143,8 @@ export default function AuthorizePage() {
 
             {error && (
               <div className="auth-error">
-                <div style={{ fontSize: 48, marginBottom: 16 }}>⚠️</div>
-                <h2>Something went wrong</h2>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.8" aria-hidden="true" style={{ marginBottom: 16 }}><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+                <h2>This link could not be used</h2>
                 <p>{error}</p>
                 <Link href="/" style={{ color: "#4d7c0f", textDecoration: "none", fontWeight: 600 }}>← Back to home</Link>
               </div>
@@ -152,7 +152,7 @@ export default function AuthorizePage() {
 
             {info && !info.valid && (
               <div className="auth-error">
-                <div style={{ fontSize: 48, marginBottom: 16 }}>🔒</div>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" strokeWidth="1.8" aria-hidden="true" style={{ marginBottom: 16 }}><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
                 <h2>Link Invalid</h2>
                 <p>{info.message}</p>
                 {info.client_email && (

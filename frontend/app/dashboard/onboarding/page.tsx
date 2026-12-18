@@ -182,7 +182,7 @@ export default function OnboardingPage() {
 
         {completedSteps === totalSteps && (
           <div className="card" style={{ marginTop: 24, padding: 24, textAlign: "center", background: "#f0fdf4", borderColor: "#86efac" }}>
-            <h2 style={{ marginBottom: 8, color: "#166534" }}>🎉 All set!</h2>
+            <h2 style={{ marginBottom: 8, color: "#166534" }}>Setup complete</h2>
             <p className="muted" style={{ margin: 0 }}>
               You&apos;re fully onboarded. Breaklytix is now monitoring your repositories for breaking API changes.
             </p>

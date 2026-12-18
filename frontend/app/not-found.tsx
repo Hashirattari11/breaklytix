@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <main style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, background: "#0a0a0f", fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
       <div style={{ textAlign: "center", maxWidth: 440 }}>
-        <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1, background: "linear-gradient(135deg, #a78bfa, #06b6d4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+        <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1, background: "linear-gradient(135deg, #c8f542, #a8d92e)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
           404
         </div>
         <h1 style={{ color: "white", fontSize: 24, fontWeight: 700, margin: "20px 0 8px" }}>Page not found</h1>

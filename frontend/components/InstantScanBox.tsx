@@ -162,7 +162,7 @@ export default function InstantScanBox() {
                       width: 8,
                       height: 8,
                       borderRadius: "50%",
-                      background: index < step ? "#34d399" : index === step ? "#a78bfa" : "rgba(255,255,255,0.25)",
+                      background: index < step ? "#34d399" : index === step ? "#c8f542" : "rgba(255,255,255,0.25)",
                       animation: index === step ? "pulse 1.6s infinite" : undefined,
                     }}
                   />
@@ -193,7 +193,7 @@ export default function InstantScanBox() {
           padding: 0,
           background: "none",
           border: "none",
-          color: "#a78bfa",
+          color: "#c8f542",
           fontSize: 13.5,
           fontWeight: 600,
           cursor: busy ? "default" : "pointer",

@@ -117,12 +117,12 @@ export default function CliPage() {
           <h2>Requirements</h2>
           <div className="cli-platform-grid">
             <div className="cli-platform-card">
-              <div className="icon">🟢</div>
+              <div className="icon" aria-hidden="true">node</div>
               <div className="name">Node.js 18+</div>
               <div className="cmd">node --version</div>
             </div>
             <div className="cli-platform-card">
-              <div className="icon">📦</div>
+              <div className="icon" aria-hidden="true">pkg</div>
               <div className="name">Git</div>
               <div className="cmd">git --version</div>
             </div>

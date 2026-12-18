@@ -238,9 +238,9 @@ export default function RepoDetailPage() {
             </p>
             {scanSummary && scanSummary.totalProvidersDetected > 0 && (
               <div style={{ display: "flex", gap: 12, marginTop: 8, fontSize: 12, color: "#6b7280" }}>
-                <span>📊 {scanSummary.totalProvidersDetected} providers</span>
+                <span>{scanSummary.totalProvidersDetected} providers</span>
                 <span>🔍 {scanSummary.totalDetections} detections</span>
-                <span>⚡ {scanSummary.highConfidenceProviders} high-confidence</span>
+                <span>{scanSummary.highConfidenceProviders} high-confidence</span>
                 <span className="pill pill-gray" style={{ fontSize: 11 }}>Phase A: Detection Only</span>
               </div>
             )}
@@ -316,7 +316,7 @@ export default function RepoDetailPage() {
           {alerts === null ? (
             <div style={{ padding: 20 }}><Spinner /> Loading…</div>
           ) : alerts.length === 0 ? (
-            <div className="empty">No alerts yet. You&apos;re all clear. 🎉</div>
+            <div className="empty">No alerts yet. Nothing is open.</div>
           ) : (
             <table className="table responsive-cards">
               <thead>

@@ -102,7 +102,7 @@ export default function ScanPollingClient({ scanId }: { scanId: string }) {
                   width: 8,
                   height: 8,
                   borderRadius: "50%",
-                  background: index < idx ? "#34d399" : index === idx ? "#a78bfa" : "rgba(0,0,0,0.25)",
+                  background: index < idx ? "#34d399" : index === idx ? "#c8f542" : "rgba(0,0,0,0.25)",
                   animation: index === idx ? "pulse 1.6s infinite" : undefined,
                 }}
               />

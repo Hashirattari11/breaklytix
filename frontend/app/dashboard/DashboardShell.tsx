@@ -435,7 +435,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                     <div className="p-dropdown-body">
                       {recent.length === 0 ? (
                         <div style={{ padding: "18px 16px", fontSize: 13, color: "var(--muted)", textAlign: "center" }}>
-                          {alertCount === null ? "Loading…" : "No open alerts — all clear ✨"}
+                          {alertCount === null ? "Loading…" : "No open alerts"}
                         </div>
                       ) : (
                         recent.map((a) => (

@@ -94,7 +94,7 @@ export default function LoginClient() {
           <Link href="/" style={{ display: "inline-flex" }}>
             <LogoMark size={34} withWordmark />
           </Link>
-          <h1 style={{ fontSize: 24, fontWeight: 800, margin: "20px 0 6px" }}>Welcome back</h1>
+          <h1 style={{ fontSize: 24, fontWeight: 800, margin: "20px 0 6px" }}>Sign in to Breaklytix</h1>
           <p style={{ fontSize: 14.5, color: "var(--muted)", margin: 0 }}>
             Sign in with GitHub to monitor the APIs your repos depend on.
           </p>
