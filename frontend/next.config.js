@@ -50,6 +50,11 @@ const PUBLIC_CACHE_PATHS = [
   "/api-deprecation-monitoring",
   "/code-impact-analysis",
   "/third-party-api-monitoring",
+  "/blog",
+  "/blog/:slug*",
+  "/blog/category/:category",
+  "/changelogs",
+  "/changelogs/:provider",
 ];
 const nextConfig = {
   reactStrictMode: true,

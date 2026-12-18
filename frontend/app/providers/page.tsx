@@ -135,6 +135,20 @@ export default function ProvidersPage() {
 
   return (
     <>
+      <style>{`
+        .pv-card { border:1px solid var(--border,#e5e7eb); border-radius:12px; padding:14px 16px; background:var(--surface,#fff); }
+        .pv-card-title { font-size:15.5px; font-weight:700; margin:0 0 6px; }
+        .pv-card-links { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12.5px; }
+        .pv-link-accent { color:var(--accent-text,#4d7c0f); }
+        .pv-link-muted { color:var(--muted-strong,#55555f); }
+        .pv-card-meta { font-size:12px; color:var(--muted-strong,#55555f); margin:8px 0 0; }
+        .pv-stat { border:1px solid var(--border,#e5e7eb); border-radius:12px; padding:14px 16px; background:var(--surface,#fff); }
+        .pv-stat-k { font-size:12px; color:var(--muted-strong,#55555f); margin-bottom:4px; }
+        .pv-stat-v { margin:0; font-size:18px; font-weight:700; }
+        .pv-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:0 0 48px; padding:0; }
+        .pv-catnav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:36px; }
+        .pv-cat { font-size:12.5px; font-weight:600; padding:5px 11px; border-radius:999px; border:1px solid var(--border,#e5e7eb); text-decoration:none; color:inherit; }
+      `}</style>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}
@@ -207,32 +221,16 @@ export default function ProvidersPage() {
           </div>
         </header>
 
-        <dl
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
-            gap: 12,
-            margin: "0 0 48px",
-            padding: 0,
-          }}
-        >
+        <dl className="pv-stats">
           {[
             { k: "Providers monitored", v: PROVIDER_REGISTRY.length },
             { k: "Categories", v: grouped.length },
             { k: "Official sources", v: "Changelogs & release feeds" },
             { k: "Mapped to your code", v: "File + line" },
           ].map((s) => (
-            <div
-              key={s.k}
-              style={{
-                border: "1px solid var(--border, #e5e7eb)",
-                borderRadius: 12,
-                padding: "14px 16px",
-                background: "var(--surface, #fff)",
-              }}
-            >
-              <dt style={{ fontSize: 12, color: "var(--muted-strong, #55555f)", marginBottom: 4 }}>{s.k}</dt>
-              <dd style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>{s.v}</dd>
+            <div key={s.k} className="pv-stat">
+              <dt className="pv-stat-k">{s.k}</dt>
+              <dd className="pv-stat-v">{s.v}</dd>
             </div>
           ))}
         </dl>
@@ -245,20 +243,12 @@ export default function ProvidersPage() {
           explains the daily fetch, classification and code matching pipeline.
         </p>
 
-        <nav aria-label="Provider categories" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 36 }}>
+        <nav aria-label="Provider categories" className="pv-catnav">
           {grouped.map((g) => (
             <a
               key={g.category}
               href={`#${g.category}`}
-              style={{
-                fontSize: 12.5,
-                fontWeight: 600,
-                padding: "5px 11px",
-                borderRadius: 999,
-                border: "1px solid var(--border, #e5e7eb)",
-                textDecoration: "none",
-                color: "inherit",
-              }}
+              className="pv-cat"
             >
               {g.label} · {g.providers.length}
             </a>
@@ -282,22 +272,14 @@ export default function ProvidersPage() {
                 {g.providers.map((p) => {
                   const packages = p.detectionPatterns.packageNames.slice(0, 3);
                   return (
-                    <article
-                      key={p.id}
-                      style={{
-                        border: "1px solid var(--border, #e5e7eb)",
-                        borderRadius: 12,
-                        padding: "14px 16px",
-                        background: "var(--surface, #fff)",
-                      }}
-                    >
-                      <h3 style={{ fontSize: 15.5, fontWeight: 700, margin: "0 0 6px" }}>{p.displayName}</h3>
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 12px", fontSize: 12.5 }}>
+                    <article key={p.id} className="pv-card">
+                      <h3 className="pv-card-title">{p.displayName}</h3>
+                      <div className="pv-card-links">
                         <a
                           href={p.changelogConfig.changelogUrl}
                           target="_blank"
                           rel="noopener noreferrer nofollow"
-                          style={{ color: "var(--accent-text, #4f46e5)" }}
+                          className="pv-link-accent"
                           aria-label={`${p.displayName} official changelog`}
                         >
                           {p.displayName} official changelog ↗
@@ -308,7 +290,7 @@ export default function ProvidersPage() {
                               href={p.changelogConfig.releaseNotesUrl}
                               target="_blank"
                               rel="noopener noreferrer nofollow"
-                              style={{ color: "var(--muted-strong, #55555f)" }}
+                              className="pv-link-muted"
                               aria-label={`${p.displayName} release notes`}
                             >
                               {p.displayName} release notes ↗
@@ -316,7 +298,7 @@ export default function ProvidersPage() {
                           )}
                       </div>
                       {packages.length > 0 && (
-                        <p style={{ fontSize: 12, color: "var(--muted-strong, #55555f)", margin: "8px 0 0" }}>
+                        <p className="pv-card-meta">
                           Detected via {packages.join(", ")}
                         </p>
                       )}
