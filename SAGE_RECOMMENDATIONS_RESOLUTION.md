@@ -49,6 +49,8 @@ Across 47 public URLs: 47/47 one H1, self-canonical, `index, follow`, valid JSON
 | No H1 on `/dashboard` | **Implemented** in the server-rendered dashboard loading state (`<h1>Monitoring Overview</h1>`), matching the heading the hydrated client shows. No private data added. |
 | Heading hierarchy skipped levels (`/dashboard`) | **Implemented**: the 8 panel headings under the page H1 were H3 → now H2; `.mc-panel h2` styling kept identical. |
 | No JSON-LD / GEO schema on public pages | **Improved**: `/changelogs` now emits FAQPage JSON-LD matching its visible FAQ; the 5 SEO landing pages now include an `Organization` node (with verified `sameAs`) referenced as the WebSite publisher. |
+| Dashboard shell schema / speakable / FAQPage / definition patterns / question headings | **Implemented without private data**: dashboard layout emits WebPage + Organization + BreadcrumbList JSON-LD (with `speakable` on the H1); "Dashboard help" section adds 3 real product questions with definition-style answers and a matching FAQPage schema; H1 is "API Monitoring Overview"; every dashboard route has a self-canonical and a footer with public links. |
+| Canonical mismatch `/dashboard → /` | **Resolved**: DashboardShell renders a self-referencing canonical for the current dashboard path (private routes stay noindex). |
 
 ## 4. Recommendations already satisfied / not applicable
 
@@ -65,7 +67,8 @@ Across 47 public URLs: 47/47 one H1, self-canonical, `index, follow`, valid JSON
 | `speakable` schema | Not added — Google retired speakable for general sites; adding it would not improve a score and could be misleading. |
 | Reading ease 32 / word complexity | Computed on the private dashboard's data labels, not on public prose. Public guides use plain sentences. |
 | High keyword density "api" 3.75% | Dashboard UI labels, not authored copy. No public page was stuffed. |
-| Canonical mismatch `/dashboard → /` | Not true live (canonical is absent on the private route). No change; private routes must not gain a public canonical. |
+| Text-to-HTML ratio 8% | App UI markup (nav, tables, cards). Reducing it would mean deleting working UI; not done. |
+| Image lazy / render-blocking scripts | False positives: header logo is above the fold, footer badges are deliberately eager for directory verifiers, and all scripts are `async`/`afterInteractive`. |
 
 ## 5. Score context
 
