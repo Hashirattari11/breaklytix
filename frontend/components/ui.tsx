@@ -28,11 +28,33 @@ export function ApiBadge({ name }: { name: string }) {
   );
 }
 
+function humanizeStatus(status: string): string {
+  const s = (status || "").replace(/[_-]+/g, " ").trim();
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : "Unknown";
+}
+
+/**
+ * Status pill for any lifecycle state.
+ *
+ * It previously rendered "Coming soon" for EVERY status except "monitored",
+ * so a billing plan in "trial" or "past_due" was mislabelled as an unreleased
+ * feature. Each state now gets its own honest label and tone.
+ */
 export function StatusPill({ status }: { status: string }) {
-  if (status === "monitored") {
+  const s = (status || "").toLowerCase();
+  if (s === "monitored") {
     return <span className="pill pill-green">● Monitored</span>;
   }
-  return <span className="pill pill-gray">Coming soon</span>;
+  if (s === "active") {
+    return <span className="pill pill-green">● Active</span>;
+  }
+  if (s === "trial" || s === "trialing") {
+    return <span className="pill pill-amber">Trial</span>;
+  }
+  if (["past_due", "suspended", "cancelled", "canceled", "expired", "unpaid"].includes(s)) {
+    return <span className="pill pill-red">{humanizeStatus(s)}</span>;
+  }
+  return <span className="pill pill-gray">{humanizeStatus(s)}</span>;
 }
 
 const SEVERITY_COLOR: Record<string, { bg: string; fg: string; label: string }> = {
