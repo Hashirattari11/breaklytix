@@ -49,6 +49,12 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
       <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--muted-strong, #55555f)", margin: "0 0 28px" }}>
         {articles.length} article{articles.length !== 1 ? "s" : ""} in this topic. Every article stands on its own and links to the product workflow only where it is relevant.
       </p>
+      <p style={{ fontSize: 14.5, lineHeight: 1.75, color: "var(--muted-strong, #55555f)", margin: "0 0 24px", maxWidth: 700 }}>
+        These {c.label.toLowerCase()} guides answer practical developer questions: how to monitor external API
+        dependencies, interpret provider changelogs and deprecation notices, recognise a breaking API change,
+        and find the affected files and call sites in a GitHub repository. Each guide explains the workflow first;
+        the connection to Breaklytix monitoring is a single contextual next step, not the point of the article.
+      </p>
       <div style={{ display: "grid", gap: 14 }}>
         {articles.map((a) => (
           <article key={a.slug} style={{ border: "1px solid var(--border, #e5e7eb)", borderRadius: 12, padding: "18px 20px", background: "var(--surface, #fff)" }}>

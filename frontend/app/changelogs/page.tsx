@@ -88,6 +88,39 @@ export default function ChangelogHubPage() {
           ))}
         </div>
 
+        <section style={{ marginTop: 32 }}>
+          <h2 style={{ fontSize: 20, marginBottom: 10 }}>How this API changelog hub works</h2>
+          <p style={{ fontSize: 14.5, lineHeight: 1.75, color: "var(--muted-strong, #55555f)", margin: "0 0 10px" }}>
+            Third-party APIs change on their own schedule. Breaklytix monitors official provider changelogs and
+            release notes, classifies each entry as a breaking change, deprecation or other change, and stores only
+            entries with a verifiable official source and date. Each page below shows the stored change history for
+            one provider, with a direct link to the original notice.
+          </p>
+          <p style={{ fontSize: 14.5, lineHeight: 1.75, color: "var(--muted-strong, #55555f)", margin: 0 }}>
+            Change history alone is still only half the answer. To know whether a Stripe, OpenAI, Twilio or Shopify
+            change affects <em>your</em> code, Breaklytix scans connected GitHub repositories for SDK imports,
+            endpoints and environment variables, then matches a notice to the exact file and line. The scanner never
+            stores file contents or secret values — only names, paths and line numbers.
+          </p>
+        </section>
+
+        <section style={{ marginTop: 30 }}>
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Frequently asked questions</h2>
+          <div style={{ display: "grid", gap: 12 }}>
+            {[
+              { q: "Which API changelogs are covered?", a: "This hub starts with OpenAI, Stripe, Twilio and Shopify — providers whose public data sources are verified and reliable. More are added only after the source and stored data can be maintained accurately." },
+              { q: "Are changelog entries verified?", a: "Yes. Entries come from official provider sources through the Breaklytix monitoring pipeline, and each entry links to its original source. When no verified entry is stored, the page says so instead of inventing one." },
+              { q: "Can I track API breaking changes without an account?", a: "You can scan a public GitHub repository free on the homepage to see which third-party APIs it uses. Connecting GitHub enables daily changelog monitoring, deprecation alerts and file-level impact mapping." },
+              { q: "Does this detect every API or SDK mismatch?", a: "No. Breaklytix reports verified changelog entries and matches them to detected code usage. A static scan cannot see runtime-only behaviour or every dependency chain; uncertain findings are labelled for manual review." },
+            ].map((f) => (
+              <div key={f.q} style={{ border: "1px solid var(--border)", borderRadius: 12, padding: "14px 16px", background: "var(--surface)" }}>
+                <h3 style={{ fontSize: 15.5, margin: "0 0 6px" }}>{f.q}</h3>
+                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: "var(--muted-strong, #55555f)" }}>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <p style={{ marginTop: 26, fontSize: 14, lineHeight: 1.7, color: "var(--muted-strong, #55555f)" }}>
           More providers are added only after their public data source is verified and reliable. See the{" "}
           <Link href="/providers" style={{ color: "var(--accent-text, #4d7c0f)" }}>full provider directory</Link> for all 44 monitored APIs,

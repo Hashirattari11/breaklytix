@@ -10,6 +10,7 @@ import {
   INITIAL_PROVIDERS,
   fetchProviderChangelog,
   getInitialProvider,
+  providerFaq,
 } from "@/lib/changelogs";
 
 export function generateStaticParams() {
@@ -67,6 +68,14 @@ export default async function ProviderChangelogPage({ params }: { params: Promis
           { "@type": "ListItem", position: 2, name: "API Changelog Hub", item: `${SITE_URL}/changelogs` },
           { "@type": "ListItem", position: 3, name: `${p.name} changelog`, item: url },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: providerFaq(p.name).map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
       },
     ],
   };
@@ -158,6 +167,40 @@ export default async function ProviderChangelogPage({ params }: { params: Promis
             })}
           </ol>
         )}
+
+        <section style={{ marginTop: 30 }}>
+          <h2 style={{ fontSize: 20, marginBottom: 10 }}>What to watch in {p.name} changelogs</h2>
+          <p style={{ fontSize: 14.5, lineHeight: 1.75, color: "var(--muted-strong, #55555f)", margin: "0 0 10px" }}>
+            API change monitoring for {p.name} means watching the provider&apos;s official notices for version
+            changes, removed or renamed endpoints, changed request and response fields, new required parameters,
+            authentication changes, deprecations and SDK releases. The useful question is never just
+            &ldquo;did {p.name} change something?&rdquo; — it is whether your own code calls the affected surface.
+          </p>
+          <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14.5, lineHeight: 1.8 }}>
+            <li>Breaking changes: endpoints, fields or parameters that are removed or altered.</li>
+            <li>Deprecations: a published warning window before a surface is removed.</li>
+            <li>SDK and version changes: package releases that signal a migration path.</li>
+            <li>Notable behaviour changes that a static scan cannot confirm on its own.</li>
+          </ul>
+          <p style={{ fontSize: 13.5, lineHeight: 1.7, color: "var(--muted)", margin: "10px 0 0" }}>
+            Breaklytix matches each stored notice against the {p.name} usage detected in connected repositories and
+            points at the file and line. It does not claim to detect every possible API or SDK mismatch; see the{" "}
+            <Link href="/docs/repository-scanner" style={{ color: "var(--accent-text, #4d7c0f)" }}>repository scanner</Link>{" "}
+            and <Link href="/docs/breaking-api-changes" style={{ color: "var(--accent-text, #4d7c0f)" }}>breaking change categories</Link>.
+          </p>
+        </section>
+
+        <section style={{ marginTop: 32 }}>
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>{p.name} changelog questions</h2>
+          <div style={{ display: "grid", gap: 12 }}>
+            {providerFaq(p.name).map((f) => (
+              <div key={f.q} style={{ border: "1px solid var(--border)", borderRadius: 12, padding: "14px 16px", background: "var(--surface)" }}>
+                <h3 style={{ fontSize: 15.5, margin: "0 0 6px" }}>{f.q}</h3>
+                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: "var(--muted-strong, #55555f)" }}>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <p style={{ marginTop: 26, fontSize: 14, lineHeight: 1.7, color: "var(--muted-strong, #55555f)" }}>
           Want to know which {p.name} APIs <em>your</em> code uses?{" "}

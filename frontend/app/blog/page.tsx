@@ -43,6 +43,24 @@ export default function BlogIndexPage() {
         Working methods for reading provider changelogs, handling deprecations and finding the exact code a change affects. No rankings, no vendor hype — just the workflow.
       </p>
 
+      <section style={{ marginBottom: 30 }}>
+        <h2 className="h2" style={{ fontSize: 18, marginBottom: 10 }}>What these guides cover</h2>
+        <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 8, fontSize: 14.5, lineHeight: 1.7, color: "var(--muted-strong, #55555f)" }}>
+          <li>API change monitoring and how to track provider changelogs without missing what affects your code.</li>
+          <li>Breaking API changes, API versioning and deprecation notices — and when each one needs action.</li>
+          <li>Third-party API dependencies, SDK version mismatches and the limits of static detection.</li>
+          <li>Code impact analysis: finding the affected files, call sites and lines after a provider change.</li>
+          <li>Practical GitHub repository scanning and an API change monitoring workflow for engineering teams.</li>
+        </ul>
+        <p style={{ margin: "12px 0 0", fontSize: 13.5, color: "var(--muted)" }}>
+          Every guide stands on its own and links to the relevant{" "}
+          <Link href="/docs" style={{ color: "var(--accent-text, #4d7c0f)" }}>documentation</Link>{" "}
+          and{" "}
+          <Link href="/api-change-monitoring" style={{ color: "var(--accent-text, #4d7c0f)" }}>product workflow</Link>{" "}
+          only where it is genuinely useful.
+        </p>
+      </section>
+
       <section style={{ marginBottom: 36 }}>
         <h2 className="h2" style={{ fontSize: 18, marginBottom: 12 }}>Topics</h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>

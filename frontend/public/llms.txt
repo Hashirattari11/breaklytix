@@ -13,6 +13,12 @@ Breaklytix is a web application for engineering teams that depend on third-party
 - [About](https://breaklytix.site/about): what the product does and how it is built.
 - [Security](https://breaklytix.site/security): access, encryption and data-handling controls.
 - [Contact](https://breaklytix.site/contact): support and sales contact.
+- [Blog](https://breaklytix.site/blog): developer guides on changelog reading, deprecations, breaking changes and code impact.
+- [API changelog hub](https://breaklytix.site/changelogs): verified public changelog entries for OpenAI, Stripe, Twilio and Shopify.
+- [OpenAI changelog](https://breaklytix.site/changelogs/openai): verified OpenAI change history with official sources.
+- [Stripe changelog](https://breaklytix.site/changelogs/stripe): verified Stripe change history with official sources.
+- [Twilio changelog](https://breaklytix.site/changelogs/twilio): verified Twilio change history with official sources.
+- [Shopify changelog](https://breaklytix.site/changelogs/shopify): verified Shopify change history with official sources.
 
 ## Documentation
 
@@ -44,7 +50,10 @@ Breaklytix is a web application for engineering teams that depend on third-party
 - The Anomalies view is a filtered list of open reliability findings with high or critical risk, not statistical anomaly detection.
 - Ten notification preferences are stored. Only Breaking change alerts and the Weekly digest currently gate email. Scan-result, welcome, agency-invite and test messages are transactional.
 - Alert email is capped at five per user per day and deduplicated within a 60-minute window. The weekly digest follows its own weekly schedule.
-- Slack mirrors matched breaking-change alerts only and is notification-only. Fix approvals happen in the dashboard.
+- Slack, Discord and Microsoft Teams mirror matched breaking-change alerts; each connection is per user, webhook-based for Discord/Teams, and notification-only. Fix approvals happen in the dashboard.
+- GitHub pull requests can be checked automatically by the Breaklytix GitHub App: added lines are scanned, a reviewable comment is posted (deduplicated), and a `breaklytix/pr-check` commit status is set according to a per-repository severity policy. No repository is modified without explicit approval.
+- The dependency and SDK mapper parses `package.json`, `requirements.txt`, `pyproject.toml`, `go.mod`, `Gemfile.lock` and `composer.json`, and compares cataloged provider SDK majors against a small verified catalog. Uncataloged packages are reported as not evaluated, not as safe.
+- A public badge at `/badge/{owner}/{repo}.svg` shows the latest public scan summary for a repository in a README. It uses only public scan data.
 - There is no daily status email.
 - Plans: Starter $500/month for 10 monitored APIs, Growth $2,000/month for 50, Enterprise $10,000/month with unlimited monitored APIs. Limits are per account, not per repository.
 - Every plan starts with a 10-day unlimited trial and no credit card. If the trial ends without a subscription, the account continues with the default limit of 10 monitored APIs; monitoring does not pause.
