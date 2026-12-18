@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
 import SeoLandingPage from "@/components/SeoLandingPage";
 
-const SEO_TITLE = "Third-Party API Monitoring for Your Code";
-const SEO_DESCRIPTION = "Monitor the third-party APIs your repositories depend on: detect API usage in code and alert on breaking changes from provider changelogs.";
+const SEO_TITLE = "Third Party API Monitoring for Developers";
+const SEO_DESCRIPTION = "Third party API monitoring for developers: track external API dependencies, detect usage in code and monitor changelogs for breaking changes.";
 
 export const metadata: Metadata = {
   title: SEO_TITLE,
@@ -72,6 +72,18 @@ const faqs = [
   {
     q: "Can I try it without an account?",
     a: "Yes. The instant repo scan on the homepage analyses a public GitHub repository and reports the APIs it uses plus a code health score, with no account required.",
+  },
+  {
+    q: "How do you monitor third-party API changes?",
+    a: "Combine two views: the provider side (official changelogs and release notes) and the code side (which endpoints and SDKs your repositories actually call). Monitoring is useful only when a change from the provider is matched to real usage in your code; otherwise it is just a changelog digest.",
+  },
+  {
+    q: "How do you track external API dependencies?",
+    a: "Scan your repositories for imports, package manifests, HTTP endpoint strings and environment variable names. That produces an inventory of third-party APIs your application depends on — including dependencies that never appear in a lockfile — which can then be monitored for changes.",
+  },
+  {
+    q: "Why is third-party API dependency monitoring important?",
+    a: "Because external APIs change on their own schedule and a dependency file does not list REST endpoints, model identifiers or environment variables. Without monitoring, a provider change is discovered when a request fails in production rather than while there is still time to migrate.",
   },
 ];
 

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL, pageOpenGraph } from "@/lib/site";
 import SeoLandingPage from "@/components/SeoLandingPage";
 
-const SEO_TITLE = "API Change Monitoring for Your Codebase";
-const SEO_DESCRIPTION = "API change monitoring that tracks 44 provider changelogs and maps breaking changes to the exact files in your GitHub repositories.";
+const SEO_TITLE = "API Change Monitoring Tool for Developers";
+const SEO_DESCRIPTION = "API change monitoring tool that tracks 44 provider changelogs, detects breaking changes and maps every change to the affected files in your code.";
 
 export const metadata: Metadata = {
   title: SEO_TITLE,
@@ -72,6 +72,18 @@ const faqs = [
   {
     q: "Is there a free way to try it?",
     a: "Yes. The instant repo scan on the homepage analyses a public GitHub repository and reports the APIs it uses plus a code health score, with no account required.",
+  },
+  {
+    q: "How do developers monitor third-party API changes?",
+    a: "Start with an inventory of the third-party APIs your code calls, then watch the official changelogs of those providers. Breaklytix automates that workflow: it scans connected GitHub repositories for SDK imports, endpoints and environment variables, fetches provider changelogs daily, and matches each classified change to the file and line that uses it.",
+  },
+  {
+    q: "What does automated API change detection look for?",
+    a: "It looks for published provider changes — breaking changes, deprecations, version changes, field and parameter changes, and authentication changes — then checks whether your code calls the affected surface. A change is reported as a risk only when there is a concrete code overlap, not merely because the provider name appears.",
+  },
+  {
+    q: "How can I track API changes without reading every changelog?",
+    a: "Use a dedicated API change tracking tool that watches official sources for you and sends alerts only for changes that match your detected usage. You still review each alert and decide whether to change code; automated detection is a signal, not proof that your integration is safe.",
   },
 ];
 

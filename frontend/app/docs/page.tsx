@@ -56,6 +56,13 @@ export default function DocsPage() {
         ))}
 
         <section style={{ marginTop: 40 }}>
+          <h2 className="h2" style={{ fontSize: 20, marginBottom: 10 }}>Reference</h2>
+          <Link href="/docs/glossary" style={{ color: "var(--accent-text, #4d7c0f)" }}>
+            API monitoring glossary — key terms defined
+          </Link>
+        </section>
+
+        <section style={{ marginTop: 40 }}>
           <h2 className="h2" style={{ fontSize: 20, marginBottom: 10 }}>From the engineering blog</h2>
           <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 8, fontSize: 14.5, lineHeight: 1.6 }}>
             <li><Link href="/blog/reading-api-changelogs" style={{ color: "var(--accent-text, #4d7c0f)" }}>How to read an API changelog without missing impact</Link></li>

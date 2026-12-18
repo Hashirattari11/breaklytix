@@ -167,6 +167,53 @@ export function getArticle(slug: string): BlogArticle | undefined {
   return BLOG_ARTICLES.find((a) => a.slug === slug);
 }
 
+/** Question-style answers for each article, rendered visibly and mirrored in
+ *  FAQPage JSON-LD. Sources are the article's own documented explanations. */
+export const BLOG_FAQS: Record<string, { q: string; a: string }[]> = {
+  "reading-api-changelogs": [
+    {
+      q: "How do developers monitor third-party API changes?",
+      a: "Identify which third-party APIs your code calls, watch those providers' official changelogs, and check each entry against your own usage. The useful question is whether a change touches a surface you actually call — not whether a provider published something.",
+    },
+    {
+      q: "How can you detect API changes automatically?",
+      a: "Use a tool that fetches official provider changelogs on a schedule, classifies each entry and matches it against a repository scan of SDK imports, endpoints and symbols. Keep a human review step: automated matching is evidence to triage, not proof of an outage.",
+    },
+    {
+      q: "What is an API change tracking tool?",
+      a: "A tool that records provider changes with their source and date, then points at the code locations that use the affected API. Breaklytix does this by combining daily changelog monitoring with file-and-line detection from repository scans.",
+    },
+  ],
+  "deprecation-vs-breaking-change": [
+    {
+      q: "How do you track API deprecations?",
+      a: "Record the provider's notice, the affected endpoint, field, parameter or SDK method, and any published retirement date. Only show a date the provider actually published. Map those surfaces to your code so migration can be scheduled while the API still works.",
+    },
+    {
+      q: "How can you prevent API integration failures?",
+      a: "Treat deprecations as scheduled work and breaking changes as urgent triage. Watch official notices, keep an inventory of your API usage, and verify the affected call sites before a provider removes or alters the surface.",
+    },
+    {
+      q: "What is API version deprecation monitoring?",
+      a: "It means watching announcements that a version or endpoint will be retired, then locating your use of that version. Breaklytix labels deprecations separately from breaking changes and matches them to the SDK calls detected in connected repositories.",
+    },
+  ],
+  "find-code-affected-by-api-change": [
+    {
+      q: "How do I identify affected code when API changes?",
+      a: "List the SDK imports, package dependencies, endpoint strings, method calls and environment variables in your repositories with file paths and line numbers. Match the exact surface named in the provider notice against that list, then review the matched call sites.",
+    },
+    {
+      q: "What is API dependency mapping?",
+      a: "A map of which third-party APIs each repository uses and where: provider, package, endpoint, symbol, file and line. It turns a broad provider announcement into a short list of code locations to inspect.",
+    },
+    {
+      q: "Can static analysis detect every affected file?",
+      a: "No. Static analysis sees imports, literals and call sites, but it cannot observe runtime-only behaviour or every indirect dependency. Breaklytix reports confidence and evidence, and labels uncertain findings for manual review.",
+    },
+  ],
+};
+
 export function categories(): { slug: string; label: string }[] {
   const seen = new Map<string, string>();
   for (const a of BLOG_ARTICLES) if (!seen.has(a.category)) seen.set(a.category, a.categoryLabel);

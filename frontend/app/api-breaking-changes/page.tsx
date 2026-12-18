@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
 import SeoLandingPage from "@/components/SeoLandingPage";
 
-const SEO_TITLE = "API Breaking Changes: Detect Them Before Production";
-const SEO_DESCRIPTION = "Detect API breaking changes from official provider changelogs and see the exact files and lines in your code that need review.";
+const SEO_TITLE = "API Breaking Change Detection & Alerts";
+const SEO_DESCRIPTION = "API breaking change detection from official provider changelogs. Learn how to detect API breaking changes before production with file-level impact.";
 
 export const metadata: Metadata = {
   title: SEO_TITLE,
@@ -72,6 +72,18 @@ const faqs = [
   {
     q: "Can I scan a public repo without signing up?",
     a: "Yes. The instant repo scan on the homepage analyses a public GitHub repository and reports the APIs it uses plus a code health score, with no account required.",
+  },
+  {
+    q: "How can you detect API breaking changes before production?",
+    a: "Monitor the provider's official changelog, extract the exact changed surface (endpoint, field, parameter, version or auth rule), and check that surface against your own code. Breaklytix does both: daily changelog monitoring plus a repository scan that points at the file and line where the API is used, with a confidence rating for triage.",
+  },
+  {
+    q: "What should an API breaking change detector include?",
+    a: "Official provider sources rather than scraped aggregators, classification of the change type, matching against your detected code usage, file and line references, a link to the original notice, and an honest confidence level. It should never claim to guarantee detection of every possible change.",
+  },
+  {
+    q: "How do API breaking changes affect applications?",
+    a: "A breaking change can make an existing request fail or return a different shape: a removed endpoint, renamed field, new required parameter or authentication change. When the application still calls the old surface, the failure appears at runtime — often in production — even though the code compiled and tests passed.",
   },
 ];
 

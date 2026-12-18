@@ -4,9 +4,9 @@ import { SITE_URL, SITE_DESCRIPTION, pageOpenGraph } from "../lib/site";
 import { jsonLdHtml } from "../lib/jsonld";
 import { LANDING_FAQ } from "../lib/landing-faq";
 
-const PAGE_TITLE = "API Change Monitoring & Code Impact | Breaklytix";
+const PAGE_TITLE = "API Breaking Change Detection & Monitoring | Breaklytix";
 const PAGE_DESCRIPTION =
-  "API change monitoring that tracks 44 provider changelogs, detects breaking changes and maps them to the exact files in your GitHub repositories.";
+  "API breaking change detection that monitors 44 provider changelogs, tracks API changes and maps affected files in your GitHub repositories.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },

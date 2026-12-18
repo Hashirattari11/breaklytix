@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
 import SeoLandingPage from "@/components/SeoLandingPage";
 
-const SEO_TITLE = "API Deprecation Monitoring for Your Stack";
-const SEO_DESCRIPTION = "Track API deprecations across 44 providers and see which deprecated calls are still in your code before the provider removes them.";
+const SEO_TITLE = "API Deprecation Monitoring & Tracking";
+const SEO_DESCRIPTION = "API deprecation monitoring and tracking across 44 providers. Detect deprecated API endpoints and SDK calls in your code before removal.";
 
 export const metadata: Metadata = {
   title: SEO_TITLE,
@@ -72,6 +72,18 @@ const faqs = [
   {
     q: "How are deprecation alerts delivered?",
     a: "Alerts are shown in the dashboard and can be delivered by email when a matched change is detected.",
+  },
+  {
+    q: "How do you track API deprecations across providers?",
+    a: "Follow each provider's official deprecation notices and record the affected endpoint, field, parameter or SDK method and any published retirement date. Breaklytix monitors 44 providers daily, labels deprecations separately from breaking changes, and matches them to the calls detected in your repositories.",
+  },
+  {
+    q: "How do you detect deprecated API endpoints in code?",
+    a: "Scan your repositories for SDK imports, endpoint strings, method calls and environment variable names tied to the deprecated surface. Each detection keeps its file path and line number, so you can migrate the exact call sites instead of searching the whole codebase.",
+  },
+  {
+    q: "What is API sunset monitoring?",
+    a: "Sunset monitoring means watching for the date a provider will remove an API version or endpoint. Only show a date when the provider actually published one; 'no date announced' is an honest answer. Breaklytix surfaces deprecation notices early so migration can be planned before removal.",
   },
 ];
 

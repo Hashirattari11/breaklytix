@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BlogShell from "@/components/BlogShell";
-import { BLOG_ARTICLES, getArticle, relatedArticles, type BlogBlock } from "@/lib/blog";
+import { BLOG_ARTICLES, BLOG_FAQS, getArticle, relatedArticles, type BlogBlock } from "@/lib/blog";
 import { jsonLdHtml } from "@/lib/jsonld";
 import { SITE_NAME, SITE_URL, pageOpenGraph } from "@/lib/site";
 
@@ -90,6 +90,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     image: { "@type": "ImageObject", url: a.featuredImage, width: 1200, height: 630 },
     keywords: a.tags.join(", "),
   };
+  const faqs = BLOG_FAQS[a.slug] || [];
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -112,6 +113,22 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(breadcrumbLd) }} />
+      {faqs.length > 0 ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLdHtml({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            }),
+          }}
+        />
+      ) : null}
 
       <article>
         <div style={{ fontSize: 12.5, color: "var(--muted)", marginBottom: 10 }}>
@@ -141,6 +158,20 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
 
         {a.blocks.map((b, i) => <Block key={i} block={b} />)}
       </article>
+
+        {faqs.length > 0 && (
+          <section style={{ marginTop: 36 }}>
+            <h2 className="h2" style={{ fontSize: 22, margin: "0 0 12px" }}>Questions developers ask</h2>
+            <div style={{ display: "grid", gap: 12 }}>
+              {faqs.map((f) => (
+                <div key={f.q} style={{ border: "1px solid var(--border)", borderRadius: 12, padding: "14px 16px", background: "var(--surface)" }}>
+                  <h3 style={{ fontSize: 16, margin: "0 0 6px" }}>{f.q}</h3>
+                  <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.7, color: "var(--muted-strong, #55555f)" }}>{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
       <section style={{ marginTop: 40, border: "1px solid var(--border, #232327)", borderRadius: 12, padding: 20, background: "var(--p-bg-soft, #101012)" }}>
         <h2 className="h2" style={{ fontSize: 18, margin: "0 0 8px" }}>Product connection</h2>

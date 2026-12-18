@@ -118,5 +118,11 @@ export function allEntries(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" as const,
     priority: path === "/changelogs" ? 0.7 : 0.6,
   }));
-  return [...coreEntries(), ...docEntries(), ...legalEntries(), ...blogEntries(), ...changelog];
+  const glossary = [{
+    url: `${SITE_URL}/docs/glossary`,
+    lastModified: "2026-12-18",
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }];
+  return [...coreEntries(), ...docEntries(), ...legalEntries(), ...blogEntries(), ...changelog, ...glossary];
 }

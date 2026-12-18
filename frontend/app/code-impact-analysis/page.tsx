@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
 import SeoLandingPage from "@/components/SeoLandingPage";
 
-const SEO_TITLE = "Code Impact Analysis for API Changes";
-const SEO_DESCRIPTION = "Map every provider change to the repositories, files and lines that call the affected endpoint, so you know exactly what to fix.";
+const SEO_TITLE = "API Change Impact Analysis & Code Mapping";
+const SEO_DESCRIPTION = "API change impact analysis that maps provider changes to affected files, functions and lines in your GitHub repositories, with code references.";
 
 export const metadata: Metadata = {
   title: SEO_TITLE,
@@ -72,6 +72,18 @@ const faqs = [
   {
     q: "Is there a free way to try it?",
     a: "Yes. The instant repo scan on the homepage analyses a public GitHub repository and reports the APIs it uses plus a code health score, with no account required.",
+  },
+  {
+    q: "How do I identify the code affected by an API change?",
+    a: "Build an inventory of API usage first: SDK imports, package dependencies, endpoint strings, object and method calls, and environment variables, each with a file path and line number. Then match the exact surface named in the provider's notice against that inventory and review the resulting call sites.",
+  },
+  {
+    q: "What is API dependency impact analysis?",
+    a: "It is the practice of connecting a provider-side change to the code that depends on it. Instead of reporting that a provider changed something, an impact analysis names the repository, file and function that call the affected API, so a team can decide what to update and verify.",
+  },
+  {
+    q: "How do you find affected files from an API change?",
+    a: "Use a repository scanner that records the location of every detected third-party API usage. A provider change can then be matched to those locations, producing a concrete list of files and lines rather than a brand-level guess. Static analysis still cannot confirm runtime-only behaviour.",
   },
 ];
 
