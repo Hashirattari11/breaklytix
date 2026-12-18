@@ -1624,7 +1624,7 @@ svg {
 
 /* Landing mobile-only CTA in the top nav. */
 .landing-nav-cta-mobile { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .landing-nav-cta-mobile {
     display: inline-flex;
     padding: 8px 14px;

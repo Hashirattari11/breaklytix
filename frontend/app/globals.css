@@ -973,12 +973,15 @@ h2 {
   }
 }
 
+@media (max-width: 900px) {
+  .landing-nav-links {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .section {
     padding: 60px 16px;
-  }
-  .landing-nav-links {
-    display: none;
   }
   .steps {
     grid-template-columns: 1fr;
