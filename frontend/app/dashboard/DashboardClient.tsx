@@ -459,7 +459,7 @@ export default function DashboardClient() {
 
       {/* ── API Performance ────────────────────────────────────── */}
       <div className="mc-panel">
-        <h3>API Performance</h3>
+        <h2>API Performance</h2>
         {perfBars.length === 0 ? (
           <p className="mc-empty">
             No performance history yet — error telemetry begins once monitoring runs. (Response-time
@@ -477,7 +477,7 @@ export default function DashboardClient() {
 
       {/* ── Open Incidents ─────────────────────────────────────── */}
       <div className="mc-panel">
-        <h3>Open Incidents</h3>
+        <h2>Open Incidents</h2>
         {openIncidents.length === 0 ? (
           <p className="mc-empty">No active incidents.</p>
         ) : (
@@ -501,7 +501,7 @@ export default function DashboardClient() {
 
       {/* ── API Usage (real: changelog monitors + code detections) ───────────────────────────────── */}
       <div className="mc-panel">
-        <h3>API Usage</h3>
+        <h2>API Usage</h2>
         <div className="mc-grid mc-cards" style={{ marginBottom: 12 }}>
           <StatCard
             label="Integrations in Code"
@@ -526,7 +526,7 @@ export default function DashboardClient() {
 
       {/* ── Recent Activity ────────────────────────────────────── */}
       <div className="mc-panel">
-        <h3>Recent Activity</h3>
+        <h2>Recent Activity</h2>
         {activity.length === 0 ? (
           <p className="mc-empty">
             No activity yet — events appear when providers are connected, keys verified, incidents
@@ -550,7 +550,7 @@ export default function DashboardClient() {
 
       {/* ── Code Intelligence pointer (repository data lives on repo pages) ──── */}
       <div className="mc-panel">
-        <h3>Code Intelligence</h3>
+        <h2>Code Intelligence</h2>
         {!stats || (stats.repos === 0 && (repos ?? []).length === 0) ? (
           <p className="mc-empty">
             No repositories monitored. <Link href="/dashboard/repos" style={{ color: "var(--accent)" }}>Connect a GitHub repository</Link> to enable code intelligence.
@@ -567,7 +567,7 @@ export default function DashboardClient() {
       {/* ── Breaks + Issues (two-column on wide screens) ───────── */}
       <div className="mc-grid mc-panels">
       <div className="mc-panel">
-        <h3>Potential API Breaks</h3>
+        <h2>Potential API Breaks</h2>
         {!alerts ? (
           <p className="mc-empty">No alert data available.</p>
         ) : openAlerts.length === 0 ? (
@@ -605,7 +605,7 @@ export default function DashboardClient() {
 
       {/* ── Open Health Issues (real, severity-sorted, linked) ───── */}
       <div className="mc-panel">
-        <h3>Open Health Issues</h3>
+        <h2>Open Health Issues</h2>
         {!errors ? (
           <p className="mc-empty">No issue data available.</p>
         ) : openIssues.length === 0 ? (
@@ -645,7 +645,7 @@ export default function DashboardClient() {
 
       {/* ── Quick Actions ──────────────────────────────────────── */}
       <div className="mc-panel">
-        <h3>Quick Actions</h3>
+        <h2>Quick Actions</h2>
         <div className="mc-actions">
           <Link href="/dashboard/repos" className="btn btn-primary">+ Connect Repository</Link>
           <Link href="/dashboard/health/scanner" className="btn btn-secondary">Run Repository Scan</Link>

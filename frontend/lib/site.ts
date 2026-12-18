@@ -18,6 +18,11 @@ export const SUPPORT_EMAIL =
 export const LAUNCHSTAG_URL = "https://launchstag.com";
 export const LAUNCHSTAG_BADGE_SRC = "https://launchstag.com/badge-dark.svg";
 
+// Verified public profiles of the project, used for Organization `sameAs`.
+// Only real, public URLs belong here: no unregistered handles or placeholder
+// social accounts (that would fabricate an entity).
+export const ORG_SAME_AS: string[] = ["https://github.com/Hashirattari11/breaklytix"];
+
 // ShipNLaunch directory listing. Same deal as Launchstag: the badge links back
 // to the listing and is rendered in the public footers; the SVG host must be
 // allow-listed in the CSP (see next.config.js `img-src`).

@@ -123,10 +123,12 @@ export default function InteractiveStory() {
         .story-stage { border:1px solid rgba(255,255,255,0.12); border-radius:18px; background:rgba(10,10,11,0.6); overflow:hidden; }
         .story-stage-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); }
         .story-stage-label { font-size:12.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:rgba(255,255,255,0.55); }
-        .story-dots { display:flex; gap:7px; }
-        .story-dot { width:9px; height:9px; border-radius:50%; border:none; padding:0; cursor:pointer; background:rgba(255,255,255,0.2); transition:all .2s ease; }
-        .story-dot[aria-current="true"] { background:#c8f542; transform:scale(1.25); }
-        .story-dot.done { background:rgba(200,245,66,0.55); }
+        .story-dots { display:flex; gap:4px; }
+        .story-dot { width:24px; height:24px; border-radius:50%; border:none; padding:0; cursor:pointer; background:transparent; display:inline-flex; align-items:center; justify-content:center; position:relative; }
+        .story-dot::after { content:""; width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,0.3); transition:all .2s ease; }
+        .story-dot[aria-current="true"]::after { background:#c8f542; transform:scale(1.3); }
+        .story-dot.done::after { background:rgba(200,245,66,0.6); }
+        .story-dot:focus-visible { outline:2px solid #c8f542; outline-offset:2px; }
         .story-body { padding:26px 24px; min-height:280px; }
         .story-time { font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px; }
         .story-h { font-size:21px; font-weight:800; margin:0 0 12px; line-height:1.3; }
@@ -186,13 +188,13 @@ export default function InteractiveStory() {
         <div className="story-stage">
           <div className="story-stage-head">
             <span className="story-stage-label">{p.name} scenario</span>
-            <div className="story-dots" role="tablist" aria-label="Story steps">
+            <div className="story-dots" role="group" aria-label="Story steps">
               {Array.from({ length: STEPS }).map((_, i) => (
                 <button
                   key={i}
                   type="button"
                   className={`story-dot ${i < step ? "done" : ""}`}
-                  aria-current={i === step}
+                  aria-current={i === step ? "step" : undefined}
                   aria-label={`Go to step ${i + 1}`}
                   onClick={() => go(i)}
                 />

@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
+import { ORG_SAME_AS, SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 import { jsonLdHtml } from "@/lib/jsonld";
 
 /**
@@ -44,6 +44,7 @@ export function ContactPageJsonLd() {
       "@type": "Organization",
       name: SITE_NAME,
       url: `${SITE_URL}/`,
+      sameAs: ORG_SAME_AS,
       contactPoint: [
         {
           "@type": "ContactPoint",

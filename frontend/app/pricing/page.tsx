@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PricingClient from "../../components/PricingClient";
 import { PRICING_FAQ } from "../../lib/pricing-faq";
-import { SITE_URL, SITE_NAME, pageOpenGraph } from "../../lib/site";
+import { ORG_SAME_AS, SITE_URL, SITE_NAME, pageOpenGraph } from "../../lib/site";
 import { jsonLdHtml } from "../../lib/jsonld";
 
 export const metadata: Metadata = {
@@ -26,6 +26,7 @@ const PRICING_JSON_LD = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
+      sameAs: ORG_SAME_AS,
       logo: `${SITE_URL}/logo.png`,
     },
     {

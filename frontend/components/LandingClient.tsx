@@ -538,7 +538,7 @@ export default function LandingPage() {
           background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);
         }
         .aha-risk-cell.aha-why { flex: 1; min-width: 160px; }
-        .aha-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: #8b8b93; }
+        .aha-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: #a8a8b0; }
         .aha-confidence { font-size: 17px; font-weight: 800; color: #ff8a8a; font-variant-numeric: tabular-nums; }
         .aha-why-text { font-size: 12px; color: #a1a1aa; line-height: 1.45; }
         .aha-action { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(200,245,66,0.08); border: 1px solid rgba(200,245,66,0.25); }
@@ -549,7 +549,7 @@ export default function LandingPage() {
           color: #0b1020; background: linear-gradient(135deg, #c8f542, #a8d92e);
           border-radius: 8px; padding: 6px 12px;
         }
-        .aha-action-meta { font-family: var(--font-mono); font-size: 11px; color: #8b8b93; }
+        .aha-action-meta { font-family: var(--font-mono); font-size: 11px; color: #a8a8b0; }
 
         /* ─── Before / After ─── */
         .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1050px; margin: 0 auto; }

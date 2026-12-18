@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LandingClient from "../components/LandingClient";
-import { SITE_URL, SITE_DESCRIPTION, pageOpenGraph } from "../lib/site";
+import { ORG_SAME_AS, SITE_URL, SITE_DESCRIPTION, pageOpenGraph } from "../lib/site";
 import { jsonLdHtml } from "../lib/jsonld";
 import { LANDING_FAQ } from "../lib/landing-faq";
 
@@ -52,6 +52,7 @@ const jsonLd = {
       "@id": SITE_URL + "/#organization",
       name: "Breaklytix",
       url: SITE_URL + "/",
+      sameAs: ORG_SAME_AS,
       logo: SITE_URL + "/logo.png",
     },
     {

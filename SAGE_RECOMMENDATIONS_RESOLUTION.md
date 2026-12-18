@@ -1,7 +1,12 @@
 # Sage Recommendations — Resolution
 
-**Source:** `sage-recommendations-breaklytix.site-2026-12-18T17-58-31 (1).csv`
+**Sources:**
+- `sage-recommendations-breaklytix.site-2026-12-18T17-58-31 (1).csv` (first report)
+- `sage-recommendations-breaklytix.site-2026-12-18T18-27-17.md` (second report, Score 53/100, Grade D)
+
 **Date:** 2026-12-18
+
+**Both reports were generated for `https://breaklytix.site/dashboard`** (the second report states it on line 3), an authenticated, noindex application page.
 
 ---
 
@@ -23,6 +28,8 @@ Live verification of `/dashboard`:
 
 **Adding H1, FAQ, schema or public content to `/dashboard` would weaken privacy and contradict the whole SEO design. It was deliberately NOT done.**
 
+The second report's keyword-density tables list private repository names and internal findings (e.g. repo names, "possible hardcoded api secret"). That content must never be optimized for search engines.
+
 ## 2. Public pages — actual live state
 
 | Page | H1 | H2 | Words | JSON-LD | Question headings | Robots |
@@ -38,28 +45,34 @@ Across 47 public URLs: 47/47 one H1, self-canonical, `index, follow`, valid JSON
 | Sage item | Action |
 |---|---|
 | No skip-to-content link | **Implemented** globally: visually hidden "Skip to content" link in root layout, `id="main-content"` added to public/dashboard main wrappers (focus reveals link). |
+| No H1 on `/dashboard` | **Implemented** in the server-rendered dashboard loading state (`<h1>Monitoring Overview</h1>`), matching the heading the hydrated client shows. No private data added. |
+| Heading hierarchy skipped levels (`/dashboard`) | **Implemented**: the 8 panel headings under the page H1 were H3 → now H2; `.mc-panel h2` styling kept identical. |
+| No JSON-LD / GEO schema on public pages | **Improved**: `/changelogs` now emits FAQPage JSON-LD matching its visible FAQ; the 5 SEO landing pages now include an `Organization` node (with verified `sameAs`) referenced as the WebSite publisher. |
 
 ## 4. Recommendations already satisfied / not applicable
 
 | Sage item | Evidence / decision |
 |---|---|
 | No JSON-LD / GEO schema | Public pages already ship Organization, WebSite, SoftwareApplication, Article/TechArticle, FAQPage, BreadcrumbList, CollectionPage — 0 parse errors. |
-| Text-to-HTML 1%, 0 words | Measured on `/dashboard` shell only. Public pages have 400–3,500 visible words. |
-| Very few headings | Public pages have 9–19 H2s; dashboard intentionally none. |
+| Text-to-HTML 8%, 0 words | Measured on `/dashboard` shell only. Public pages have 400–3,500 visible words. |
+| Very few headings | Public pages have 9–19 H2s; dashboard intentionally none in the shell. |
 | Semantic HTML tags | Public pages use header/nav/main/section/article/aside/time; dashboard is an app shell. |
 | No publication date | Real dates exist on blog (`datePublished`/`dateModified`) and docs (`dateModified`); marketing pages are not dated articles. |
-| 1 image without `loading="lazy"` | Images are header logos (above the fold) and footer directory badges. The badges are deliberately NOT lazy — verifiers need them requested without scrolling; documented earlier in `components/LaunchstagBadge.tsx` and `ShipNLaunchBadge.tsx`. |
+| 1 image without `loading="lazy"` | Images are header logos (above the fold) and footer directory badges. The badges are deliberately NOT lazy — verifiers need them requested without scrolling; documented in `components/LaunchstagBadge.tsx` and `ShipNLaunchBadge.tsx`. |
 | 2 render-blocking scripts | Live homepage scripts all have `async` (Next.js chunks); GTM loads `afterInteractive`. No render-blocking script found. |
 | No question headings / definition patterns / FAQPage | Public landing pages and glossary have question headings, concise answer paragraphs and FAQPage JSON-LD. |
 | `speakable` schema | Not added — Google retired speakable for general sites; adding it would not improve a score and could be misleading. |
+| Reading ease 32 / word complexity | Computed on the private dashboard's data labels, not on public prose. Public guides use plain sentences. |
+| High keyword density "api" 3.75% | Dashboard UI labels, not authored copy. No public page was stuffed. |
 | Canonical mismatch `/dashboard → /` | Not true live (canonical is absent on the private route). No change; private routes must not gain a public canonical. |
 
 ## 5. Score context
 
-- Lighthouse CLI (local): **SEO 100**, Accessibility 88, Best Practices 92.
+- Lighthouse CLI (local): **SEO 100**, Accessibility 88 (pre-fix), Best Practices 92.
 - PSI production lab: Performance 99, SEO 100.
-- Remaining real accessibility items (color-contrast, ARIA children, tap targets, console errors) are tracked in `PAGE_SPEED_AUDIT.md` — separate from the Sage false positives.
+- Accessibility fixes in this cycle: contrast, ARIA role/children, 24×24 tap targets, skip link, dashboard heading hierarchy.
+- Sage's 53/100 measures an app shell that is intentionally excluded from search; it is not the public site score.
 
 ## 6. Verdict
 
-The Sage CSV is a **false-positive set caused by scanning an authenticated private route**. Nothing was added to private pages; one legitimate accessibility improvement (skip link) was implemented. No private data or authentication behaviour was changed.
+Both Sage reports are **false-positive sets caused by scanning an authenticated private route**. Nothing was added to private pages except genuine semantics (H1 + heading levels); the private boundary was preserved. Legitimate public AEO/GEO gaps (`/changelogs` FAQ schema, Organization entity on SEO pages) were implemented.

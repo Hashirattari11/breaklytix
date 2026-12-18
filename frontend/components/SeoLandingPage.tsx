@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LegalFooter } from "./LegalLayout";
 import { LogoMark } from "./Logo";
-import { SITE_NAME, SITE_URL, pageOpenGraph } from "@/lib/site";
+import { SITE_NAME, SITE_URL, pageOpenGraph, ORG_SAME_AS } from "@/lib/site";
 import { jsonLdHtml } from "@/lib/jsonld";
 
 export type SeoSection = {
@@ -37,12 +37,20 @@ export default function SeoLandingPage({
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/logo.png`,
+        sameAs: ORG_SAME_AS,
+      },
+      {
         "@type": "WebPage",
         "@id": `${url}#page`,
         url,
         name: `${title} · ${SITE_NAME}`,
         description,
-        isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/` },
+        isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#organization` } },
       },
       {
         "@type": "FAQPage",

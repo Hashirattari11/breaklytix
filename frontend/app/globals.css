@@ -2705,7 +2705,7 @@ body {
     grid-template-columns: 1fr !important;
   }
   .page-header,
-  .mc-panel h3 {
+  .mc-panel h2, .mc-panel h3 {
     flex-wrap: wrap;
   }
   .table.responsive-cards tr {

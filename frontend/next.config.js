@@ -113,7 +113,7 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              scriptSrc,
+              scriptSrc + " https://www.googletagmanager.com",
               "style-src 'self' 'unsafe-inline'",
               // The only external images are the directory listing badges
               // (Launchstag and ShipNLaunch static SVGs). Everything else is
@@ -122,7 +122,7 @@ const nextConfig = {
               // allowing the two explicitly allow-listed hosts.
               "img-src 'self' data: blob: https://launchstag.com https://www.shipnlaunch.com",
               "font-src 'self' data:",
-              "connect-src 'self'" + apiSrc + " https://api.github.com https://github.com" + localApiSrc + " https://api.paddle.com",
+              "connect-src 'self'" + apiSrc + " https://api.github.com https://github.com" + localApiSrc + " https://api.paddle.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com",
               "frame-src 'self'",
               "base-uri 'self'",
               "form-action 'self'",
