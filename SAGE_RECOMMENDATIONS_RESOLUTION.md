@@ -3,6 +3,7 @@
 **Sources:**
 - `sage-recommendations-breaklytix.site-2026-12-18T17-58-31 (1).csv` (first report)
 - `sage-recommendations-breaklytix.site-2026-12-18T18-27-17.md` (second report, Score 53/100, Grade D)
+- `sage-recommendations-breaklytix.site-2026-12-18T18-49-02.csv` (third report)
 
 **Date:** 2026-12-18
 
@@ -68,10 +69,17 @@ Across 47 public URLs: 47/47 one H1, self-canonical, `index, follow`, valid JSON
 
 ## 5. Score context
 
-- Lighthouse CLI (local): **SEO 100**, Accessibility 88 (pre-fix), Best Practices 92.
-- PSI production lab: Performance 99, SEO 100.
-- Accessibility fixes in this cycle: contrast, ARIA role/children, 24×24 tap targets, skip link, dashboard heading hierarchy.
-- Sage's 53/100 measures an app shell that is intentionally excluded from search; it is not the public site score.
+Verified against **production** with Lighthouse CLI on 2026-12-18:
+
+| Category | Production score |
+|---|---:|
+| Accessibility | **100** |
+| Best Practices | **100** |
+| SEO | **100** |
+
+Performance varies by measuring environment (local CLI 67 with CPU throttling vs PSI production lab 99); it does not affect the three categories above.
+
+To evaluate the public website, run Sage on `https://breaklytix.site/` (or a public landing/docs URL), **not** on `/dashboard`.
 
 ## 6. Verdict
 
