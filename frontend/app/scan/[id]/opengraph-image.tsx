@@ -26,7 +26,7 @@ export default async function ScanOgImage({ params }: ImageProps) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "linear-gradient(135deg, #0e1016 0%, #151a2e 55%, #1b1440 100%)",
+          background: "linear-gradient(135deg, #08090b 0%, #101215 100%)",
           color: "white",
           fontFamily: "sans-serif",
         }}
@@ -37,12 +37,13 @@ export default async function ScanOgImage({ params }: ImageProps) {
               width: 54,
               height: 54,
               borderRadius: 16,
-              background: "linear-gradient(135deg, #635bff, #06b6d4)",
+              background: "#c8f542",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: 30,
               fontWeight: 800,
+              color: "#08090b",
             }}
           >
             B
@@ -54,7 +55,7 @@ export default async function ScanOgImage({ params }: ImageProps) {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <span style={{ fontSize: 22, color: "#a78bfa", fontWeight: 700 }}>Public GitHub scan</span>
+          <span style={{ fontSize: 22, color: "#c8f542", fontWeight: 700 }}>Public GitHub scan</span>
           <span
             style={{
               fontSize: repo.length > 34 ? 54 : 68,
@@ -109,7 +110,7 @@ export default async function ScanOgImage({ params }: ImageProps) {
           <span style={{ fontSize: 22, color: "rgba(255,255,255,0.55)" }}>
             Scan yours free — no account needed
           </span>
-          <span style={{ fontSize: 26, fontWeight: 700, color: "#a78bfa" }}>breaklytix.site</span>
+          <span style={{ fontSize: 26, fontWeight: 700, color: "#c8f542" }}>breaklytix.site</span>
         </div>
       </div>
     ),

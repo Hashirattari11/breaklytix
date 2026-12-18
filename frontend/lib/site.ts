@@ -40,7 +40,7 @@ export function pageOpenGraph(path = "/") {
     url,
     type: "website" as const,
     siteName: SITE_NAME,
-    images: [{ url: `${SITE_URL}/opengraph-image.png`, width: 1200, height: 630, alt: `${SITE_NAME} — API change monitoring` }],
+    images: [{ url: `${SITE_URL}/opengraph-image.png`, width: 1200, height: 630, alt: `${SITE_NAME} — know which APIs your repo uses before a provider changes them` }],
   };
 }
 
