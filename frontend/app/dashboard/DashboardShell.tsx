@@ -71,6 +71,10 @@ const NAV_STORAGE_KEY = "autofix:sidebar:collapsed";
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  // Self-referencing canonical per dashboard route. Private routes are
+  // noindex, so this never promotes them; it only stops a crawler/tool from
+  // assuming they canonicalize to the homepage URL.
+  const canonical = `https://breaklytix.site${pathname || "/dashboard"}`;
   const searchParams = useSearchParams();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [minimized, setMinimized] = useState(false);
@@ -240,6 +244,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   if (!mounted) {
     return (
       <div className="dashboard-shell">
+        <link rel="canonical" href={canonical} />
         <aside className="sidebar" />
         <div className="dashboard-main">
           <header className="dashboard-header">
@@ -252,6 +257,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           </header>
           <main id="main-content" className="dashboard-content">
             <div className="dashboard-container">{children}</div>
+            <DashboardFooter />
           </main>
         </div>
       </div>
@@ -510,10 +516,12 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 
         <main className="dashboard-content">
           <div className="dashboard-container">{children}</div>
+          <DashboardFooter />
         </main>
       </div>
 
       <ToastHost />
+      <link rel="canonical" href={canonical} />
     </div>
   );
 
@@ -521,6 +529,32 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     clearSession();
     window.location.href = "/login";
   }
+}
+
+// Public links only: a dashboard footer must never reveal private routes or data.
+function DashboardFooter() {
+  return (
+    <footer
+      style={{
+        marginTop: 32,
+        paddingTop: 16,
+        borderTop: "1px solid var(--border)",
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "8px 18px",
+        fontSize: 12.5,
+        color: "var(--muted)",
+      }}
+    >
+      <Link href="/docs" style={{ color: "inherit" }}>Docs</Link>
+      <Link href="/providers" style={{ color: "inherit" }}>Providers</Link>
+      <Link href="/changelogs" style={{ color: "inherit" }}>API changelogs</Link>
+      <Link href="/pricing" style={{ color: "inherit" }}>Pricing</Link>
+      <Link href="/privacy" style={{ color: "inherit" }}>Privacy</Link>
+      <Link href="/terms" style={{ color: "inherit" }}>Terms</Link>
+      <Link href="/contact" style={{ color: "inherit" }}>Support</Link>
+    </footer>
+  );
 }
 
 // ─────────────────────────── Icons (unchanged) ───────────────────────────

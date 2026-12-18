@@ -37,6 +37,7 @@ import {
   StatCard,
   timeAgo,
 } from "@/components/dashboard-ui";
+import { jsonLdHtml } from "@/lib/jsonld";
 
 function fmtProvider(p: string): string {
   return p
@@ -184,6 +185,29 @@ function PerfAreaChart({ days }: { days: { label: string; count: number }[] }) {
     </div>
   );
 }
+
+// Product guidance shown at the end of the dashboard. It explains real
+// features and links to public docs only — never account, repo or alert data.
+const DASHBOARD_HELP = [
+  {
+    q: "How do I connect a repository?",
+    a: "A repository is connected through GitHub OAuth from the Repositories page. Breaklytix reads only the code you authorize and builds an API usage map with file and line references.",
+    href: "/dashboard/repos",
+    label: "Connect a repository",
+  },
+  {
+    q: "How are alerts created?",
+    a: "An alert is created when a classified provider changelog entry overlaps the API usage detected in one of your repositories. Each alert carries the provider change, the affected file and line, and a confidence rating.",
+    href: "/docs/alerts",
+    label: "How alerts work",
+  },
+  {
+    q: "What does a repository scan detect?",
+    a: "A repository scan detects third-party SDK imports, package dependencies, endpoint strings, object and method calls, and environment variable names. It records the file path and line for each detection and never stores secret values.",
+    href: "/docs/repository-scanner",
+    label: "Scanner documentation",
+  },
+];
 
 export default function DashboardClient() {
   // GLOBAL overview: intentionally NOT scoped by ?repository_id. All fetches
@@ -400,7 +424,7 @@ export default function DashboardClient() {
       {/* ── Header ─────────────────────────────────────────────── */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ minWidth: 0 }}>
-          <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>Monitoring Overview</h1>
+          <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>API Monitoring Overview</h1>
           <p className="mc-header-note" style={{ margin: "4px 0 0", overflowWrap: "break-word" }}>
             {connected.length} connected provider{connected.length !== 1 ? "s" : ""} ·{" "}
             {(repos ?? []).length} monitored repositor{(repos ?? []).length !== 1 ? "ies" : "y"}
@@ -653,6 +677,36 @@ export default function DashboardClient() {
           <Link href="/dashboard/health/errors" className="btn btn-secondary">View API Errors</Link>
           <Link href="/dashboard/alerts" className="btn btn-secondary">View Alerts</Link>
         </div>
+      </div>
+
+      {/* ── Dashboard help (product guidance only; no account data) ── */}
+      <div className="mc-panel">
+        <h2>Dashboard help</h2>
+        <div style={{ display: "grid", gap: 14 }}>
+          {DASHBOARD_HELP.map((x) => (
+            <div key={x.q}>
+              <h3 style={{ margin: "0 0 4px", fontSize: 15 }}>{x.q}</h3>
+              <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: "var(--muted)" }}>
+                {x.a}{" "}
+                <Link href={x.href} style={{ color: "var(--accent)" }}>{x.label} →</Link>
+              </p>
+            </div>
+          ))}
+        </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLdHtml({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: DASHBOARD_HELP.map((x) => ({
+                "@type": "Question",
+                name: x.q,
+                acceptedAnswer: { "@type": "Answer", text: x.a },
+              })),
+            }),
+          }}
+        />
       </div>
     </div>
   );
