@@ -15,6 +15,9 @@ Rules
 """
 from __future__ import annotations
 
+import html
+import re
+
 from fastapi import APIRouter, HTTPException, Response
 
 from ..changelog.sources import NONE, PROVIDER_SOURCES, ProviderSource
@@ -45,6 +48,40 @@ def _classify(change_type: str | None) -> str:
     if "DEPRECAT" in t:
         return "deprecation"
     return "change"
+
+
+# Official source pages often return navigation chrome, HTML wrappers or
+# provider "logo" lines in the scraped title. Strip only that boilerplate —
+# never rewrite the actual provider wording.
+_HTML_TAG = re.compile(r"<[^>]+>")
+_WS = re.compile(r"\s+")
+_NAV_MARKERS = (
+    "Learn what's changing in ",
+    "Copy for LLM",
+    "View as Markdown",
+    "Install tools",
+    "Ask about this page",
+    "Breaking changes Product Category",
+)
+_DATE_PREFIX = re.compile(r"^(?:[A-Z][a-z]{2}\s+\d{1,2},\s*\d{4}\s+)+")
+
+
+def clean_entry_text(raw: str | None) -> str:
+    """Remove HTML/navigation boilerplate from a stored changelog description."""
+    text = html.unescape(raw or "")
+    text = _HTML_TAG.sub(" ", text)
+    text = _WS.sub(" ", text).strip()
+    for marker in _NAV_MARKERS:
+        idx = text.find(marker)
+        if idx >= 0:
+            tail = text[idx + len(marker):].strip()
+            if tail:
+                text = tail
+        text = text.replace(marker + " ", " ").replace(marker, " ")
+    # A provider "logo" token followed by a date is source-page decoration.
+    text = re.sub(r"^.*?\blogo\b\s+", "", text, count=1, flags=re.I)
+    text = _DATE_PREFIX.sub("", text).strip()
+    return text[:300]
 
 
 @router.get("/providers")
@@ -85,7 +122,7 @@ def provider_changelog(provider: str, response: Response) -> dict:
                 "id": str(row.get("id") or ""),
                 "change_type": row.get("change_type"),
                 "classification": _classify(row.get("change_type")),
-                "title": (row.get("description") or "").strip()[:300] or "Official provider change",
+                "title": clean_entry_text(row.get("description")) or "Official provider change",
                 "source_url": row.get("source_url"),
                 "detected_at": row.get("detected_at"),
                 # Only real stored values; may be null when the provider did

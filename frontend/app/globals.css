@@ -371,13 +371,26 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 28px;
 }
 .landing-nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 20px;
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.landing-nav-links a,
+.landing-nav .brand {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.landing-nav a.btn-primary {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 10px 18px;
 }
 .landing-nav-links a {
   color: rgba(255, 255, 255, 0.65);

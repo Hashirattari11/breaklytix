@@ -233,7 +233,7 @@ function AhaDemo() {
           </div>
           <div className="aha-risk-cell">
             <span className="aha-label">CONFIDENCE</span>
-            <span className="aha-confidence">{confidence}%</span>
+            <span className="aha-confidence">{confidence > 70 ? "High" : "—"}</span>
           </div>
           <div className="aha-risk-cell aha-why">
             <span className="aha-label">WHY</span>
@@ -300,7 +300,7 @@ function WhatYouGet() {
   const cards = [
     { r: r1, tag: "01 · WHAT CHANGED", body: <>Provider <strong>changed / deprecated an API</strong> — detected from the official changelog.</>, tone: "#c8f542" },
     { r: r2, tag: "02 · WHAT IS AFFECTED", body: <><span className="aha-mono">payments-service</span><br /><span className="aha-mono">src/payment/checkout.ts</span><br /><span className="aha-mono">createCheckoutSession()</span></>, tone: "#c8f542" },
-    { r: r3, tag: "03 · HOW SERIOUS IS IT", body: <><span className="aha-badge aha-badge-danger">HIGH RISK</span><br /><strong>94% confidence</strong> — scored against your detected usage.</>, tone: "#f59e0b" },
+    { r: r3, tag: "03 · HOW SERIOUS IS IT", body: <><span className="aha-badge aha-badge-danger">HIGH RISK</span><br /><strong>High confidence</strong> — scored against your detected usage.</>, tone: "#f59e0b" },
     { r: r4, tag: "04 · WHAT SHOULD I DO", body: <>Review the affected API usage and <strong>update the integration</strong> — with a link to the provider&apos;s official source.</>, tone: "#22c55e" },
   ];
   return (
@@ -394,9 +394,7 @@ export default function LandingPage() {
         .lp-hero-bg::before {
           content: ""; position: absolute; inset: -50%;
           width: 200%; height: 200%;
-          background: radial-gradient(ellipse at 30% 20%, rgba(200,245,66,0.25) 0%, transparent 50%),
-                      radial-gradient(ellipse at 70% 60%, rgba(168,217,46,0.2) 0%, transparent 50%),
-                      radial-gradient(ellipse at 50% 90%, rgba(200,245,66,0.15) 0%, transparent 50%);
+          background: radial-gradient(ellipse at 50% 100%, rgba(200,245,66,0.05) 0%, transparent 55%);
           
         }
         .lp-hero-bg::after {
@@ -472,8 +470,8 @@ export default function LandingPage() {
           background-size: 28px 28px;
         }
         .lp-cta-glow {
-          position: absolute; width: 400px; height: 400px; border-radius: 50%;
-          background: radial-gradient(circle, rgba(200,245,66,0.2) 0%, transparent 70%);
+          position: absolute; width: 280px; height: 280px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(200,245,66,0.07) 0%, transparent 70%);
           top: 50%; left: 50%; transform: translate(-50%, -50%);
           
         }
@@ -730,13 +728,13 @@ export default function LandingPage() {
             <div style={{ opacity: hero.visible ? 1 : 0, transform: hero.visible ? "translateY(0)" : "translateY(32px)", transition: "all 0.7s ease" }}>
               <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 16px", borderRadius: 999, background: "rgba(200,245,66,0.15)", border: "1px solid rgba(200,245,66,0.3)", color: "#c8f542", fontSize: 13, fontWeight: 600, marginBottom: 24 }}>
                 <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#34d399", animation: "pulse 2s infinite" }} />
-                Early access is open
+                Free public repo scan · no signup
               </div>
               <h1 id="hero-title" style={{ fontSize: "clamp(34px, 4.6vw, 52px)", fontWeight: 800, lineHeight: 1.12, margin: "0 0 22px", letterSpacing: "-0.02em", color: "white" }}>
-                Never let a broken API catch you <span className="lp-serif" style={{ color: "#c8f542" }}>off guard</span>.
+                Know which APIs your repo uses — <span style={{ color: "#c8f542" }}>before a provider changes them</span>.
               </h1>
               <p style={{ fontSize: 18, lineHeight: 1.7, color: "rgba(255,255,255,0.68)", margin: "0 0 30px", maxWidth: 540 }}>
-                Breaklytix is API change monitoring for the code you ship: see which third-party APIs a public GitHub repo uses, then track provider changelogs for breaking changes. No account needed.
+                Scan a public GitHub repo to see which third-party APIs it uses. Connect it to monitor official changelogs and get an alert with the exact files a change touches. No account needed for the scan.
               </p>
               <InstantScanBox />
               <div className="lp-hero-cta" style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start", marginTop: 22 }}>
@@ -861,7 +859,7 @@ export default function LandingPage() {
                 <div className="diff-item"><span className="diff-yes">✓</span> Recommend the next step — with the official source</div>
               </div>
             </div>
-            <p style={{ textAlign: "center", fontSize: 15, color: "var(--muted)", marginTop: 32 }}>Built for modern engineering teams. Early access is open.</p>
+            <p style={{ textAlign: "center", fontSize: 15, color: "var(--muted)", marginTop: 32 }}>Built for modern engineering teams. Free public repo scan · no signup.</p>
           </div>
         </section>
 
@@ -951,7 +949,7 @@ export default function LandingPage() {
         <section id="pricing" className="section" style={{ background: "var(--bg)" }} aria-labelledby="pricing-title">
           <div className="container">
             <div className="section-header">
-              <h2 id="pricing-title" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 800, lineHeight: 1.2, margin: "0 0 12px" }}>Simple, transparent pricing</h2>
+              <h2 id="pricing-title" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 800, lineHeight: 1.2, margin: "0 0 12px" }}>Pricing based on the APIs you monitor</h2>
               <p className="section-subheadline">All plans include a 10-day free trial. No credit card required.</p>
             </div>
             <div className="lp-pricing-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, maxWidth: 1000, margin: "0 auto", alignItems: "stretch" }}>

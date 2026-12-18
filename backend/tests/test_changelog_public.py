@@ -92,3 +92,28 @@ def test_cache_headers_present(client, monkeypatch):
     monkeypatch.setattr(cp, "db", lambda: _FailDb())
     res = client.get("/changelog/providers/twilio")
     assert "max-age" in (res.headers.get("cache-control") or "")
+
+
+# ---------------------------------------------------------------------------
+# Boilerplate cleaning (no invented wording)
+# ---------------------------------------------------------------------------
+def test_clean_entry_text_strips_html_and_navigation():
+    raw = '<div class=""><p>We released a security update. <strong>Upgrade now.</strong></p></div>'
+    assert cp.clean_entry_text(raw) == "We released a security update. Upgrade now."
+
+
+def test_clean_entry_text_keeps_actual_notice():
+    raw = ("Changelog Keep track of changes and upgrades to the Stripe API. "
+           "Ask about this page Copy for LLM View as Markdown Install tools "
+           "Learn what's changing in Dahlia 2026-08-26.dahlia Payments Adds support for X")
+    out = cp.clean_entry_text(raw)
+    assert out.startswith("Dahlia 2026-08-26")
+    assert "Copy for LLM" not in out
+    assert "Ask about this page" not in out
+    assert "Adds support for X" in out
+
+
+def test_clean_entry_text_strips_logo_and_date_prefix():
+    raw = "Twilio Verify logo Aug 19, 2026 Verify tightens fraud prevention geo permissions"
+    assert cp.clean_entry_text(raw).startswith("Verify tightens fraud prevention")
+
