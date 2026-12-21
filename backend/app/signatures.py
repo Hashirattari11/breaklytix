@@ -576,16 +576,19 @@ API_SIGNATURES: dict[str, list[str]] = {
 }
 
 # ---------------------------------------------------------------------------
-# Monitoring status (Phase A: detection-only — no monitoring active)
+# Monitoring status
 # ---------------------------------------------------------------------------
-# Phase B: the 12 providers with reliable official changelog sources are now
-# "supported" (monitored). PayPal, AWS, Cloudinary remain "planned" (no
-# reliable official source). Phase C/D providers are detection-only ("planned").
+# Coverage is DERIVED from the changelog source registry, not hand-maintained:
+# a provider is monitored when it has a real official source configured. This
+# replaces a stale literal set of 12 that contradicted the 44-provider
+# registry (frontend) and the 44 configured sources (backend), and made
+# dashboard/admin counters under-report coverage.
+from .changelog.sources import PROVIDER_SOURCES, NONE as _NO_SOURCE
+
 MONITORED_APIS: set[str] = {
-    "stripe", "shopify", "twilio", "sendgrid", "github",
-    "openai", "anthropic", "vercel", "supabase", "firebase",
-    "slack", "resend",
+    s.provider_id for s in PROVIDER_SOURCES if s.source_kind != _NO_SOURCE
 }
+# Signature-only providers without a configured source remain "planned".
 PLANNED_APIS: set[str] = set(API_SIGNATURES.keys()) - MONITORED_APIS
 
 # Providers that have a curated auto-fix rule set (Phase B+).

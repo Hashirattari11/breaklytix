@@ -7,6 +7,31 @@ import { Spinner } from "@/components/ui";
 import { getMonitoringMatrix, MonitoringProviderRow } from "@/lib/api";
 import { getProvider, getAllProviderIds } from "@/lib/providers/registry";
 
+function healthOf(status?: string): "healthy" | "delayed" | "fetch_failed" | "parsing_failed" | "not_verified" {
+  switch (status) {
+    case "ACTIVE": return "healthy";
+    case "LIMITED":
+    case "RATE_LIMITED": return "delayed";
+    case "PARSER_ERROR": return "parsing_failed";
+    case "TIMED_OUT":
+    case "TEMPORARILY_UNAVAILABLE":
+    case "ACCESS_BLOCKED":
+    case "SOURCE_NOT_FOUND":
+    case "ERROR": return "fetch_failed";
+    default: return "not_verified";
+  }
+}
+
+function healthBadge(health?: string) {
+  switch (health) {
+    case "healthy": return <span className="pill pill-green">Healthy</span>;
+    case "delayed": return <span className="pill pill-amber">Delayed</span>;
+    case "fetch_failed": return <span className="pill pill-red">Fetch failed</span>;
+    case "parsing_failed": return <span className="pill pill-red">Parsing failed</span>;
+    default: return <span className="pill pill-gray">Not verified</span>;
+  }
+}
+
 function statusBadge(status?: string) {
   switch (status) {
     case "ACTIVE":
@@ -29,6 +54,8 @@ function statusBadge(status?: string) {
       return <span className="pill pill-red">Parser Error</span>;
     case "TEMPORARILY_UNAVAILABLE":
       return <span className="pill pill-amber">Temporarily Unavailable</span>;
+    case "NOT_VERIFIED":
+      return <span className="pill pill-gray">Not Verified</span>;
     default:
       return <span className="pill pill-gray">{status || "Unknown"}</span>;
   }
@@ -62,7 +89,7 @@ export default function ProvidersPage() {
       merged.push({
         provider_id: id,
         display_name: p?.displayName || id,
-        status: p?.monitoringStatus === "unavailable" ? "SOURCE_UNAVAILABLE" : "LIMITED",
+        status: "NOT_VERIFIED",
         source_kind: "UNKNOWN",
         source_url: p?.changelogConfig?.changelogUrl || null,
         feed_url: p?.changelogConfig?.rssUrl || null,
@@ -72,10 +99,10 @@ export default function ProvidersPage() {
   merged.sort((a, b) => (a.display_name || a.provider_id).localeCompare(b.display_name || b.provider_id));
 
   const counts = merged.reduce<Record<string, number>>((acc, r) => {
-    const k = r.status || "UNKNOWN";
+    const k = healthOf(r.status);
     acc[k] = (acc[k] || 0) + 1;
     return acc;
-  }, {});
+  }, {} as Record<string, number>);
 
   return (
     <div className="page">
@@ -83,13 +110,12 @@ export default function ProvidersPage() {
         <div>
           <h1 style={{ marginBottom: 4 }}>Provider Monitoring (Global)</h1>
           <p className="muted small" style={{ margin: 0 }}>
-            Global provider status shared across repositories. This matrix is
-            provider-global by design — it monitors the provider itself, not any
-            single repository. Status reflects the latest fetch: ACTIVE found
-            entries, LIMITED completed with no entries, and failure badges show
-            the actual reason (such as timeout, missing source, or rate limit).
-            Repository-scoped data (errors, failures, findings, impact) lives
-            under each repository.
+            Global provider status shared across repositories. Health is derived
+            from the latest real fetch: <strong>healthy</strong> (entries parsed),{" "}
+            <strong>delayed</strong> (reachable, nothing new),{" "}
+            <strong>fetch failed</strong>, <strong>parsing failed</strong>, or{" "}
+            <strong>not verified</strong> (configured but never fetched). A provider is
+            never shown healthy just because it is configured.
           </p>
         </div>
         <Link className="btn btn-secondary" href="/dashboard/changelog">
@@ -116,10 +142,12 @@ export default function ProvidersPage() {
             <thead>
               <tr>
                 <th>Provider</th>
+                <th>Health</th>
                 <th>Status</th>
                 <th>Source kind</th>
                 <th>Source</th>
                 <th>Last fetch</th>
+                <th>Latest event</th>
                 <th>Last error</th>
               </tr>
             </thead>
@@ -130,6 +158,7 @@ export default function ProvidersPage() {
                     <span style={{ fontWeight: 600 }}>{r.display_name || r.provider_id}</span>
                     <div className="small muted">{r.provider_id}</div>
                   </td>
+                  <td data-label="Health">{healthBadge(r.health || healthOf(r.status))}</td>
                   <td data-label="Status">{statusBadge(r.status)}</td>
                   <td data-label="Source kind">
                     <span className="pill pill-gray" style={{ fontSize: 11 }}>
@@ -147,6 +176,9 @@ export default function ProvidersPage() {
                   </td>
                   <td data-label="Last fetch" className="muted small">
                     {r.last_fetch_at ? new Date(r.last_fetch_at).toLocaleString() : "never"}
+                  </td>
+                  <td data-label="Latest event" className="muted small">
+                    {r.latest_event_at ? new Date(r.latest_event_at).toLocaleDateString() : "no stored event"}
                   </td>
                   <td data-label="Last error" className="muted small" style={{ maxWidth: 260 }}>
                     {r.last_error ? (

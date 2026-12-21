@@ -12,8 +12,10 @@ a provider's archive is never re-reported as "new" changes.
 
 HTML_STRICT extraction only accepts blocks that contain a permalink, a
 title-like heading, and a parseable date; undated boilerplate (nav text,
-footers) is dropped. If fewer than 2 dated entries parse, the adapter returns
-[] (the scheduler marks the provider LIMITED) instead of emitting junk.
+footers) is dropped. When the page is fetched but no candidate block (or no
+parseable date) is found, the adapter raises FetchError so the scheduler
+records a PARSER/SOURCE failure with a reason instead of reporting "no
+changes". Entries dated outside the lookback window simply yield [].
 """
 from __future__ import annotations
 
@@ -23,6 +25,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from typing import Callable, Optional
+from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup, Tag
@@ -89,12 +92,22 @@ def coerce_iso(dt: datetime) -> str:
 
 
 def resolve_url(base: str, href: str) -> str:
-    """Resolve possibly-relative links against the page URL."""
+    """Resolve possibly-relative links against the page URL.
+
+    Uses RFC 3986 resolution: a root-relative href ("/changes/1") resolves
+    against the ORIGIN, not appended to the base path. The old string concat
+    produced doubled paths like ``/changelog/changelog/dahlia`` for Stripe's
+    relative changelog links. Non-http(s) results are refused.
+    """
     if not href:
         return base
-    if href.startswith("http://") or href.startswith("https://"):
-        return href
-    return base.rstrip("/") + "/" + href.lstrip("/")
+    try:
+        joined = urljoin(base, href.strip())
+    except ValueError:
+        return base
+    if not joined.startswith(("http://", "https://")):
+        return base
+    return joined
 
 
 def extract_date_from_element(el: Tag) -> Optional[datetime]:
@@ -155,11 +168,23 @@ class ProviderAdapter:
 
     # -- strict RSS/Atom -----------------------------------------------------
     def fetch_rss_strict(self, url: str) -> list[RawEntry]:
-        """Parse an official RSS/Atom feed with the strict invariant + window."""
+        """Parse an official RSS/Atom feed with the strict invariant + window.
+
+        Raises FetchError when the response is not a feed at all (e.g. an HTML
+        error page served with 200) instead of reporting "no changes".
+        Duplicate entry ids inside one response are collapsed.
+        """
         resp = self._get(url)
         soup = BeautifulSoup(resp.content, "html.parser")
+        items = soup.find_all(["item", "entry"])
+        if not items and not soup.find(["rss", "feed"]):
+            raise FetchError(
+                f"{self.provider_id}: unexpected feed payload from {url} "
+                "(no <rss>/<feed> root) - not treated as 'no changes'"
+            )
         entries: list[RawEntry] = []
-        for item in soup.find_all(["item", "entry"]):
+        seen_ids: set[str] = set()
+        for item in items:
             title_el = item.find("title")
             link = item.find("link")
             if item.name == "item":
@@ -177,6 +202,9 @@ class ProviderAdapter:
             if not self._in_window(pub):
                 continue
             ext_id = (guid.get_text(" ", strip=True) if guid else "") or link_url or title
+            if ext_id in seen_ids:
+                continue
+            seen_ids.add(ext_id)
             entry = RawEntry(
                 external_id=ext_id,
                 title=title or ext_id,
@@ -196,6 +224,7 @@ class ProviderAdapter:
         if not isinstance(data, list):
             raise FetchError(f"{owner_repo}: unexpected releases payload")
         entries: list[RawEntry] = []
+        seen_ids: set[str] = set()
         for rel in data:
             pub = parse_datetime(rel.get("published_at") or "")
             if not self._in_window(pub):
@@ -204,8 +233,12 @@ class ProviderAdapter:
             body = normalize_text(rel.get("body") or "")
             if not name and not body:
                 continue
+            ext_id = str(rel.get("id") or rel.get("html_url") or name)
+            if ext_id in seen_ids:
+                continue
+            seen_ids.add(ext_id)
             entries.append(RawEntry(
-                external_id=str(rel.get("id") or rel.get("html_url") or name),
+                external_id=ext_id,
                 title=name or f"{owner_repo} {rel.get('tag_name', '')}".strip(),
                 url=rel.get("html_url") or self.source.changelog_url,
                 published_at=coerce_iso(pub or datetime.now(timezone.utc)),
@@ -231,17 +264,28 @@ class ProviderAdapter:
         soup = BeautifulSoup(resp.text, "html.parser")
         entries: list[RawEntry] = []
         seen: set[str] = set()
+        # Pick the first selector with >=2 matches, else the best match count.
+        # (Previously the loop kept the LAST selector's result, so a single
+        # valid block from an earlier selector could be silently discarded.)
         candidates: list[Tag] = []
         for sel in selectors:
-            candidates = soup.select(sel)
-            if len(candidates) >= 2:
+            found = soup.select(sel)
+            if len(found) > len(candidates):
+                candidates = found
+            if len(found) >= 2:
+                candidates = found
                 break
+        blocks = 0
+        dated = 0
         for el in candidates:
+            blocks += 1
             title_el = el.find(["h2", "h3", "h4", "[class*=title]"]) if el.find else None
             link_el = el.find("a", href=True) if el.find else None
             if not title_el and not link_el:
                 continue
             dt = extract_date_from_element(el)
+            if dt is not None:
+                dated += 1
             if not self._in_window(dt):
                 continue
             title = normalize_text(title_el.get_text(" ", strip=True)) if title_el else ""
@@ -262,6 +306,20 @@ class ProviderAdapter:
                 summary=summary,
                 source=f"{self.source.display_name} Changelog (official page)",
             ))
+        # A fetched page that yields candidate blocks but no parseable date, or
+        # no candidate block at all, is a PARSER/SOURCE failure, not "no
+        # changes". Raising lets the scheduler record PARSER_ERROR with the
+        # real reason instead of silently reporting LIMITED.
+        if blocks == 0:
+            raise FetchError(
+                f"{self.provider_id}: no candidate blocks matched selectors on {url} "
+                "(official page layout may have changed)"
+            )
+        if dated == 0:
+            raise FetchError(
+                f"{self.provider_id}: {blocks} candidate block(s) but no parseable dates on {url} "
+                "(parser or source changed)"
+            )
         return self._cap(entries)
 
     # -- HTTP -----------------------------------------------------------------

@@ -19,9 +19,57 @@ from ..deps import get_current_user_id, require_internal_secret
 from .scheduler import fetch_all_providers, log_health, run_daily_scans, run_impact_analysis_for_recent_events
 from .admin import get_pending_alerts, approve_alert, disable_alert, is_admin
 from .classify import CHANGE_TYPES, SEVERITIES, CONFIDENCES
-from .sources import ALL_PROVIDER_IDS, PROVIDER_SOURCES_BY_ID, STATUS_SOURCE_UNAVAILABLE
+from .sources import (
+    ALL_PROVIDER_IDS,
+    PROVIDER_SOURCES_BY_ID,
+    STATUS_ACCESS_BLOCKED,
+    STATUS_ACTIVE,
+    STATUS_ERROR,
+    STATUS_LIMITED,
+    STATUS_NOT_VERIFIED,
+    STATUS_PARSER_ERROR,
+    STATUS_RATE_LIMITED,
+    STATUS_SOURCE_NOT_FOUND,
+    STATUS_SOURCE_UNAVAILABLE,
+    STATUS_TEMPORARILY_UNAVAILABLE,
+    STATUS_TIMED_OUT,
+)
 
 router = APIRouter()
+
+
+# Stored monitoring outcome -> human health state. A configured source is NOT
+# healthy until a fetch proved it; failures are never shown as "healthy".
+_HEALTH_BY_STATUS: dict[str, str] = {
+    STATUS_ACTIVE: "healthy",
+    STATUS_LIMITED: "delayed",                 # reachable, nothing parsed in window
+    STATUS_RATE_LIMITED: "delayed",            # transient
+    STATUS_TIMED_OUT: "fetch_failed",
+    STATUS_TEMPORARILY_UNAVAILABLE: "fetch_failed",
+    STATUS_ACCESS_BLOCKED: "fetch_failed",
+    STATUS_SOURCE_NOT_FOUND: "fetch_failed",
+    STATUS_ERROR: "fetch_failed",
+    STATUS_PARSER_ERROR: "parsing_failed",
+    STATUS_SOURCE_UNAVAILABLE: "not_verified",
+    STATUS_NOT_VERIFIED: "not_verified",
+}
+
+
+def _health_of(status: str) -> str:
+    return _HEALTH_BY_STATUS.get((status or "").upper(), "not_verified")
+
+
+def _latest_events() -> tuple[dict[str, str], bool]:
+    """provider_id -> latest stored event date, via the SQL aggregate function.
+
+    Returns ({}, False) when the migration defining the function has not been
+    applied, so the caller can report "unavailable" rather than a fake date.
+    """
+    try:
+        rows = db().rpc("provider_latest_events", {}).execute().data or []
+        return {str(r["provider_id"]): r.get("latest_event_at") for r in rows if r.get("provider_id")}, True
+    except Exception:
+        return {}, False
 
 
 def _now_iso() -> str:
@@ -261,14 +309,19 @@ async def changelog_event_detail(
 async def monitoring_matrix(
     user_id: str = Depends(get_current_user_id),
 ) -> dict:
-    """44-provider monitoring status matrix (independent of repo)."""
+    """44-provider monitoring status matrix (independent of repo).
+
+    Each row reports the honest health state from stored outcomes:
+    healthy | delayed | fetch_failed | parsing_failed | not_verified.
+    A provider with configuration but no fetch is `not_verified`, never healthy.
+    """
     rows = (
         db().table("provider_monitoring_status")
         .select("*")
         .order("provider_id")
         .execute()
     ).data or []
-    # Merge with registry for display_name / category if any rows missing
+    latest_events, events_available = _latest_events()
     seen = {r["provider_id"] for r in rows}
     for pid in ALL_PROVIDER_IDS:
         if pid not in seen:
@@ -276,13 +329,26 @@ async def monitoring_matrix(
             rows.append({
                 "provider_id": pid,
                 "display_name": src.display_name if src else pid,
-                # This row has never been fetched, so show only the source's
-                # configured capability.  Never overwrite persisted outcomes.
-                "status": src.default_status if src else STATUS_SOURCE_UNAVAILABLE,
+                # Never fetched: configuration exists but health is unproven.
+                "status": STATUS_NOT_VERIFIED,
                 "source_kind": src.source_kind if src else "UNKNOWN",
                 "source_url": src.changelog_url if src else "",
+                "last_fetch_at": None,
+                "last_error": None,
             })
-    return {"providers": rows}
+    counts = {"healthy": 0, "delayed": 0, "fetch_failed": 0, "parsing_failed": 0, "not_verified": 0}
+    for r in rows:
+        health = _health_of(r.get("status") or "")
+        r["health"] = health
+        counts[health] = counts.get(health, 0) + 1
+        # Only an actually successful fetch proves a last successful check.
+        r["last_success_at"] = (
+            r.get("last_fetch_at")
+            if health in ("healthy", "delayed") and r.get("last_fetch_at")
+            else None
+        )
+        r["latest_event_at"] = latest_events.get(r["provider_id"])
+    return {"providers": rows, "counts": counts, "latest_events_available": events_available}
 
 
 @router.post("/internal/changelog/events/{event_id}/review")

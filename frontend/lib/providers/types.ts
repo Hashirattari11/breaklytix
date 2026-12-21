@@ -34,7 +34,8 @@ export type ProviderHealthStatus =
   | "ACCESS_BLOCKED"
   | "RATE_LIMITED"
   | "PARSER_ERROR"
-  | "TEMPORARILY_UNAVAILABLE";
+  | "TEMPORARILY_UNAVAILABLE"
+  | "NOT_VERIFIED";
 
 export type ConfidenceLevel = "low" | "medium" | "high";
 
@@ -288,7 +289,10 @@ export interface MonitoringProviderRow {
   feed_url?: string | null;
   last_fetch_at?: string | null;
   last_success_at?: string | null;
+  latest_event_at?: string | null;
+  health?: "healthy" | "delayed" | "fetch_failed" | "parsing_failed" | "not_verified" | string;
   last_error?: string | null;
   consecutive_errors?: number | null;
   last_http_status?: number | null;
+  duration_ms?: number | null;
 }
