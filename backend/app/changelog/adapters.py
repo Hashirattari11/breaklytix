@@ -67,11 +67,18 @@ class AdapterFactory:
                         {"provider_id": provider_id, "fetch": _fetch_releases})
 
         if source.source_kind == HTML_STRICT:
-            def _fetch_html(self) -> list[RawEntry]:
-                return self.fetch_html_strict(
-                    self.source.changelog_url,
-                    _selectors_for(self.source),
-                )
+            if source.use_playwright:
+                def _fetch_html(self) -> list[RawEntry]:
+                    return self.fetch_html_playwright(
+                        self.source.changelog_url,
+                        _selectors_for(self.source),
+                    )
+            else:
+                def _fetch_html(self) -> list[RawEntry]:
+                    return self.fetch_html_strict(
+                        self.source.changelog_url,
+                        _selectors_for(self.source),
+                    )
             return type(f"{provider_id.title()}Adapter", (ProviderAdapter,),
                         {"provider_id": provider_id, "fetch": _fetch_html})
 

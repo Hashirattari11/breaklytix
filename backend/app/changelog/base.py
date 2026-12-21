@@ -327,12 +327,89 @@ class ProviderAdapter:
     ) -> list[RawEntry]:
         """Extract dated entries from an official HTML page (strict).
 
+        Fetches the page with plain HTTP (requests). Use
+        ``fetch_html_playwright`` for JavaScript-rendered pages that return
+        no server-rendered dated entries.
+        """
+        resp = self._get(url)
+        soup = BeautifulSoup(resp.text, "html.parser")
+        return self._extract_entries(soup, selectors, url)
+
+    def fetch_html_playwright(
+        self,
+        url: str,
+        selectors: list[str],
+        wait_for_selector: Optional[str] = None,
+        wait_timeout_ms: int = 30000,
+    ) -> list[RawEntry]:
+        """Render a JavaScript-driven official page with headless Chromium.
+
+        Playwright is used ONLY when the official changelog page returns no
+        server-rendered dated entries via plain HTTP. The browser is launched
+        headless per fetch and closed immediately after, so no long-lived
+        browser process is kept. Certificate verification is never disabled.
+        """
+        from playwright.sync_api import sync_playwright, Error as PlaywrightError
+
+        content: Optional[str] = None
+        last_error: Optional[Exception] = None
+        for attempt in range(1, 3):
+            p = None
+            browser = None
+            try:
+                p = sync_playwright().start()
+                browser = p.chromium.launch(headless=True)
+                page = browser.new_page()
+                page.set_default_timeout(wait_timeout_ms)
+                try:
+                    page.goto(url, wait_until="domcontentloaded", timeout=wait_timeout_ms)
+                except PlaywrightError as e:
+                    # SPAs often never reach "networkidle"; domcontentloaded
+                    # is enough for the changelog markup to render. Capture
+                    # whatever the page has at this point.
+                    last_error = e
+                if wait_for_selector:
+                    try:
+                        page.wait_for_selector(wait_for_selector, timeout=wait_timeout_ms)
+                    except Exception:
+                        pass
+                content = page.content()
+                if content:
+                    break
+            except Exception as e:
+                last_error = e
+            finally:
+                if browser is not None:
+                    try:
+                        browser.close()
+                    except Exception:
+                        pass
+                if p is not None:
+                    try:
+                        p.stop()
+                    except Exception:
+                        pass
+            if attempt < 2 and not content:
+                time.sleep(1.0 * attempt)
+        if not content:
+            raise FetchError(
+                f"{self.provider_id}: Playwright render failed for {url}: {last_error}"
+            )
+        soup = BeautifulSoup(content, "html.parser")
+        return self._extract_entries(soup, selectors, url)
+
+    def _extract_entries(
+        self,
+        soup: BeautifulSoup,
+        selectors: list[str],
+        url: str,
+    ) -> list[RawEntry]:
+        """Extract dated entries from a parsed page (shared by HTTP + Playwright).
+
         A candidate block is accepted only when it yields a permalink, a
         title, AND a parseable date within the lookback window. Undated
         blocks (nav, footer, boilerplate) are always dropped.
         """
-        resp = self._get(url)
-        soup = BeautifulSoup(resp.text, "html.parser")
         entries: list[RawEntry] = []
         seen: set[str] = set()
         # Pick the selector with the most matches (never the first one that
@@ -383,6 +460,10 @@ class ProviderAdapter:
             title = normalize_text(title_el.get_text(" ", strip=True)) if title_el else ""
             if not title and link_el:
                 title = normalize_text(link_el.get_text(" ", strip=True))
+            if not title:
+                # Fallback for date-anchor entries (e.g. a heading whose own
+                # text is the dated label and whose link carries no text).
+                title = normalize_text(el.get_text(" ", strip=True))
             title = strip_date_prefix(title)
             if len(title) < 8:
                 continue

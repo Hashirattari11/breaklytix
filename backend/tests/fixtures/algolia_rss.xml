@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>Algolia Changelog Changelog</title>
+        <link>https://changelog.algolia.com</link>
+        <description>undefined</description>
+        <lastBuildDate>Mon, 21 Dec 2026 20:15:02 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>Announcekit</generator>
+        <image>
+            <title>Algolia Changelog Changelog</title>
+            <url>https://announcekit.app/images/empty-avatar.jpg</url>
+            <link>https://changelog.algolia.com</link>
+        </image>
+        <copyright>All rights reserved</copyright>
+        <item>
+            <title><![CDATA[Rules for Trending Items and Looking Similar Are Now Available]]></title>
+            <link>https://changelog.algolia.com/rules-for-trending-items-and-looking-similar-are-now-available-3uK7sc</link>
+            <guid>452030</guid>
+            <pubDate>Tue, 17 Nov 2026 01:29:17 GMT</pubDate>
+            <description><![CDATA[Recommend Rules now support the Trending Items and Looking Similar models. Pin, hide, and boost items to align recommendations with your mer...]]></description>
+            <content:encoded><![CDATA[<p><span>Recommend Rules now support the Trending Items and Looking Similar models. Pin, hide, and boost items to align recommendations with your merchandising goals, using the same Rules workflow already available for other models. Trending Items rules need no seed item and can target all requests, a specific facet, or requests without a facet. Click </span><a href="https://www.algolia.com/doc/guides/algolia-recommend/how-to/rules" rel="noopener noreferrer" target="_blank"><strong><u><span>here</span></u></strong></a><span> to learn more.</span></p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>Recommend</category>
+        </item>
+        <item>
+            <title><![CDATA[Measure A/B test performance with user-based metrics]]></title>
+            <link>https://changelog.algolia.com/measure-a-b-test-performance-with-user-based-metrics-3tBIVW</link>
+            <guid>452029</guid>
+            <pubDate>Tue, 10 Nov 2026 01:20:26 GMT</pubDate>
+            <description><![CDATA[Algolia A/B Testing now supports user-based metrics alongside existing search-based metrics, including conversion rate, click-through rate, ...]]></description>
+            <content:encoded><![CDATA[<p><span>Algolia A/B Testing now supports user-based metrics alongside existing search-based metrics, including conversion rate, click-through rate, purchase rate, and revenue per user. Customers can select user-based primary metrics and compare results across both measurement types to better understand how experiments affect user behavior and make more informed optimization decisions.</span></p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>Dashboard</category>
+        </item>
+        <item>
+            <title><![CDATA[Customize query parameters for individual feeds in multifeed compositions]]></title>
+            <link>https://changelog.algolia.com/customize-query-parameters-for-individual-feeds-in-multifeed-compositions-3dHDyg</link>
+            <guid>451503</guid>
+            <pubDate>Mon, 09 Nov 2026 16:55:37 GMT</pubDate>
+            <description><![CDATA[The Composition API now supports feed-specific query parameters, allowing developers to independently configure sorting, filtering, and sear...]]></description>
+            <content:encoded><![CDATA[<p><span>The Composition API now supports feed-specific query parameters, allowing developers to independently configure sorting, filtering, and search queries for each feed. This enables more flexible federated search experiences without affecting other feeds. Available through the API for Elevate Ecommerce customers. Rules and Smart Groups continue to use global query parameters only. Click </span><a href="https://www.algolia.com/doc/rest-api/composition/search" rel="noopener noreferrer" target="_blank"><strong><u><span>here</span></u></strong></a><span> to learn more.</span></p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>Composition API</category>
+        </item>
+        <item>
+            <title><![CDATA[Create merchandising rules from plain language with AI Assist]]></title>
+            <link>https://changelog.algolia.com/create-merchandising-rules-from-plain-language-with-ai-assist-4FoBBC</link>
+            <guid>451326</guid>
+            <pubDate>Fri, 06 Nov 2026 00:39:08 GMT</pubDate>
+            <description><![CDATA[AI Assist can now draft new rules from a plain-language request, automating one of merchandisers’ most frequent manual tasks. Simple pins, c...]]></description>
+            <content:encoded><![CDATA[<p><span>AI Assist can now draft new rules from a plain-language request, automating one of merchandisers’ most frequent manual tasks. Simple pins, category boosts and advanced consequences can all be built through conversation, with no JSON or developer needed. Drafts are labelled AI-assisted, open in the Visual Editor for review, including a drafted rule description, and these rules never publish without approval. </span></p><p><span><img src="https://img.announcekit.app/3dd6ee54965b1e6364d5139094120f5e?s=8f63dbf05d3f571e2130b02a57e584ce" style="width:37.21%" /></span><br /></p>]]></content:encoded>
+            <category>New Feature</category>
+            <category>Merchandising</category>
+        </item>
+        <item>
+            <title><![CDATA[Analyze rule and category page performance with AI Assist]]></title>
+            <link>https://changelog.algolia.com/analyze-rule-and-category-page-performance-with-ai-assist-4wjaow</link>
+            <guid>451062</guid>
+            <pubDate>Tue, 03 Nov 2026 16:59:10 GMT</pubDate>
+            <description><![CDATA[Analyze rule and category page performance with AI Assist. AI Assist can now analyze the performance of rules and category pages, providing ...]]></description>
+            <content:encoded><![CDATA[<p><span>Analyze rule and category page performance with AI Assist. AI Assist can now analyze the performance of rules and category pages, providing an insight into how merchandising strategies impact search performance. Assist can also provide feature analysis and more complex performance breakdowns, such as by-country, that would have previously required dedicated data science resource. </span><br /><br /><span><img src="https://img.announcekit.app/a52f49a84c1765cfb0841c6af473bd30?s=fd9e3bd6f0beff1efd89dcb2b134ce98" /></span><br /></p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>Merchandising</category>
+            <category>Gen AI</category>
+        </item>
+        <item>
+            <title><![CDATA[Connect Agent Studio agents to multi-agent workflows with A2A]]></title>
+            <link>https://changelog.algolia.com/connect-agent-studio-agents-to-multi-agent-workflows-with-a2a-2FCFKo</link>
+            <guid>450449</guid>
+            <pubDate>Tue, 27 Oct 2026 15:04:09 GMT</pubDate>
+            <description><![CDATA[Agent Studio now supports the Agent2Agent (A2A) protocol, enabling external agents and orchestration frameworks to discover and interact wit...]]></description>
+            <content:encoded><![CDATA[<p><span>Agent Studio now supports the Agent2Agent (A2A) protocol, enabling external agents and orchestration frameworks to discover and interact with Agent Studio agents. Standardized agent cards allow compatible clients to identify agent capabilities and delegate tasks without Algolia-specific integrations. This simplifies integration with multi-agent workflows and enables greater flexibility in building AI applications. Click </span><a href="https://www.algolia.com/doc/guides/algolia-ai/agent-studio/how-to/agent-to-agent" rel="noopener noreferrer" target="_blank"><strong><u><span>here</span></u></strong></a><span> to learn more.</span></p>]]></content:encoded>
+            <category>New Feature</category>
+            <category>Gen AI</category>
+        </item>
+        <item>
+            <title><![CDATA[Evaluate and improve agent performance in Agent Studio]]></title>
+            <link>https://changelog.algolia.com/evaluate-and-improve-agent-performance-in-agent-studio-2Euhe8</link>
+            <guid>450448</guid>
+            <pubDate>Tue, 27 Oct 2026 15:02:23 GMT</pubDate>
+            <description><![CDATA[Agent Studio now supports automated evaluations to help assess agent performance before deployment. Test cases are generated from your searc...]]></description>
+            <content:encoded><![CDATA[<p><span>Agent Studio now supports automated evaluations to help assess agent performance before deployment. Test cases are generated from your search index and scored for relevance, faithfulness, and tone. View scores, pass rates, and confidence levels, then compare evaluation runs to measure improvements after configuration changes. This helps teams make informed updates with less manual testing. Click </span><a href="https://www.algolia.com/doc/guides/algolia-ai/agent-studio/how-to/evaluations" rel="noopener noreferrer" target="_blank"><strong><u><span>here</span></u></strong></a><span> to learn more.</span></p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>Gen AI</category>
+        </item>
+        <item>
+            <title><![CDATA[Discover opportunities to improve search with Assist suggestions]]></title>
+            <link>https://changelog.algolia.com/discover-opportunities-to-improve-search-with-assist-suggestions-2DlSHS</link>
+            <guid>450447</guid>
+            <pubDate>Tue, 27 Oct 2026 15:01:15 GMT</pubDate>
+            <description><![CDATA[Automated suggestions proactively recommends Algolia features based on search performance and potential business impact. The initial release...]]></description>
+            <content:encoded><![CDATA[<p><span>Automated suggestions proactively recommends Algolia features based on search performance and potential business impact. The initial release covers Dynamic Re-Ranking, Personalization, and NeuralSearch. View prioritized recommendations in the Algolia dashboard, understand their expected benefits, and access the relevant features to optimize search performance.</span></p>]]></content:encoded>
+            <category>New Feature</category>
+            <category>Dashboard</category>
+        </item>
+        <item>
+            <title><![CDATA[Rank grouped records using combined engagement signals]]></title>
+            <link>https://changelog.algolia.com/rank-grouped-records-using-combined-engagement-signals-27yx5C</link>
+            <guid>450163</guid>
+            <pubDate>Thu, 22 Oct 2026 16:14:43 GMT</pubDate>
+            <description><![CDATA[Dynamic Re-Ranking now offers a setting that combines clicks and conversions across records in the same Distinct group. This helps rank prod...]]></description>
+            <content:encoded><![CDATA[<p><span>Dynamic Re-Ranking now offers a setting that combines clicks and conversions across records in the same Distinct group. This helps rank products based on engagement across their variants rather than treating each record separately, improving how product-level popularity influences search results. Click</span><a href="https://www.algolia.com/doc/guides/algolia-ai/re-ranking" rel="noopener noreferrer" target="_blank"><strong><u><span> here</span></u></strong></a><span> to learn more.</span></p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>AI Search</category>
+        </item>
+        <item>
+            <title><![CDATA[Reduce searches with no results using the No results agent]]></title>
+            <link>https://changelog.algolia.com/reduce-searches-with-no-results-using-the-no-results-agent-eBNv2</link>
+            <guid>450060</guid>
+            <pubDate>Wed, 21 Oct 2026 16:07:46 GMT</pubDate>
+            <description><![CDATA[The No results agent in AI Assist analyzes searches that return no results and recommends ways to improve search performance. It identifies ...]]></description>
+            <content:encoded><![CDATA[<p><span>The No results agent in AI Assist analyzes searches that return no results and recommends ways to improve search performance. It identifies potential issues with search settings, searchable attributes, and synonyms, then suggests targeted fixes. Apply supported changes directly in AI Assist or follow guidance to address other issues, helping more users find relevant results.</span></p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>Beta</category>
+            <category>Dashboard</category>
+        </item>
+        <item>
+            <title><![CDATA[Integrate retail media ads without compromising search relevance]]></title>
+            <link>https://changelog.algolia.com/integrate-retail-media-ads-without-compromising-search-relevance-2Nzroc</link>
+            <guid>450456</guid>
+            <pubDate>Thu, 15 Oct 2026 15:42:57 GMT</pubDate>
+            <description><![CDATA[Native retail media network (RMN) orchestration is now generally available for Elevate Ecommerce customers. Connect any RMN provider using H...]]></description>
+            <content:encoded><![CDATA[<p><span>Native retail media network (RMN) orchestration is now generally available for Elevate Ecommerce customers. Connect any RMN provider using HTTP API key authentication and configure sponsored product groups without code in Merchandising Studio. Algolia handles external calls, result merging, and deduplication in a single request, reducing integration effort while maintaining search relevance. Click </span><a href="https://www.algolia.com/doc/guides/compositions/smart-groups/native-rmn-orchestration" rel="noopener noreferrer" target="_blank"><strong><u><span>here</span></u></strong></a><span> to learn more.</span><br /><br /><span><img src="https://img.announcekit.app/3b56e729b50fcba966fc4c9a1b3ee52c?s=62b7e35ab1e5040167c3885bd6c15953" /></span><br /></p>]]></content:encoded>
+            <category>New Feature</category>
+            <category>Composition API</category>
+        </item>
+        <item>
+            <title><![CDATA[Show Algolia Collections on Salesforce B2C Storefronts]]></title>
+            <link>https://changelog.algolia.com/show-algolia-collections-on-salesforce-b2c-storefronts-3stkpG</link>
+            <guid>452028</guid>
+            <pubDate>Wed, 07 Oct 2026 00:19:10 GMT</pubDate>
+            <description><![CDATA[The Algolia cartridge for Salesforce B2C Commerce now shows Algolia Collections on the storefront without custom code. Search and category p...]]></description>
+            <content:encoded><![CDATA[<p><span>The Algolia cartridge for Salesforce B2C Commerce now shows Algolia Collections on the storefront without custom code. Search and category pages include a Collections filter, and each collection gets its own page that merchants can link to from banners, menus, or campaigns. Requires cartridge 26.6.0 or later with Ingestion API indexing turned on. Click </span><a href="https://www.algolia.com/doc/integration/salesforce-commerce-cloud-b2c/guides/collections" rel="noopener noreferrer" target="_blank"><strong><u><span>here</span></u></strong></a><span> to learn more.</span></p>]]></content:encoded>
+            <category>New Feature</category>
+            <category>Merchandising</category>
+            <category>E-Commerce Platform Integrations</category>
+        </item>
+        <item>
+            <title><![CDATA[Leverage Multiple Images Per Product with Built In Swatches]]></title>
+            <link>https://changelog.algolia.com/leverage-multiple-images-per-product-with-built-in-swatches-3rkVTq</link>
+            <guid>452027</guid>
+            <pubDate>Wed, 30 Sep 2026 00:18:00 GMT</pubDate>
+            <description><![CDATA[Search results in Algolia's Shopify integration can now show a photo gallery and swatches on each product card. Shoppers can flip through im...]]></description>
+            <content:encoded><![CDATA[<p><span>Search results in Algolia's Shopify integration can now show a photo gallery and swatches on each product card. Shoppers can flip through images and pick a color or option, and the card's image and link update to match. Images load straight from Shopify. Merchants turn it on in the app under Search options &gt; InstantSearch. Click </span><a href="https://www.algolia.com/doc/integration/shopify/building-search-ui/variant-image-galleries" rel="noopener noreferrer" target="_blank"><strong><u><span>here</span></u></strong></a><span> to learn more.</span></p>]]></content:encoded>
+            <category>New Feature</category>
+            <category>E-Commerce Platform Integrations</category>
+        </item>
+        <item>
+            <title><![CDATA[One editor, every rule type: Visual Editor.]]></title>
+            <link>https://changelog.algolia.com/one-editor-every-rule-type-visual-editor.-eA9cQ</link>
+            <guid>448524</guid>
+            <pubDate>Mon, 28 Sep 2026 23:32:55 GMT</pubDate>
+            <description><![CDATA[No more jumping between two rule editors. You can now build every type of rule right in the Visual Editor - context-only rules, remove or re...]]></description>
+            <content:encoded><![CDATA[<p><span>No more jumping between two rule editors. You can now build every type of rule right in the Visual Editor - context-only rules, remove or replace a word, replace a query, return custom data, and apply search parameters - along with matching facet placeholders for the Filter and Boost matching attributes consequence. Together with conditionless rules, which landed a few months ago, that means the full set. Set up your rules and preview exactly how they'll behave, all in the place you already merchandise. Click </span><a href="https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/in-depth/implementing-rules" rel="noopener noreferrer" target="_blank"><span><strong><u>here</u></strong></span></a><span> to learn more.</span></p><p><span><img src="https://img.announcekit.app/09003a733f12aedf2d1554a7e07fb401?s=2d265f270097f51a1e5ff368ce2932b3" style="width:31.45%" /></span><br /></p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>Merchandising</category>
+            <category>Dashboard</category>
+        </item>
+        <item>
+            <title><![CDATA[Query Suggestions for Specific Categories]]></title>
+            <link>https://changelog.algolia.com/query-suggestions-for-specific-categories-Dy1vq</link>
+            <guid>447778</guid>
+            <pubDate>Tue, 15 Sep 2026 16:56:51 GMT</pubDate>
+            <description><![CDATA[Query Suggestions can now provide more relevant suggestions when shoppers search within a specific category, department, brand, seller, or o...]]></description>
+            <content:encoded><![CDATA[<p><span>Query Suggestions can now provide more relevant suggestions when shoppers search within a specific category, department, brand, seller, or other scope. Configure a browsing facet in the Dashboard to use your existing catalog structure and show suggestions that match the shopper’s selected scope. This makes experiences such as “Search within this category” easier to build and more relevant. Click </span><a href="https://www.algolia.com/doc/guides/building-search-ui/ui-and-ux-patterns/query-suggestions/js#filter-suggestions-on-category-pages" rel="noopener noreferrer" target="_blank"><strong><u><span>here</span></u></strong></a><span> to learn more.</span><br /><span><img src="https://img.announcekit.app/7b7f0be3c48d647a774cbc3ac2c1deac?s=61352ba30ffe722f2eea8ad4e953894d" /></span><br /></p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>AI Search</category>
+        </item>
+        <item>
+            <title><![CDATA[Interpret A/B Test Results With Bayesian Experimentation]]></title>
+            <link>https://changelog.algolia.com/interpret-a-b-test-results-with-bayesian-experimentation-2IYhFK</link>
+            <guid>447124</guid>
+            <pubDate>Wed, 02 Sep 2026 21:45:09 GMT</pubDate>
+            <description><![CDATA[A/B testing now supports Bayesian experimentation as an additional method for analyzing experiments. Bayesian results show the probability t...]]></description>
+            <content:encoded><![CDATA[<p style="text-align:left"><span>A/B testing now supports Bayesian experimentation as an additional method for analyzing experiments. Bayesian results show the probability that a variant performs better and provide credible intervals on the likely uplift of business metrics. Customers can choose between Bayesian and frequentist methods when creating a test and receive guidance when results indicate a Bayesian test is ready to stop.</span><br /><br /><span><img src="https://img.announcekit.app/266ecaeb5c0cdc16f680dcae1f9fa69e?s=3034ebcdabff32c8f034f502c51cdded" style="width:85.56%" /></span><br /><br /><span><br /></span></p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>AI Search</category>
+        </item>
+        <item>
+            <title><![CDATA[Keep Salesforce B2C Prices and Stock Up to Date Faster]]></title>
+            <link>https://changelog.algolia.com/keep-salesforce-b2c-prices-and-stock-up-to-date-faster-3nVKkE</link>
+            <guid>452024</guid>
+            <pubDate>Tue, 01 Sep 2026 00:15:32 GMT</pubDate>
+            <description><![CDATA[The Algolia cartridge for Salesforce B2C Commerce now includes price and stock jobs that update only the products that changed, instead of r...]]></description>
+            <content:encoded><![CDATA[<p><span>The Algolia cartridge for Salesforce B2C Commerce now includes price and stock jobs that update only the products that changed, instead of rebuilding every product on each run. As a result, price and availability changes reach search faster without a full reindex. Requires cartridge 26.5.0 or later. Click </span><a href="https://www.algolia.com/doc/integration/salesforce-commerce-cloud-b2c/indexing/product-indexing/price-and-inventory-delta-indexing" rel="noopener noreferrer" target="_blank"><strong><u><span>here</span></u></strong></a><span> to learn more.</span></p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>E-Commerce Platform Integrations</category>
+        </item>
+        <item>
+            <title><![CDATA[Index Your Shopify Records at a Product Level]]></title>
+            <link>https://changelog.algolia.com/index-your-shopify-records-at-a-product-level-3mNlOo</link>
+            <guid>452023</guid>
+            <pubDate>Tue, 01 Sep 2026 00:12:56 GMT</pubDate>
+            <description><![CDATA[Algolia's Shopify integration can now store each product as one record, instead of one per variant. Shoppers see one card per product, with ...]]></description>
+            <content:encoded><![CDATA[<p><span>Algolia's Shopify integration can now store each product as one record, instead of one per variant. Shoppers see one card per product, with color swatches and a price range. Merchants get fewer records, simpler rules, and click and conversion data grouped by product. New installs choose it during setup, and existing stores can ask Algolia support to turn it on. Click </span><a href="https://www.algolia.com/doc/integration/shopify/sending-and-managing-data/product-level-indexing" rel="noopener noreferrer" target="_blank"><strong><u><span>here</span></u></strong></a><span> to get access.</span></p>]]></content:encoded>
+            <category>New Feature</category>
+            <category>E-Commerce Platform Integrations</category>
+        </item>
+        <item>
+            <title><![CDATA[Introducing Pin Blocks - No More Gaps in Your Curation!]]></title>
+            <link>https://changelog.algolia.com/introducing-pin-blocks---no-more-gaps-in-your-curation-1kFoZ2</link>
+            <guid>446280</guid>
+            <pubDate>Thu, 20 Aug 2026 15:59:16 GMT</pubDate>
+            <description><![CDATA[When a pinned product becomes unavailable (because it went out of stock for example), Algolia previously filled that position with an organi...]]></description>
+            <content:encoded><![CDATA[<p><span>When a pinned product becomes unavailable (because it went out of stock for example), Algolia previously filled that position with an organic search result, breaking the merchandiser's intended curation order. Now, we have introduced a new toggle “Shift pins to close gaps” in the Visual Editor when pinning which fixes this: enable the toggle on a rule and continuous pins will form a ‘pin block’ - when one pinned item inside the block becomes unavailable, the others shift up automatically. Off by default on existing rules, on by default for new ones. You can have many pin blocks or one big pin block. Learn more in this <a href="https://www.algolia.com/blog/product/introducing-pin-blocks" rel="noopener" target="_blank">Algolia blog post</a> and review the additional <a href="https://www.algolia.com/doc/guides/managing-results/rules/merchandising-and-promoting/how-to/pin-blocks" rel="noopener" target="_blank">documentation</a> here.</span></p><p><br /></p><p><br /><img src="https://img.announcekit.app/2999887338ec47ba9788f43d815bbc78?s=4d94e98d8cdf3c2f3e95a3e70783c0fe" style="width:65.99%" /></p><p><br /></p>]]></content:encoded>
+            <category>New Feature</category>
+            <category>Merchandising</category>
+            <category>Dashboard</category>
+        </item>
+        <item>
+            <title><![CDATA[Shopify App Now Uses the JavaScript API Client V5]]></title>
+            <link>https://changelog.algolia.com/shopify-app-now-uses-the-javascript-api-client-v5-4EaI6I</link>
+            <guid>446205</guid>
+            <pubDate>Wed, 19 Aug 2026 17:09:54 GMT</pubDate>
+            <description><![CDATA[The Algolia AI Search &amp; Discovery app for Shopify now supports version 5 of the JavaScript API client. Some stores have been automatical...]]></description>
+            <content:encoded><![CDATA[<p>The Algolia AI Search &amp; Discovery app for Shopify now supports version 5 of the JavaScript API client. Some stores have been automatically migrated from v4 to v5 with the compatibility layer. You can review or change your current search client version under Search options → Search client version to either v5 (recommended), v5 with compatibility layer (which runs v5 while keeping most v4 calls working), or v4 (deprecated).<br /><br />If your storefront uses custom JavaScript that calls the Algolia client directly, we recommend switching to v5 with compatibility layer first, then updating deprecated v4 calls using the <span><a href="https://www.algolia.com/doc/libraries/sdk/upgrade/javascript" rel="noopener noreferrer" target="_blank">JavaScript upgrade guide</a></span>.<br /><br />The compatibility layer is scheduled to be removed on February 14, 2027. Stores using custom v4 client calls should update their code and switch to v5 before then. JavaScript client v4 reaches the end of Algolia support on August 14, 2026, after which Algolia Support can no longer provide support for v4-specific issues.</p>]]></content:encoded>
+            <category>Enhancement</category>
+            <category>API &amp; Libraries</category>
+            <category>E-Commerce Platform Integrations</category>
+        </item>
+    </channel>
+</rss>
