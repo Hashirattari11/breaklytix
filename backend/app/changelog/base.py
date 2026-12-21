@@ -64,6 +64,25 @@ def normalize_text(text: str) -> str:
     return WS.sub(" ", text or "").strip()
 
 
+def strip_date_prefix(title: str) -> str:
+    """Strip a leading date from a title like
+    'December 18, 2026: New feature' or '2026-11-18 - Note' -> 'New feature'.
+
+    Only strips when something non-empty remains after the date.
+    """
+    iso_prefix = r"^\s*\d{4}[-/.]\d{1,2}[-/.]\d{1,2}\s*[:\-–—]?\s+"
+    human_prefix = r"^\s*[A-Za-z]+\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}\s*[:\-–—]?\s+"
+    human_short_prefix = r"^\s*[A-Za-z]+\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{2}\s*[:\-–—]?\s+"
+    for pat in (iso_prefix, human_prefix, human_short_prefix):
+        m = re.match(pat, title)
+        if m:
+            rest = title[m.end():].strip()
+            if rest:
+                return rest
+    return title
+
+
+
 def compute_content_hash(text: str) -> str:
     return hashlib.sha256(normalize_text(text).lower().encode("utf-8")).hexdigest()
 
@@ -86,6 +105,54 @@ def parse_datetime(value: str) -> Optional[datetime]:
 
 
 _DATEFMT = re.compile(r"\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b")
+
+# Human-readable date formats found on official changelog pages, e.g.
+# "Dec 18, 2026", "December 18, 2026", "March 19, 2025", "19 March 2025".
+_MONTHS = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+    "january": 1, "february": 2, "march": 3, "april": 4, "june": 6,
+    "july": 7, "august": 8, "september": 9, "october": 10,
+    "november": 11, "december": 12,
+}
+_MONTH_NAME_RE = re.compile(r"^[A-Za-z]+$")
+_HUMAN_DATE_PATTERNS = (
+    re.compile(r"\b([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b"),
+    re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+),?\s+(\d{4})\b"),
+    re.compile(r"\b([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{2})\b"),
+    re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+),?\s+(\d{2})\b"),
+)
+_YEAR_2_CUTOFF = 70  # 2-digit years <= cutoff -> 20XX, else 19XX
+
+
+def _two_digit_year(yy: int) -> int:
+    return 2000 + yy if yy <= _YEAR_2_CUTOFF else 1900 + yy
+
+
+def parse_human_date(text: str) -> Optional[datetime]:
+    """Parse a human date like 'Dec 18, 2026' or 'March 19, 2025' -> datetime.
+
+    Also handles two-digit years like 'Dec 17, 26'. Returns None when no
+    unambiguous human date is found. Only the first match in the text is used.
+    """
+    text = (text or "").strip()
+    for pat in _HUMAN_DATE_PATTERNS:
+        m = pat.search(text)
+        if not m:
+            continue
+        if pat is _HUMAN_DATE_PATTERNS[0] or pat is _HUMAN_DATE_PATTERNS[2]:
+            month_s, day_s, year_s = m.group(1), m.group(2), m.group(3)
+        else:
+            day_s, month_s, year_s = m.group(1), m.group(2), m.group(3)
+        if not _MONTH_NAME_RE.match(month_s) or month_s.lower() not in _MONTHS:
+            continue
+        year = int(year_s)
+        year = _two_digit_year(year) if year < 100 else year
+        try:
+            return datetime(year, _MONTHS[month_s.lower()], int(day_s), tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    return None
 
 
 def coerce_iso(dt: datetime) -> str:
@@ -134,6 +201,9 @@ def extract_date_from_element(el: Tag) -> Optional[datetime]:
         dt = parse_datetime(f"{m.group(1)}-{m.group(2)}-{m.group(3)}")
         if dt:
             return dt
+    dt = parse_human_date(el.get_text(" ", strip=True))
+    if dt is not None:
+        return dt
     return None
 
 
@@ -265,23 +335,44 @@ class ProviderAdapter:
         soup = BeautifulSoup(resp.text, "html.parser")
         entries: list[RawEntry] = []
         seen: set[str] = set()
-        # Pick the first selector with >=2 matches, else the best match count.
-        # (Previously the loop kept the LAST selector's result, so a single
-        # valid block from an earlier selector could be silently discarded.)
+        # Pick the selector with the most matches (never the first one that
+        # merely has >= 2 matches — a later selector may be far more specific).
         candidates: list[Tag] = []
         for sel in selectors:
             found = soup.select(sel)
             if len(found) > len(candidates):
                 candidates = found
-            if len(found) >= 2:
-                candidates = found
-                break
+        # Generic fallback: when no registered selector matches (common for
+        # SPAs whose entries live in non-standard containers), treat any
+        # element that contains both a date-like string and a link as a
+        # candidate entry block. Keep only minimal (non-ancestor) elements.
+        if not candidates:
+            date_re = re.compile(
+                r"\b(?:January|February|March|April|May|June|July|August|"
+                r"September|October|November|December|Jan|Feb|Mar|Apr|Jun|"
+                r"Jul|Aug|Sep|Oct|Nov|Dec)\.?\s+\d{1,2}(?:st|nd|rd|th)?,?"
+                r"\s+\d{2,4}\b|\d{4}[-/]\d{1,2}[-/]\d{1,2}"
+            )
+            fallback: list[Tag] = []
+            for el in soup.find_all(True):
+                txt = el.get_text(" ", strip=True)
+                if 20 < len(txt) < 1500 and date_re.search(txt) and el.find("a", href=True):
+                    fallback.append(el)
+            minimal: list[Tag] = []
+            for el in fallback:
+                if not any(other is not el and other in el.find_all(True) for other in fallback):
+                    minimal.append(el)
+            candidates = minimal[:50]
         blocks = 0
         dated = 0
         for el in candidates:
             blocks += 1
             title_el = el.find(["h2", "h3", "h4", "[class*=title]"]) if el.find else None
             link_el = el.find("a", href=True) if el.find else None
+            if el.name == "a" and el.get("href") and link_el is None:
+                # The candidate is itself a link (e.g. a changelog index
+                # entry list): its text is the entry label/date.
+                link_el = el
             if not title_el and not link_el:
                 continue
             dt = extract_date_from_element(el)
@@ -292,6 +383,7 @@ class ProviderAdapter:
             title = normalize_text(title_el.get_text(" ", strip=True)) if title_el else ""
             if not title and link_el:
                 title = normalize_text(link_el.get_text(" ", strip=True))
+            title = strip_date_prefix(title)
             if len(title) < 8:
                 continue
             link_url = resolve_url(url, link_el["href"]) if link_el else url
