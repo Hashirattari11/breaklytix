@@ -39,6 +39,11 @@ PROVIDER_PACKAGES: dict[str, dict[str, str]] = {
     "shopify": {
         "npm": "@shopify/shopify-api", "gem": "shopify_api", "pip": "shopifyapi",
     },
+    # Added 2026-12-21 after checking each provider's official SDK docs.
+    # Package mapped, version NOT known (no verified latest major in the catalog).
+    "sentry": {"npm": "@sentry/node", "pip": "sentry-sdk"},
+    "algolia": {"npm": "algoliasearch", "pip": "algoliasearch"},
+    "posthog": {"npm": "posthog-js", "pip": "posthog"},
 }
 
 # Latest *major* version this product can verify as usable (curated, honest).

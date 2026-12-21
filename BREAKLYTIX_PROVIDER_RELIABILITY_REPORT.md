@@ -11,7 +11,7 @@
 | File | Change |
 |---|---|
 | `backend/app/signatures.py` | `MONITORED_APIS` now **derived** from `changelog.sources.PROVIDER_SOURCES` (source_kind ≠ NONE); `PLANNED_APIS` = signature providers without a source. Removed the stale 12-provider literal. |
-| `backend/app/changelog/base.py` | `resolve_url` now uses RFC 3986 `urljoin` (fixes doubled paths) and refuses non-http(s); strict HTML raises `FetchError` on "no candidate blocks" / "blocks but no parseable date" instead of silently returning `[]`; best-selector selection no longer discards a single valid block; RSS rejects non-feed payloads; RSS and GitHub releases dedupe entry ids; module docstring updated. |
+| `backend/app/changelog/base.py` | `resolve_url` now uses RFC 3986 `urljoin` (fixes doubled paths) and refuses non-http(s); strict HTML raises `FetchError` on "no candidate blocks" / "blocks but no parseable date" instead of silently returning `[]`; best-selector selection no longer discards a single valid block; RSS rejects non-feed payloads; RSS and GitHub releases dedupe entry ids; **bounded HTTP retries (2 attempts, 0.5 s backoff) for transient failures only (connection errors, timeouts, 429, 5xx) — 4xx is never retried**; module docstring updated. |
 | `backend/app/changelog/sources.py` | Added `STATUS_NOT_VERIFIED` to the status vocabulary. |
 | `backend/app/changelog/router.py` | Monitoring matrix: missing providers → `NOT_VERIFIED` (never a configured-but-unfetched "healthy"); every row gains `health` (healthy / delayed / fetch_failed / parsing_failed / not_verified), `last_success_at` (only from a real successful fetch), `latest_event_at`; response adds `counts` and `latest_events_available`. |
 
@@ -29,7 +29,7 @@
 ### Tests
 | File | Tests |
 |---|---|
-| `backend/tests/test_provider_reliability.py` (new) | **34 tests** |
+| `backend/tests/test_provider_reliability.py` (new) | **38 tests** |
 
 ## 2. Exact provider count verified
 
@@ -62,8 +62,8 @@ The matrix now computes these at runtime. **Production counts cannot be read wit
 
 | Check | Result |
 |---|---|
-| New reliability suite | **34 passed** |
-| Full backend suite | **564 passed**, 0 failed, 6 subtests passed |
+| New reliability suite | **38 passed** |
+| Full backend suite | **568 passed**, 0 failed, 6 subtests passed |
 | `npx tsc --noEmit` (frontend) | clean |
 | `npm run build` (frontend) | exit 0 |
 
@@ -77,10 +77,16 @@ Key regression tests: all 44 providers across four registries, every source HTTP
 4. **Non-feed payload accepted:** an HTML error page from an RSS endpoint looked like an empty feed (fixed: FetchError).
 5. **Duplicate entries within one response:** RSS and release items were emitted twice when ids repeated (fixed by dedupe).
 6. **UI labelled never-fetched providers "Limited"** (fixed: Not verified).
+7. **No retry on transient HTTP failures:** a single 5xx/timeout made a provider look failed for the whole day (fixed: bounded 2-attempt retry for transient errors only).
 
 ## 6. SDK mapping review
 
-The 12 existing mappings (29 package entries) were checked against authoritative registries on 2026-12-21: npm registry, PyPI JSON API, RubyGems API, Packagist and the Go module proxy. **29/29 package names resolved (0 invalid).** No new mappings were added because no additional provider/package pairing has verified evidence. Latest-major values remain only for Stripe (18), SendGrid (8) and Supabase (2) — no version was guessed; everything else reports "latest known version unknown".
+Mappings now cover **15 providers** (35 package entries). Each package name was checked against an authoritative registry on 2026-12-21 (npm registry, PyPI JSON API, RubyGems API, Packagist, Go module proxy): **35/35 resolved, 0 invalid.**
+
+- Previously mapped (12): Stripe, OpenAI, Anthropic, Twilio, SendGrid, GitHub, Vercel, Supabase, Firebase, Slack, Resend, Shopify.
+- Newly added after checking official SDK docs (3): **Sentry** (`@sentry/node`, `sentry-sdk`), **Algolia** (`algoliasearch` npm/pip), **PostHog** (`posthog-js`, `posthog`).
+- Latest-major values remain only for Stripe (18), SendGrid (8) and Supabase (2) — no version was guessed. Newly mapped providers report **"package mapped, version unknown"**.
+- No other mappings were added because their official package identity was not verified in this pass.
 
 ## 7. Remaining limitations
 

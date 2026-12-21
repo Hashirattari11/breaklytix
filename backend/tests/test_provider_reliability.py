@@ -302,7 +302,7 @@ def test_latest_events_failsoft_without_migration(monkeypatch):
 # Phase 5 - SDK mapping
 # ---------------------------------------------------------------------------
 def test_sdk_mapping_shape():
-    assert len(PROVIDER_PACKAGES) == 12
+    assert len(PROVIDER_PACKAGES) == 15
     for provider, eco_map in PROVIDER_PACKAGES.items():
         assert eco_map, provider
         for eco, pkg in eco_map.items():
@@ -338,3 +338,64 @@ def test_manifest_formats_parsed():
         "go.mod": "module x\nrequire github.com/stripe/stripe-go/v72 v72.20.0\n",
     })
     assert {"npm", "pip", "gomod"} <= set(parsed)
+
+
+# ---------------------------------------------------------------------------
+# Controlled HTTP retries
+# ---------------------------------------------------------------------------
+def _fake_session(statuses):
+    import requests as _requests
+
+    calls = {"n": 0}
+
+    class Session:
+        def get(self, url, timeout=None, headers=None):
+            calls["n"] += 1
+            code = statuses[min(calls["n"], len(statuses)) - 1]
+            resp = type("R", (), {"status_code": code})()
+
+            def raise_for_status(_self=resp):
+                if _self.status_code >= 400:
+                    err = _requests.HTTPError(f"{_self.status_code}")
+                    err.response = _self
+                    raise err
+            resp.raise_for_status = raise_for_status
+            return resp
+
+    return Session(), calls
+
+
+def test_get_retries_transient_then_succeeds(monkeypatch):
+    a = _adapter("stripe")
+    session, calls = _fake_session([500, 200])
+    a.session = session
+    monkeypatch.setattr("app.changelog.base.time.sleep", lambda _s: None)
+    resp = a._get("https://docs.stripe.com/changelog")
+    assert resp.status_code == 200
+    assert calls["n"] == 2
+
+
+def test_get_does_not_retry_404(monkeypatch):
+    a = _adapter("stripe")
+    session, calls = _fake_session([404, 200])
+    a.session = session
+    monkeypatch.setattr("app.changelog.base.time.sleep", lambda _s: None)
+    with pytest.raises(FetchError):
+        a._get("https://docs.stripe.com/changelog")
+    assert calls["n"] == 1
+
+
+def test_get_retries_are_bounded(monkeypatch):
+    a = _adapter("stripe")
+    session, calls = _fake_session([500, 500, 200])
+    a.session = session
+    monkeypatch.setattr("app.changelog.base.time.sleep", lambda _s: None)
+    with pytest.raises(FetchError):
+        a._get("https://docs.stripe.com/changelog")
+    assert calls["n"] == a.HTTP_RETRY_ATTEMPTS
+
+
+def test_ssrf_guard_rejects_foreign_host_without_network():
+    a = _adapter("stripe")
+    with pytest.raises(FetchError):
+        a._get("https://evil.example.com/steal")

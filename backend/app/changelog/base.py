@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -323,23 +324,46 @@ class ProviderAdapter:
         return self._cap(entries)
 
     # -- HTTP -----------------------------------------------------------------
+    # Bounded retry policy: only transient failures are retried (connection
+    # errors, timeouts, 429 and 5xx). A 4xx like 403/404 is a permanent answer
+    # from the provider and is never retried. The scheduler's per-provider
+    # timeout still caps the total time, so retries cannot exhaust the run.
+    HTTP_RETRY_ATTEMPTS = 2
+    HTTP_RETRY_BACKOFF_SECONDS = 0.5
+    _RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
+
     def _get(self, url: str, headers: dict | None = None) -> requests.Response:
         self._assert_allowed_url(url)
-        try:
-            # Per-request timeout must stay below the scheduler's per-provider
-            # hard cap (FETCH_TIMEOUT_SECONDS) — a request that waits longer
-            # than the cap wastes the whole run's remaining budget.
-            from . import scheduler
+        # Per-request timeout must stay below the scheduler's per-provider
+        # hard cap (FETCH_TIMEOUT_SECONDS) — a request that waits longer
+        # than the cap wastes the whole run's remaining budget.
+        from . import scheduler
 
+        try:
+            http_timeout = max(int(scheduler.FETCH_TIMEOUT_SECONDS) - 2, 5)
+        except Exception:  # pragma: no cover — defensive fallback
+            http_timeout = 8
+
+        last_error: Exception | None = None
+        for attempt in range(1, self.HTTP_RETRY_ATTEMPTS + 1):
             try:
-                http_timeout = max(int(scheduler.FETCH_TIMEOUT_SECONDS) - 2, 5)
-            except Exception:  # pragma: no cover — defensive fallback
-                http_timeout = 8
-            resp = self.session.get(url, timeout=http_timeout, headers=headers or {})
-            resp.raise_for_status()
-            return resp
-        except requests.RequestException as e:
-            raise FetchError(f"{self.provider_id}: GET {url} failed: {e}") from e
+                resp = self.session.get(url, timeout=http_timeout, headers=headers or {})
+                if resp.status_code in self._RETRYABLE_STATUS and attempt < self.HTTP_RETRY_ATTEMPTS:
+                    time.sleep(self.HTTP_RETRY_BACKOFF_SECONDS * attempt)
+                    continue
+                resp.raise_for_status()
+                return resp
+            except requests.RequestException as e:
+                last_error = e
+                # 4xx (except 429) are permanent: do not retry.
+                status = getattr(getattr(e, "response", None), "status_code", None)
+                if status is not None and 400 <= status < 500 and status != 429:
+                    break
+                if attempt < self.HTTP_RETRY_ATTEMPTS:
+                    time.sleep(self.HTTP_RETRY_BACKOFF_SECONDS * attempt)
+                    continue
+                break
+        raise FetchError(f"{self.provider_id}: GET {url} failed: {last_error}") from last_error
 
     # -- SSRF guard -----------------------------------------------------------
     def _assert_allowed_url(self, url: str) -> None:
