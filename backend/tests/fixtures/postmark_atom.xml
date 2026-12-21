@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title>Postmark - Latest Updates</title>
+  <link rel="self" type="application/atom+xml" href="https://postmarkapp.com/updates/feed.atom" />
+  <link rel="alternate" type="text/html" href="https://postmarkapp.com/latest" />
+  <id>https://postmarkapp.com/updates/feed.atom</id>
+  <updated>2026-12-21T12:52:09-05:00</updated>
+  <icon>https://postmarkapp.com/images/favicon.ico</icon>
+
+      <entry>
+
+  <title>User invitations now expire</title>
+  <link rel="alternate" type="text/html" href="https://postmarkapp.com/updates/user-invitations-now-expire" />
+  <id>https://postmarkapp.com/updates/user-invitations-now-expire</id>
+  <published>2026-12-18T12:45:00-05:00</published>
+  <updated>2026-12-18T12:45:20-05:00</updated>
+  <author>
+    <name>Trevor Rawls</name>
+  </author>
+  
+        <category term="Web" label="Web" />
+  
+    <content type="html" xml:lang="en" xml:base="https://postmarkapp.com/"><![CDATA[
+  <p>Postmark user invitations now expire after 7 days. This keeps old, forgotten invite links from being used to join your account.</p>
+  <h3>What changed</h3><ul><li><strong>New invitations expire after 7 days.</strong> After that, the link no longer works.<br>&nbsp;</li><li><strong>Pending invitations get a grace period.</strong> Invitations sent before this change stay valid for 30 days from their last update. Invitations idle for more than 30 days can no longer be used.<br>&nbsp;</li><li><strong>Only your admins can resend invitations.</strong> Admins of your own account are the only ones who can resend its invitations. This is part of the same security hardening.</li></ul><h3>Recover an expired invitation</h3><p>Account admins can send a fresh link:</p><ol><li>Go to <strong>Account &gt; Users</strong>.</li><li>Click <strong>Resend invite</strong> next to the expired invitation.</li></ol><p>Postmark sends a new link and restarts the expiration window.</p><h3>Do you need to do anything?</h3><p>Not unless an invite has gone stale. If an invitee sees an expired link, ask your account admin to resend the invitation.</p>
+  ]]></content>
+  </entry>
+      <entry>
+
+  <title>Postmark has its first SOC 2 Type 2 report</title>
+  <link rel="alternate" type="text/html" href="https://postmarkapp.com/updates/postmark-has-its-first-soc-2-type-2-report" />
+  <id>https://postmarkapp.com/updates/postmark-has-its-first-soc-2-type-2-report</id>
+  <published>2026-11-05T10:37:00-05:00</published>
+  <updated>2026-11-05T10:37:39-05:00</updated>
+  <author>
+    <name>Trevor Rawls</name>
+  </author>
+  
+        <category term="Company" label="Company" />
+  
+    <content type="html" xml:lang="en" xml:base="https://postmarkapp.com/"><![CDATA[
+  <p>Postmark now has its own SOC 2 Type 2 report, an independent assessment of the controls that protect your data.</p>
+  <p><strong>What’s new.</strong> Postmark now has its first SOC 2 Type 2 report. It follows ActiveCampaign’s recent report, and it’s a separate report for Postmark.</p><p><strong>What a Type 2 report tells you.</strong> SOC 2 reports come from an independent auditor who evaluates how a company protects customer data. Type 2 means the auditor looks at how those controls operate over a period of time, not just on a single day.</p><p><strong>Why it matters.</strong> If your team runs vendor security reviews, you now have a Postmark-specific report to hand them.</p><p><strong>Where to find it.</strong> Visit <a href="https://trust.activecampaign.com">trust.activecampaign.com</a>. You can also read how Postmark approaches security on our <a href="https://postmarkapp.com/security">security page</a>.</p><p><strong>What’s next.</strong> This is our first report, and first audits tend to surface places to improve. We already have owners and plans for that work, and it carries into our next audit period.</p>
+  ]]></content>
+  </entry>
+      <entry>
+
+  <title>2FA is now available on the free Developer plan</title>
+  <link rel="alternate" type="text/html" href="https://postmarkapp.com/support/article/1081-how-do-i-use-two-factor-authentication-2fa" />
+  <id>https://postmarkapp.com/updates/2fa-is-now-available-on-the-free-developer-plan</id>
+  <published>2026-09-23T10:27:00-04:00</published>
+  <updated>2026-09-23T10:29:15-04:00</updated>
+  <author>
+    <name>Trevor Rawls</name>
+  </author>
+  
+        <category term="Web" label="Web" />
+  
+    <content type="html" xml:lang="en" xml:base="https://postmarkapp.com/"><![CDATA[
+  <p>Your free account can still hold live API tokens and real sending history, so it deserves the same login protection as a paid one. Starting today, you can turn on two-factor authentication on any Postmark plan.</p>
+  <p><strong>What's new.</strong> On the free Developer plan, App authentication is the method available. Use Google Authenticator, Authy, or 1Password to generate your codes.</p><p><strong>What's staying the same.</strong> SMS authentication remains a Basic-and-above feature. If you already have SMS authentication set up, your confirmed number keeps working exactly as it does today, even if your account moves to the free Developer plan. What you can't do on the free plan is add SMS as a new method.</p><p>Turn it on from <strong>Profile → Security</strong>, and save your backup codes while you're there. On the free plan those codes are your only way back in, so keep them somewhere you can reach without your phone.</p>
+  ]]></content>
+  </entry>
+      <entry>
+
+  <title>Secure API sending to trusted IPs with Allowlisting</title>
+  <link rel="alternate" type="text/html" href="https://postmarkapp.com/developer/user-guide/ip-allowlisting" />
+  <id>https://postmarkapp.com/updates/restrict-email-sending-api-with-ip-allowlisting</id>
+  <published>2026-08-27T15:00:00-04:00</published>
+  <updated>2026-08-27T15:13:59-04:00</updated>
+  <author>
+    <name>Josiah Mangiameli</name>
+  </author>
+  
+        <category term="Web" label="Web" />
+  
+    <content type="html" xml:lang="en" xml:base="https://postmarkapp.com/"><![CDATA[
+  <p>We are releasing a new security setting in our UI called <strong>IP Allowlisting</strong>. Securing sending is essential when sending emails through Postmark. IP Allowlisting adds a new layer of protection for API sending. You define the IP ranges allowed to send email through the Postmark API and sending requests sent from outside those ranges are rejected with a 403 status code.</p>
+  <p>Here's how it works — You can add up to 10 IP ranges (in IPv4 CIDR format) that are allowed to send email using the Postmark API. Send requests originating from outside these ranges will be rejected with a 403 status code.</p><p>You can set this at two levels:</p><ul><li><strong>Account</strong> — applies to every email sent on your account.</li><li><strong>Servers</strong> — applies to a single Server. When a Server has its own allowlist, it overrides the account-level setting for that Server. Otherwise, the account-level ranges apply.</li></ul><p>A few things to know before you turn it on:</p><ul><li><strong>Allowlisting is designed to protect API sends</strong>. Please be aware that SMTP isn't checked against your ranges.</li><li><strong>It's configured in the UI by design.</strong> Keeping allowlist changes out of the API adds another layer of control over who can touch your sending protections.</li><li><strong>Allowlisting is not a Firewall/WAF replacement</strong>. It controls which IPs can send email through your account. It doesn't change or override any network-level security rules, and an IP on your allowlist can still be blocked by other security measures outside of Postmark's send path. Think of it as one specific control — who can send — not a general-purpose network shield.</li></ul>
+  ]]></content>
+  </entry>
+      <entry>
+
+  <title>Postmark Webhooks now verify themselves (and tell you when something&#039;s wrong)</title>
+  <link rel="alternate" type="text/html" href="https://postmarkapp.com/developer/webhooks/webhooks-overview" />
+  <id>https://postmarkapp.com/updates/our-webhooks-now-verify-themselves-and-tell-you-when-somethings-wrong</id>
+  <published>2026-08-27T14:00:00-04:00</published>
+  <updated>2026-08-27T14:09:06-04:00</updated>
+  <author>
+    <name>Trevor Rawls</name>
+  </author>
+  
+        <category term="API" label="API" />
+  
+    <content type="html" xml:lang="en" xml:base="https://postmarkapp.com/"><![CDATA[
+  <p>Webhooks are how your systems find out what's happening to your email — bounces, opens, spam complaints, and deliveries, in real time. If a webhook silently stops working, you're flying blind and might not know for hours. So we made webhooks something you can verify, watch, and trust.</p><p>A few things are new:</p>
+  <p><strong>Verification.</strong> When you create or edit a webhook, Postmark now tests your endpoint for every event type you've selected and checks that it responds with a&nbsp;200. If any event fails verification, you'll see exactly which one and why — and you won't be able to save until it's working (or you've unselected it). If in time, an event type shows a sustained pattern of delivery failures, Postmark marks it unverified and pauses delivery — so a broken event surfaces as a clear status instead of a pile of events quietly going nowhere. Because it's tracked per event type, a problem with one (say, Bounce) doesn't pause the others. You can re-verify any time from the webhook's page or with the new verification endpoint.</p><p><strong>Statistics.</strong> A new API endpoint reports on the health of any webhook:</p><ul><li>GET /webhooks/{id}/statistics — stats for a webhook, by its ID</li></ul><p>It returns a rolling 24-hour window covering total requests, success and failure counts, retry counts, success rate, and average response times. If you have more than one webhook, call it once per ID. For now the window is fixed at the last 24 hours; if this is useful let us know, filtering by time range is on the list for a future update.</p><p><strong>We'll email you when a webhook is in trouble.</strong> Until now, a failing webhook could go unnoticed until someone asked why an event never arrived. Now Postmark watches each webhook's health over a rolling window and emails the account owner when an endpoint starts failing or slowing down enough to worry us — and again if it fails badly enough that we stop sending to it and it needs to be re-verified. You don't have to set anything up or poll the stats endpoint to find out something's wrong; the heads-up comes to you.</p><p>We've also made improvements to how webhook events are delivered behind the scenes. The short version: a misbehaving endpoint no longer slows delivery for well-configured ones. You don't have to do anything to take advantage of this performance increase.</p><p><strong>A note on scope:</strong> this update applies to outbound webhooks: the delivery, bounce, open, click, spam complaint, and subscription events. Inbound webhooks run on separate infrastructure and aren't affected here.</p>
+  ]]></content>
+  </entry>
+      <entry>
+
+  <title>Postmark&#039;s MCP server: now with 24 tools and delivery diagnostics</title>
+  <link rel="alternate" type="text/html" href="https://github.com/ActiveCampaign/postmark-mcp" />
+  <id>https://postmarkapp.com/updates/postmarks-mcp-server-now-with-24-tools-and-delivery-diagnostics</id>
+  <published>2026-07-14T13:12:00-04:00</published>
+  <updated>2026-07-14T13:12:09-04:00</updated>
+  <author>
+    <name>Trevor Rawls</name>
+  </author>
+  
+        <category term="Labs" label="Labs" />
+  
+    <content type="html" xml:lang="en" xml:base="https://postmarkapp.com/"><![CDATA[
+  <p>Postmark's MCP server started as a way to send a single email through Claude. It's grown into a full toolkit for managing transactional email from inside your AI assistant.</p>
+  <p><strong>What's new in v2.0:</strong></p><ul><li><strong>24 tools</strong>, covering email sending (single and batch, including templated batch sends), template management (create, edit, delete, validate), message search, bounce handling, suppressions, delivery stats, server info, and webhooks.<br>&nbsp;</li><li><strong>diagnoseDelivery</strong>, a new composite tool that answers "did this email get delivered, and if not, why?" It checks suppression status, recent message history, and bounce records in one call, then returns a plain-English recommendation.<br>&nbsp;</li><li><strong>Tool annotations</strong> for read-only versus mutating and destructive actions, so MCP clients can auto-approve safe reads (like checking stats) and require confirmation before anything that changes state (like deleting a template or registering a webhook).<br>&nbsp;</li><li><strong>Tighter security defaults</strong>: structured logging with email addresses masked by default, HTTPS enforcement on webhook URLs, and an optional domain allowlist to restrict where webhooks can point.</li></ul><p>Update your existing install, or set it up for the first time:</p><p>GitHub: <a href="https://github.com/ActiveCampaign/postmark-mcp">https://github.com/ActiveCampaign/postmark-mcp</a>&nbsp;</p><p>NPM: <a href="https://www.npmjs.com/package/@activecampaign/postmark-mcp">https://www.npmjs.com/package/@activecampaign/postmark-mcp</a></p>
+  ]]></content>
+  </entry>
+      <entry>
+
+  <title>Python SDK v0.3.0: now with sync support</title>
+  <link rel="alternate" type="text/html" href="https://github.com/ActiveCampaign/postmark-python/wiki" />
+  <id>https://postmarkapp.com/updates/python-sdk-v0-3-0-now-with-sync-support</id>
+  <published>2026-06-09T14:33:00-04:00</published>
+  <updated>2026-06-09T14:33:56-04:00</updated>
+  <author>
+    <name>Trevor Rawls</name>
+  </author>
+  
+        <category term="Libraries" label="Libraries" />
+  
+    <content type="html" xml:lang="en" xml:base="https://postmarkapp.com/"><![CDATA[
+  <p>The <a href="https://github.com/ActiveCampaign/postmark-python">Postmark Python SDK</a> just got a big quality-of-life upgrade.</p>
+  <p>v0.3.0 adds a new synchronous wrapper that makes the library much more approachable for testing and simple use cases. If you're working in a Jupyter notebook, Flask app, or any other single-threaded environment, you no longer need to wrap everything in asyncio — the sync client works without it.</p><p>Here's what's new:</p><ul><li><strong>Sync wrapper</strong> — use the sync client when you don't need async. Great for quick testing, notebooks, and single-threaded environments.</li><li><strong>Sync </strong><i><strong>and</strong></i><strong> async examples</strong> — all examples throughout the library now come in both flavors so you can pick the pattern that fits your project.</li><li><strong>Bug fixes</strong> — a handful of improvements to prevent errors from getting thrown unexpectedly.</li></ul><p>The async-first design is still there for those who want it — and it's worth it at scale. But now you can get started without it.</p><p>Check out the <a href="https://github.com/ActiveCampaign/postmark-python/wiki">Python SDK wiki</a> for full usage details, including <a href="https://github.com/ActiveCampaign/postmark-python/wiki/Jupyter-Notebooks">a Jupyter notebook guide</a>. Grab the latest version from <a href="https://pypi.org/project/postmark-python/">PyPI</a>:</p><p>pip install --upgrade postmark-python</p>
+  ]]></content>
+  </entry>
+      <entry>
+
+  <title>Python SDK now available</title>
+  <link rel="alternate" type="text/html" href="https://github.com/ActiveCampaign/postmark-python" />
+  <id>https://postmarkapp.com/updates/python-sdk-now-available</id>
+  <published>2026-04-30T11:04:00-04:00</published>
+  <updated>2026-04-30T11:04:40-04:00</updated>
+  <author>
+    <name>Trevor Rawls</name>
+  </author>
+  
+        <category term="Libraries" label="Libraries" />
+  
+    <content type="html" xml:lang="en" xml:base="https://postmarkapp.com/"><![CDATA[
+  <p>The official Postmark Python SDK is here — and it's built async-first from the ground up.</p><p>Install it with a single command:</p><blockquote><p>pip install postmark-python</p></blockquote>
+  <p>The SDK supports Python 3.10+ and gives you two client types depending on what you're doing. Use ServerClient for sending email, managing bounces, templates, webhooks, and streams. Use AccountClient for managing domains, sender signatures, servers, and data removals.</p><p>Since it's fully async, every API call is awaitable — which means it plays nicely with modern Python async frameworks right out of the box.</p><p>Quick example to get you sending:</p><blockquote><p>async with postmark.ServerClient(os.environ["POSTMARK_SERVER_TOKEN"]) as client:<br>&nbsp; &nbsp;response = await client.outbound.send({<br>&nbsp; &nbsp; &nbsp; &nbsp;"sender": "sender@example.com",<br>&nbsp; &nbsp; &nbsp; &nbsp;"to": "recipient@example.com",<br>&nbsp; &nbsp; &nbsp; &nbsp;"subject": "Hello from Postmark",<br>&nbsp; &nbsp; &nbsp; &nbsp;"text_body": "Sent with the Postmark Python SDK.",<br>&nbsp; &nbsp;})</p></blockquote><p>Check out the <a href="https://github.com/ActiveCampaign/postmark-python/wiki">Python SDK wiki</a> for tutorials and detailed usage, or grab it directly from <a href="https://pypi.org/project/postmark-python/">PyPI</a>.</p>
+  ]]></content>
+  </entry>
+      <entry>
+
+  <title>Send bulk email at scale</title>
+  <link rel="alternate" type="text/html" href="https://postmarkapp.com/updates/send-bulk-email-at-scale" />
+  <id>https://postmarkapp.com/updates/send-bulk-email-at-scale</id>
+  <published>2026-03-05T10:42:00-05:00</published>
+  <updated>2026-03-05T10:44:19-05:00</updated>
+  <author>
+    <name>Trevor Rawls</name>
+  </author>
+  
+        <category term="API" label="API" />
+  
+    <content type="html" xml:lang="en" xml:base="https://postmarkapp.com/"><![CDATA[
+  <p>Send the same message to thousands of recipients with a single API call. Define your content once, personalize it with variables, and let Postmark handle the rest.</p>
+  <p>Previously, sending bulk email through Postmark meant calling the&nbsp;/email endpoint repeatedly for each recipient, or packing duplicate content into every message in a&nbsp;/batch call. Both approaches led to bloated payloads, slower upload times, and more code to maintain — not ideal when you're sending at scale.</p><p>With the&nbsp;<a href="https://postmarkapp.com/developer/api/bulk-email">Bulk API</a>, you define your message content (subject, HTML, text body, and attachments) once at the request level, pass a list of recipients, and Postmark compiles and delivers the individual messages. The result: dramatically smaller payloads, faster send time, and cleaner code.</p><p>With the Bulk API, you can:</p><ul><li><strong>Personalize at scale</strong> — use template variables to customize each message for individual recipients, with support for Cc and Bcc</li><li><strong>Send up to 50 MB per request</strong> — including attachments</li><li><strong>Let Postmark optimize delivery</strong> — we handle throttling and release emails at the rate that's best for deliverability</li><li><strong>Track send progress</strong> — use the status endpoint to check the percentage of messages delivered in real time</li></ul><p>All bulk sends travel through Postmark's dedicated Broadcast infrastructure, keeping your transactional and bulk traffic on separate IPs with separate reputations. This means no mixed traffic and better deliverability for both at no extra cost.&nbsp;</p><p>The Bulk API is available to all Postmark customers!&nbsp;<a href="https://postmarkapp.com/contact">Contact our support team</a> to get it enabled for your account, then check out the<a href="https://postmarkapp.com/developer/api/bulk-email">&nbsp;API documentation</a> to get started.</p><p><strong>How does the Bulk API compare to Batch?</strong></p><p>The Bulk API is purpose-built for sending the same message to many recipients, while the Batch API is better suited for sending different messages to different recipients in a single call. With Bulk, content is defined once and shared across all recipients; with Batch, content must be defined separately for each message. Batch API can be transactional emails but Bulk API must be broadcast.<i> If you're sending newsletters, product announcements, policy updates, or platform notifications at scale, the Bulk API is the right tool for the job.</i></p>
+  ]]></content>
+  </entry>
+      <entry>
+
+  <title>Postmark Skills: Teach AI coding agents how to send email</title>
+  <link rel="alternate" type="text/html" href="https://github.com/ActiveCampaign/postmark-skills" />
+  <id>https://postmarkapp.com/updates/postmark-skills-teach-ai-coding-agents-how-to-send-email</id>
+  <published>2026-02-27T10:49:00-05:00</published>
+  <updated>2026-02-27T10:49:05-05:00</updated>
+  <author>
+    <name>Trevor Rawls</name>
+  </author>
+  
+        <category term="Labs" label="Labs" />
+  
+    <content type="html" xml:lang="en" xml:base="https://postmarkapp.com/"><![CDATA[
+  <p>We released <a href="https://github.com/ActiveCampaign/postmark-skills">Postmark Skills</a> — a set of open source Agent Skills that give AI coding agents accurate context about the Postmark API. Instead of guessing about endpoints and missing best practices, your agent gets production-ready knowledge about sending email, processing inbound messages, managing templates, and more.</p>
+  <p>Agent Skills are an <a href="https://github.com/agentskills/agentskills">open standard</a> for teaching AI coding agents specialized tasks. They work with Claude Code, Cursor, GitHub Copilot, OpenAI Codex, Gemini CLI, and other tools that support the format.</p><p><strong>Five skills are included:</strong></p><ul><li><strong>postmark-send-email</strong> — Single, batch (up to 500), bulk, and template-based sending with proper Message Stream handling, error codes, and retry logic.</li><li><strong>postmark-inbound</strong> — Reply-by-email, email-to-ticket, and document extraction workflows using inbound webhooks and MailboxHash routing.</li><li><strong>postmark-templates</strong> — Server-side Handlebars templates with layout inheritance, validation, and cross-server pushing.</li><li><strong>postmark-webhooks</strong> — Delivery, bounce, open, click, spam complaint, and subscription change event handling.</li><li><strong>postmark-email-best-practices</strong> — Deliverability, compliance (CAN-SPAM, GDPR, CASL), email design, list management, and safe testing.</li></ul><p><strong>Get started:</strong></p><p>npx skills add ActiveCampaign/postmark-skills</p><p>All five of our official SDKs are supported: Node.js/TypeScript, Python, Ruby, PHP, and .NET. Your agent detects your project language and uses the appropriate one.</p><p>This joins our <a href="https://postmarkapp.com/lp/mcp">MCP server</a>, <a href="https://postmarkapp.com/llms.txt">llms.txt file</a>, and <a href="https://postmarkapp.com/developer/integration/ai-prompts">AI prompts</a> as part of Postmark's AI tooling for developers. Where the MCP server lets AI tools interact with your Postmark account directly, skills teach AI agents how to write correct Postmark integration code.</p><p>MIT licensed and open to contributions on <a href="https://github.com/ActiveCampaign/postmark-skills">GitHub</a>. <a href="https://postmarkapp.com/blog/teach-your-ai-coding-agent-how-to-send-email-with-postmark-skills">Read the full blog post →</a></p><p>&nbsp;</p>
+  ]]></content>
+  </entry>
+  
+</feed>

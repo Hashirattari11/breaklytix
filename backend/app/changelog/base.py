@@ -258,10 +258,22 @@ class ProviderAdapter:
         for item in items:
             title_el = item.find("title")
             link = item.find("link")
-            if item.name == "item":
-                link_url = (link.get_text(" ", strip=True) or link.get("href", "")) if link else ""
-            else:  # atom
-                link_url = link.get("href", "") if link else ""
+            link_url = ""
+            if link:
+                if item.name == "item":
+                    # RSS: <link>https://...</link> (but html.parser treats <link> as void)
+                    link_url = link.get_text(" ", strip=True) or link.get("href", "")
+                    if not link_url:
+                        sib = link.next_sibling
+                        if isinstance(sib, str):
+                            link_url = sib.strip()
+                else:
+                    # Atom: <link href="..."/> or <link>...</link>
+                    link_url = link.get("href", "") or link.get_text(" ", strip=True)
+                    if not link_url:
+                        sib = link.next_sibling
+                        if isinstance(sib, str):
+                            link_url = sib.strip()
             guid = item.find("guid") or item.find("id")
             pub_el = (item.find("pubdate") or item.find("date")
                       or item.find("updated") or item.find("published"))

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title><![CDATA[X API changelog and release notes]]></title>
+        <description><![CDATA[Release notes and version history for the X API v2, Enterprise APIs, Ads API, SDKs, streaming, webhooks, and the developer platform.]]></description>
+        <link>https://docs.x.com</link>
+        <generator>Mintlify</generator>
+        <lastBuildDate>Mon, 21 Dec 2026 19:30:03 GMT</lastBuildDate>
+        <atom:link href="https://docs.x.com/changelog/rss.xml" rel="self" type="application/rss+xml"/>
+        <copyright><![CDATA[X]]></copyright>
+        <docs>https://docs.x.com</docs>
+        <item>
+            <title><![CDATA[Dec 11, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-11-2026</link>
+            <guid isPermaLink="false">f5a3885886f3160b</guid>
+            <pubDate>Fri, 11 Dec 2026 20:59:54 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>Broadcast edit events for X Activity API</h3>
+<p>Today, we added the <code>broadcast.edit</code> event to the <a href="https://docs.x.com/x-api/activity/introduction">X Activity API</a>. Subscribe by User ID with the <code>broadcast.read</code> scope to be notified in real time when the user changes the title, live category, chat option, or replay availability of a broadcast they own that is live or has ended. The payload lists what changed in <code>changed_fields</code> and carries the broadcast's current title, category, chat option, and state.</p>
+<p>See <a href="https://docs.x.com/x-api/activity/event-payloads#broadcast-edit">Event payloads</a> for a sample delivery.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 4, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-4-2026</link>
+            <guid isPermaLink="false">7e29b3dc180bb85d</guid>
+            <pubDate>Sat, 05 Dec 2026 03:13:04 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>Send-side CTA buttons (<code>ctas</code>) in Chat XDK (<code>v0.7.13</code>)</h3>
+<p>All <strong>Chat XDK</strong> bindings (Rust, Python, JavaScript/WASM, Go, .NET, JVM, Ruby, and the C ABI) now support sending web-URL call-to-action buttons (<code>ctas</code>) on regular encrypted messages and replies via <code>encrypt_message</code> and <code>encrypt_reply</code>:</p>
+<ul>
+<li><strong>Typed <code>CallToAction</code> buttons:</strong> Pass <code>ctas</code> as a list of <code>{ label, url }</code> objects matching decrypted <code>content.ctas</code> (and typing <code>TextContent.CTAs</code> in Go and <code>MessageContent.ctas</code> in TypeScript), so received CTAs can be round-tripped unchanged.</li>
+<li><strong>Input validation:</strong> Entries with missing, empty, or whitespace-only <code>label</code> or <code>url</code> fail with <code>InvalidInput</code>; omitting <code>ctas</code> or passing an empty list omits the field on the wire.</li>
+</ul>
+<p>See <a href="https://docs.x.com/xchat/chat-xdk/sending-and-receiving">Chat XDK: Sending and receiving</a> and <a href="https://docs.x.com/xchat/migrate-from-legacy-dms">Migrate from Legacy DMs</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 4, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-4-2026</link>
+            <guid isPermaLink="false">d07535fcc32e036c</guid>
+            <pubDate>Sat, 05 Dec 2026 02:34:08 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>Strict <code>x-api-minor-version</code> validation and supported-version hints</h3>
+<p>Requests that send an invalid or unsupported <code>x-api-minor-version</code> header now fail fast with <code>400 Bad Request</code> (<code>application/problem+json</code>) instead of silently falling back to the default minor version:</p>
+<ul>
+<li><strong>Malformed headers:</strong> Non-integer or non-positive values return a clear <code>400 Invalid Request</code> explaining the expected positive integer format.</li>
+<li><strong>Unsupported minor versions:</strong> Out-of-range minor versions return <code>400 Invalid Request</code> listing the currently supported v2 minor version range and live default (for example, <code>Supported versions for v2: 2.166-2.175 (live default: 2.175)</code>).</li>
+<li><strong>Response header:</strong> Every v2 response continues to return the active <code>&#x3C;major>.&#x3C;minor></code> version in the <code>api-version</code> response header.</li>
+</ul>
+<p>See <a href="https://docs.x.com/x-api/fundamentals/versioning#minor-version-headers-api-version-and-x-api-minor-version">Minor version headers</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 4, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-4-2026</link>
+            <guid isPermaLink="false">aad8b86c395e6a5a</guid>
+            <pubDate>Sat, 05 Dec 2026 02:34:08 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>Structured RFC 7807 errors, <code>x-request-id</code>, and <code>x-api-minor-version</code> across all 5 official XDKs</h3>
+<p>All five official XDKs (<strong>Python</strong>, <strong>TypeScript</strong>, <strong>Java</strong>, <strong>C#</strong>, and <strong>Ruby</strong>) now expose first-class correlation, retry, and structured error properties on <code>ApiError</code> / <code>XApiException</code> alongside client-level API minor version pinning:</p>
+<ul>
+<li><strong>Correlation &#x26; retry metadata:</strong> <code>request_id</code> / <code>requestId</code> (<code>x-request-id</code>, also appended to exception messages), <code>retry_after</code> / <code>retryAfter</code> (<code>retry-after</code> header with JSON body fallback), and <code>api_version</code> / <code>apiVersion</code> (<code>api-version</code>).</li>
+<li><strong>Structured <code>403</code>, <code>402</code>, and <code>429</code> fields:</strong> Typed accessors for <code>error_type</code>, <code>title</code>, <code>detail</code>, <code>missing_scopes</code>, <code>provided_auth_type</code>, <code>supported_auth_types</code>, <code>used</code>, <code>cap</code>, <code>billing_url</code>, <code>limit_scope</code>, <code>limit_window</code>, <code>limit</code>, <code>remaining</code>, and <code>reset</code>.</li>
+<li><strong>Backwards-compatible Python <code>ApiError</code>:</strong> <code>xdk.ApiError</code> subclasses <code>requests.HTTPError</code>, so existing <code>except requests.HTTPError:</code> handlers keep working unchanged.</li>
+<li><strong>Client-level <code>x-api-minor-version</code> pinning:</strong> Pass <code>api_minor_version</code> (Python/Ruby) or <code>apiMinorVersion</code> / <code>ApiMinorVersion</code> (TypeScript/Java/C#) when constructing a client.</li>
+</ul>
+<p>See <a href="https://docs.x.com/x-api/fundamentals/versioning#pinning-in-official-xdks">Versioning</a> and <a href="https://docs.x.com/x-api/fundamentals/response-codes-and-errors#error-types">Response Codes &#x26; Errors</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 3, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-3-2026</link>
+            <guid isPermaLink="false">e9e05d6348541519</guid>
+            <pubDate>Fri, 04 Dec 2026 02:43:43 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>.NET Framework 4.7.2+ support for C# XDK (<code>XDevPlatform.Xdk</code> <code>0.4.0</code>)</h3>
+<p>The official <strong>C# / .NET XDK</strong> (<a href="https://www.nuget.org/packages/XDevPlatform.Xdk/0.4.0"><code>XDevPlatform.Xdk</code></a> <code>0.4.0</code>) now multi-targets <code>netstandard2.0</code> alongside <code>net8.0</code>, enabling <strong>.NET Framework 4.7.2+</strong> applications to call the X API v2 (including <code>/2/chat/*</code>, OAuth 1.0a, OAuth 2.0 PKCE, pagination, and real-time streaming) with zero public API changes:</p>
+<ul>
+<li><strong>Zero external dependencies on <code>.NET 8+</code>:</strong> <code>net8.0</code> keeps its zero-dependency layout; <code>netstandard2.0</code> adds Microsoft's <code>System.Text.Json</code> (<code>8.0.5</code>), <code>Microsoft.Bcl.AsyncInterfaces</code> (<code>8.0.0</code>), and <code>System.Threading.Tasks.Extensions</code> (<code>4.5.4</code>).</li>
+<li><strong>Full streaming &#x26; auth parity on <code>.NET Framework 4.7.2</code>:</strong> Supports <code>OAuth1</code>, <code>OAuth2Pkce</code>, <code>Paginator&#x3C;T></code>, and chunked <code>EventStream&#x3C;T></code> with keep-alive callbacks and <code>IdleTimeout</code> recovery. On older Windows hosts, enable TLS 1.2 at startup with <code>ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;</code>.</li>
+</ul>
+<p>Install with <code>dotnet add package XDevPlatform.Xdk --version 0.4.0</code>. See <a href="https://docs.x.com/xdks/csharp/overview">C# / .NET XDK</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 3, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-3-2026</link>
+            <guid isPermaLink="false">c1319ad01202aa58</guid>
+            <pubDate>Fri, 04 Dec 2026 02:02:43 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>Linux ARM64 (glibc and musl) support for Go Chat XDK (<code>go/chatxdk</code> <code>v0.7.12</code>)</h3>
+<p>The official <strong>Go Chat XDK</strong> (<code>github.com/xdevplatform/chat-xdk/go/chatxdk</code> <code>v0.7.12</code>) now ships prebuilt static libraries for <strong>Linux ARM64 (<code>aarch64</code>)</strong> alongside macOS (<code>arm64</code>, <code>amd64</code>) and Linux <code>amd64</code>:</p>
+<ul>
+<li><strong>glibc (<code>linux/arm64</code>):</strong> Linked automatically by default (<code>go build ./...</code>).</li>
+<li><strong>musl / Alpine (<code>linux/arm64</code>):</strong> Selected with <code>-tags musl</code> (<code>CGO_ENABLED=1 go build -tags musl ./...</code>).</li>
+<li><strong>Full server-side parity:</strong> Supports Juicebox PIN unlock, key blob <code>ExportKeys</code> / <code>ImportKeys</code>, conversation-key handling, message/file encryption and decryption, and cross-architecture/cross-edition interoperability with <code>amd64</code>, Python, and Node WASM.</li>
+</ul>
+<p>See <a href="https://docs.x.com/xchat/chat-xdk/overview">Chat XDK</a>, <a href="https://docs.x.com/xchat/migrate-from-legacy-dms">Migrate from Legacy DMs</a>, and <a href="https://github.com/xdevplatform/chat-xdk/tree/main/go/chatxdk"><code>go/chatxdk</code></a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 3, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-3-2026</link>
+            <guid isPermaLink="false">9d4d4b80acd66943</guid>
+            <pubDate>Fri, 04 Dec 2026 01:42:45 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>.NET Framework 4.7.2+ support for Chat XDK (<code>XDevPlatform.ChatXdk</code> <code>0.7.11</code>)</h3>
+<p>The official <strong>.NET Chat XDK</strong> (<a href="https://www.nuget.org/packages/XDevPlatform.ChatXdk/0.7.11"><code>XDevPlatform.ChatXdk</code></a> <code>0.7.11</code>) now multi-targets <code>netstandard2.0</code> alongside <code>net8.0</code>, enabling <strong>.NET Framework 4.7.2+</strong> applications to encrypt/decrypt X Chat messages and media, manage public keys, and unlock keys with a PIN with no public API changes:</p>
+<ul>
+<li><strong>Zero breaking changes on <code>.NET 8+</code>:</strong> <code>net8.0</code> keeps its native zero-dependency package layout; <code>netstandard2.0</code> adds <code>System.Text.Json</code> (<code>8.0.5</code>) and <code>System.Memory</code> (<code>4.5.5</code>).</li>
+<li><strong>Windows <code>x64</code> and <code>x86</code> bundling:</strong> Ships both <code>win-x64</code> and <code>win-x86</code> <code>chat_xdk_ffi.dll</code> binaries with MSBuild <code>.targets</code> (<code>build/net472/</code> and <code>buildTransitive/net472/</code>) and automatic architecture-aware loading for <code>PackageReference</code>, <code>packages.config</code>, <code>AnyCPU</code> (with or without <strong>Prefer 32-bit</strong>), and IIS/ASP.NET deployments.</li>
+<li><strong><code>.NET Framework 4.7.2</code> requirements:</strong> Set <code>&#x3C;LangVersion>11&#x3C;/LangVersion></code> (or <code>latest</code>), ensure TLS 1.2 is enabled (<code>ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;</code>) on older Windows hosts, and install the matching Microsoft Visual C++ 2015–2022 Redistributable. See <a href="https://docs.x.com/xchat/chat-xdk/overview">Chat XDK</a> and <a href="https://github.com/xdevplatform/chat-xdk/tree/main/examples/dotnet/ChatBot.Net472"><code>examples/dotnet/ChatBot.Net472</code></a>.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 3, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-3-2026</link>
+            <guid isPermaLink="false">e5e6c7531c963905</guid>
+            <pubDate>Thu, 03 Dec 2026 23:09:45 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>Official Ruby XDK (<code>xdk</code>) and Ruby Chat XDK (<code>chat_xdk</code>)</h3>
+<p>Both official <strong>Ruby</strong> libraries (Ruby 3.0+) are now live on RubyGems:</p>
+<ul>
+<li><strong>Ruby XDK (<a href="https://rubygems.org/gems/xdk"><code>xdk</code></a> <code>0.1.0</code>):</strong> Official X API v2 client with zero runtime dependencies (stdlib <code>net/http</code>), full v2 resource coverage (including <code>/2/chat/*</code>), Bearer Token / OAuth 2.0 PKCE / OAuth 1.0a authentication, lazy <code>Enumerator</code> pagination, and real-time streaming with keep-alive callbacks and idle-timeout recovery. See <a href="https://docs.x.com/xdks/ruby/overview">Ruby XDK</a> and <a href="https://github.com/xdevplatform/xdk-ruby">xdevplatform/xdk-ruby</a>.</li>
+<li><strong>Ruby Chat XDK (<a href="https://rubygems.org/gems/chat_xdk"><code>chat_xdk</code></a> <code>0.7.10</code>):</strong> End-to-end encryption SDK for X Chat DMs bundling <code>libchat_xdk_ffi</code> for macOS (<code>arm64-darwin</code>, <code>x86_64-darwin</code>), Linux (<code>x86_64-linux</code>, <code>aarch64-linux</code>), and Windows (<code>x64-mingw-ucrt</code>). See <a href="https://docs.x.com/xchat/chat-xdk/overview">Chat XDK</a> and <a href="https://github.com/xdevplatform/chat-xdk/tree/main/examples/ruby"><code>chat-xdk/examples/ruby</code></a>.</li>
+</ul>
+<p>Install both with <code>gem install xdk chat_xdk</code>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 2, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-2-2026</link>
+            <guid isPermaLink="false">4ece0027c1a381d1</guid>
+            <pubDate>Mon, 07 Dec 2026 03:46:41 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>Java 8+ support for Chat XDK (<code>com.x:chatxdk</code>) and Java XDK (<code>com.x:xdk</code>)</h3>
+<p>Both official Java libraries on Maven Central now target <strong>Java 8+</strong> (previously Java 17+):</p>
+<ul>
+<li><strong>Chat XDK (<code>com.x:chatxdk:0.7.8</code>):</strong> Lowered minimum JVM version to Java 8 with no public API changes, bundling native libraries for macOS (<code>arm64</code>, <code>x64</code>), Linux (<code>x64</code>, <code>arm64</code>), and Windows (<code>x64</code>). See <a href="https://docs.x.com/xchat/chat-xdk/overview">Chat XDK</a>.</li>
+<li><strong>Java XDK (<code>com.x:xdk:0.4.0</code>):</strong> Lowered minimum JVM version to Java 8 with an Apache HttpClient 5 default transport supporting full streaming and idle-timeout recovery on Java 8+. See <a href="https://docs.x.com/xdks/java/overview">Java XDK</a>.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 2, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-2-2026</link>
+            <guid isPermaLink="false">800710a248525656</guid>
+            <pubDate>Fri, 04 Dec 2026 01:24:42 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>Structured error fields on <code>403</code>, <code>402</code>, and usage-cap <code>429</code> responses</h3>
+<p>X API v2 auth, billing, and usage-cap errors now include machine-readable RFC 7807 extension fields alongside existing <code>type</code>, <code>title</code>, <code>detail</code>, and <code>status</code> fields so clients and SDKs can handle failures programmatically without parsing error text:</p>
+<ul>
+<li><strong><code>403 Missing OAuth2 Scopes</code> (<code>.../missing-scopes</code>):</strong> Includes <code>"missing_scopes": [...]</code> listing each scope required by the endpoint that is absent from the token.</li>
+<li><strong><code>403 Unsupported Authentication</code> (<code>.../unsupported-authentication</code>):</strong> Includes <code>"provided_auth_type"</code> and <code>"supported_auth_types": [...]</code>.</li>
+<li><strong><code>429 Usage Capped</code> (<code>.../usage-capped</code>):</strong> Includes <code>"used"</code> and <code>"cap"</code> counts alongside an enriched <code>detail</code> message.</li>
+<li><strong><code>402 Payment Required</code> (<code>.../credits-depleted</code>):</strong> Includes <code>"billing_url": "https://console.x.com"</code>.</li>
+</ul>
+<p>No request changes are needed. See <a href="https://docs.x.com/x-api/fundamentals/response-codes-and-errors#error-types">Response Codes &#x26; Errors</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 2, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-2-2026</link>
+            <guid isPermaLink="false">28c96c43a054512b</guid>
+            <pubDate>Fri, 04 Dec 2026 01:24:42 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>Spend pace forecasting and credit runway guardrails</h3>
+<p>The <a href="https://console.x.com">Developer Console</a> Credits page now surfaces live spend-pace forecasting and low-runway warnings for Pay-Per-Use accounts:</p>
+<ul>
+<li><strong>Daily burn rate and cycle projection:</strong> Once at least 24 hours have elapsed in your current billing cycle, the Spend cap section shows your daily pace and projected end-of-cycle spend (including when no spend cap is set).</li>
+<li><strong>Early spend-cap warning:</strong> When your current pace is projected to exceed your billing-cycle spend cap before the cycle ends, an amber notice highlights the estimated date you will reach the cap.</li>
+<li><strong>Credit runway guardrail:</strong> When auto-recharge is inactive and your remaining balance covers 14 days or fewer at your current burn rate, a warning badge appears beneath your remaining balance.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 1, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-1-2026</link>
+            <guid isPermaLink="false">06c6c5122f76540d</guid>
+            <pubDate>Wed, 02 Dec 2026 01:13:14 GMT</pubDate>
+            <content:encoded><![CDATA[<h3><code>x-request-id</code>, <code>Retry-After</code>, and actionable <code>429</code> error details</h3>
+<p>X API v2 responses now include standard request correlation and rate-limit retry metadata to make debugging and automated retries more reliable:</p>
+<ul>
+<li><strong><code>x-request-id</code> header:</strong> Every response (<code>2xx</code>, <code>4xx</code>, and <code>5xx</code>) now returns a unique 16-character hex <code>x-request-id</code> header. Log it in your client and include it when troubleshooting or contacting support.</li>
+<li><strong><code>retry-after</code> header on <code>429</code>:</strong> <code>429 Too Many Requests</code> responses now include an RFC 9110 <code>retry-after</code> header with delta seconds until the blocking window resets — covering 1-second, 15-minute, and 24-hour limits without client clock skew.</li>
+<li><strong>Actionable <code>429</code> Problem Details:</strong> While preserving <code>"type": "about:blank"</code>, <code>"title": "Too Many Requests"</code>, and <code>"status": 429</code>, the <code>detail</code> message now explains which limit was reached and when it resets, alongside structured <code>limit_scope</code>, <code>limit_window</code>, <code>limit</code>, <code>remaining</code>, <code>reset</code>, and <code>retry_after</code> fields.</li>
+</ul>
+<p>No request changes are needed. See <a href="https://docs.x.com/x-api/fundamentals/rate-limits#checking-your-limits">Rate Limits</a> and <a href="https://docs.x.com/x-api/fundamentals/response-codes-and-errors#request-id-and-rate-limit-headers">Response Codes &#x26; Errors</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Dec 1, 2026]]></title>
+            <link>https://docs.x.com/changelog#dec-1-2026</link>
+            <guid isPermaLink="false">dbcdfcd10c2335a3</guid>
+            <pubDate>Tue, 01 Dec 2026 21:53:34 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>Zero-downtime OAuth 2.0 credential rotation</h3>
+<p>The <a href="https://console.x.com">Developer Console</a> now supports grace-period credential rotation for long-lived OAuth 2.0 credentials so you can roll out replacement credentials across your services without downtime:</p>
+<ul>
+<li><strong>Supported credentials:</strong> OAuth 2.0 App-only Bearer Tokens, OAuth 2.0 Client Secrets (including webhook CRC validation during the grace window), and OAuth 2.0 Bot Tokens.</li>
+<li><strong>Grace windows:</strong> Choose <strong>In 1 hour</strong>, <strong>In 24 hours</strong>, <strong>In 3 days</strong>, or <strong>In 7 days</strong> to keep the previous credential active alongside the new one while you update your deployments, or choose <strong>Now</strong> to revoke immediately.</li>
+<li><strong>Early expiration:</strong> Use <strong>Expire now</strong> to revoke a retiring credential as soon as your rollout is complete. At most one grace-period rotation can be active per credential at a time.</li>
+</ul>
+<p>See <a href="https://docs.x.com/fundamentals/security#rotating-oauth-20-credentials-with-a-grace-period">Rotating OAuth 2.0 credentials with a grace period</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Nov 30, 2026]]></title>
+            <link>https://docs.x.com/changelog#nov-30-2026</link>
+            <guid isPermaLink="false">bd1e383199b5506f</guid>
+            <pubDate>Tue, 01 Dec 2026 02:11:35 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>X Activity API: real-time trend events (<code>trends.new</code>)</h3>
+<p>The <a href="https://docs.x.com/x-api/activity/introduction">X Activity API</a> now supports <code>trends.new</code>, which fires when a new trend surfaces in a location and delivers over <a href="https://docs.x.com/x-api/webhooks/introduction">webhooks</a> or <a href="https://docs.x.com/x-api/activity/activity-stream"><code>GET /2/activity/stream</code></a>.</p>
+<p>Subscribe with <a href="https://docs.x.com/x-api/activity/create-x-activity-subscription"><code>POST /2/activity/subscriptions</code></a> using a <code>filter.keyword</code> (4 to 150 characters, matched against <code>trend_name</code> as whole words without regard to case) and an optional <code>woeid</code> <a href="https://docs.x.com/x-api/activity/introduction#filter-qualifiers">filter qualifier</a> from <a href="https://docs.x.com/x-api/trends/get-trend-locations"><code>GET /2/trends/locations</code></a>. When <code>woeid</code> is omitted, the subscription matches Worldwide (<code>woeid = 1</code>) trends. You can create separate subscriptions for the same keyword across multiple WOEIDs.</p>
+<p>Each delivery includes <code>trend_name</code>, <code>location</code> (<code>woeid</code>, <code>name</code>, and when known <code>country</code>, <code>country_code</code>, <code>place_type</code>, and <code>parent_id</code>), and <code>tweet_count</code> when at least 1,000 Posts match the trend in the last 24 hours. Both <code>trends.new</code> and <code>news.new</code> are available on self-serve (Pay-Per-Use at $0.005 per delivered event, and Pro), Enterprise, and Partner tiers.</p>
+<p>See <a href="https://docs.x.com/x-api/activity/introduction#trend-events">Trend events</a>, <a href="https://docs.x.com/x-api/activity/event-payloads#trends-new">Event payloads</a>, and <a href="https://docs.x.com/x-api/activity/event-pricing">Event pricing</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Nov 19, 2026]]></title>
+            <link>https://docs.x.com/changelog#nov-19-2026</link>
+            <guid isPermaLink="false">8a22c674f326e1af</guid>
+            <pubDate>Thu, 19 Nov 2026 20:19:17 GMT</pubDate>
+            <content:encoded><![CDATA[<h3>X Activity API: wider reply and mention coverage</h3>
+<p>The <a href="https://docs.x.com/x-api/activity/introduction">X Activity API</a> reply and mention events now cover more activity, closing gaps with the Account Activity API:</p>
+<ul>
+<li><code>post.reply.create</code> also fires for replies deeper in a thread when the subscribed user is in the reply's "Replying to" list. Previously it fired only for direct replies to the user's Posts. <code>payload.in_reply_to_user_id</code> tells the two apart.</li>
+<li><code>post.mention.create</code> also fires when someone reposts a Post that @mentions the subscribed user.</li>
+<li><code>post.mention.create</code> also fires for @mentions past the first 280 characters of a longer Post.</li>
+</ul>
+<p>Existing subscriptions receive the additional events with no changes, and each delivered event is billed as before. See <a href="https://docs.x.com/x-api/activity/introduction#post-events">Post events</a> and the <a href="https://docs.x.com/x-api/account-activity/migrate/aaa-to-xaa-migration#behavior-differences">AAA to XAA migration guide</a>.</p>]]></content:encoded>
+        </item>
+    </channel>
+</rss>

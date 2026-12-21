@@ -1,0 +1,4043 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.mixpanel.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.mixpanel.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Changelogs
+
+> Latest updates, improvements, and fixes to Mixpanel
+
+Get all the latest updates in your inbox.
+
+Subscribe
+
+<dialog>
+  Subscribe to product updates
+
+  Sign up to stay up-to-date on our newest releases.
+
+  Company Email
+
+  I agree to receive product update emails about Mixpanel products pursuant to the
+  [Privacy Statement](https://www.mixpanel.com/legal/privacy-policy)
+  . I understand that I can opt-out at any time.
+
+  Subscribe
+</dialog>
+
+**2026-12-18**
+
+## MCP Connections: Write Access is now Generally Available
+
+Write access for [MCP Connections](https://docs.mixpanel.com/docs/mcp-connections) is now available to all customers. Mixpanel Agent can make changes in GitHub, Jira, Linear, and Notion, not only read from them. For example, it can create a Jira ticket for a drop it found in a funnel or comment on a GitHub pull request. With this update:
+
+* **Reads run on their own:** Calls that only read from a connected tool run without asking.
+* **You confirm every change:** Calls that would change something pause and show what the Agent is about to do. They run only if you confirm. If you cancel, nothing changes.
+* **Unclear calls need confirmation too:** If Mixpanel can't assess a call, for example because the check timed out, it asks you to confirm before running it.
+* **The Agent acts as you:** It can only do what your account on the connected tool allows, and changes appear under your name there.
+
+[Learn more →](https://docs.mixpanel.com/docs/mcp-connections)
+
+**2026-12-17**
+
+## MCP Server: Auto-connect ChatGPT users with managed authorization (Beta)
+
+Admins can now connect ChatGPT to the [Mixpanel MCP Server](https://docs.mixpanel.com/docs/mcp) for many members at once. Members in the roles you choose connect to Mixpanel without signing in or approving access. With this update:
+
+* **One-time setup:** A ChatGPT workspace admin and a Mixpanel organization admin connect the two. In ChatGPT, go to **Workspace settings** → **Plugins** → **Mixpanel** and select **Set up** on the **Managed authorization** banner. In Mixpanel, go to **Organization Settings** → **Access Security** → **AI Agent Access**.
+* **Choose the issuer:** Use OpenAI as the issuer for the quickest setup. If your workspace signs in with Okta SSO, you can use Okta instead, so its sign-in and MFA rules apply and you choose which users get access.
+* **Choose who connects automatically:** Connect everyone with access to the Mixpanel plugin, or, on ChatGPT Enterprise, only specific roles. Members outside those roles connect to Mixpanel themselves.
+* **Your permissions stay the same:** ChatGPT acts as each member, and Mixpanel checks their project and data access on every request. Managed authorization grants no extra access.
+* **Every connection is audited:** Each connection appears in the [audit log](https://docs.mixpanel.com/docs/access-security/audit-log) as an `mcp_client.authorized` entry.
+
+Managed authorization (also called Enterprise Managed Auth) is in Beta on all Mixpanel plans, including Free. It requires a ChatGPT Business or Enterprise workspace, and members need access to the Mixpanel plugin. Only Mixpanel projects in the US region are supported. Your Mixpanel organization also needs MCP enabled and a claimed email domain that matches the emails members use in ChatGPT.
+
+[Learn more →](https://docs.mixpanel.com/docs/mcp/chatgpt-enterprise-managed-auth.md)
+
+**2026-12-16**
+
+## Agent Intelligence: Send Claude Platform traces to Mixpanel
+
+Claude Platform can send OpenTelemetry traces to Mixpanel Agent Intelligence. Connect Mixpanel as a destination in the Claude Console to analyze Claude activity alongside your product data. With this update, you can:
+
+* **Connect Claude to Mixpanel:** Select Mixpanel as your OpenTelemetry destination and configure your project token and region.
+* **Connect traces to product analytics:** Send a user ID with each request so Mixpanel can associate spans with that user.
+* **Inspect agent activity:** View Managed Agents conversations, model runs, tool uses, and token usage in Agent Intelligence.
+* **Choose what content to send:** Export full conversation and tool content, or send metadata only.
+
+Agent Intelligence is in public beta and available to every Mixpanel account.
+
+[Learn more →](https://docs.mixpanel.com/docs/agent-intelligence/integrations/claude.md)
+
+**2026-12-10**
+
+## Agent Intelligence: Send LiteLLM traces to Mixpanel (Beta)
+
+LiteLLM v1.113.0 and later includes a Mixpanel callback that sends OpenTelemetry traces to Agent Intelligence. With this update, you can:
+
+* **Set up the callback:** Add `mixpanel` to your LiteLLM callbacks and configure your project token and region.
+* **Connect traces to product analytics:** Send a user ID with each request so Mixpanel can associate spans with that user.
+* **Route teams and keys to separate projects:** Send a LiteLLM team's or key's traces to its own Mixpanel project and region.
+* **Choose whether to capture content:** Prompts and completions aren't sent by default; you can opt in.
+
+Agent Intelligence is in public beta and available to every Mixpanel account.
+
+[Learn more →](https://docs.mixpanel.com/docs/agent-intelligence#c-send-traces-from-litellm)
+
+**2026-12-09**
+
+## Agent Intelligence is now in Public Beta
+
+Agent Intelligence is now in public beta, and every Mixpanel account has access. Most agent tools stop at observability or help you build a better agent. Agent Intelligence ties each agent conversation to the same user as the rest of your product data, so you can measure how your agent changes user behavior and whether it drives the outcomes you care about. With this update, you can:
+
+* **Measure agent impact on user outcomes:** Build funnels, retention reports, and cohorts that compare users who engage with your agent against users who don't.
+* **Weigh value against cost:** Compare conversion, retention, or revenue against agent spend, broken down by agent or model.
+* **Find and fix failing conversations:** Read every turn and span, see which step errored, and check whether failures cost you conversions.
+* **Test changes to your agent:** Run experiments on models, prompts, and tools, with cost and error rate as metrics alongside your product KPIs.
+* **Ask in plain language:** Mixpanel Agent and the Mixpanel MCP server can run Usage reports and read conversation transcripts for you.
+
+To get started, send your agent's OpenTelemetry traces to your Mixpanel project. There is no extra charge for access to Agent Intelligence. Ingested spans count toward your event volume.
+
+[Learn more →](https://docs.mixpanel.com/docs/agent-intelligence)
+
+**2026-12-03**
+
+## Agent Classification: Analyze AI agent and bot traffic
+
+AI agents and bots use your product alongside people, but their events looked like everyone else's in Mixpanel. That made it hard to see what this traffic does, or to keep unwanted bot events out of your project.
+
+Agent Classification is now generally available. Mixpanel classifies the user agent behind each event, so you can analyze agent and bot traffic across all of your events. With this update, you can:
+
+* **See the user agent behind each event:** The raw user agent is available as the event property `$mp_raw_user_agent`. Mixpanel infers it from the request automatically, and you can set it yourself to override it.
+* **Break down agent and bot traffic:** Events from a detected agent or bot are labelled with Actor Type (`$mp_actor_type`, either `agent` or `bot`), Actor Name (`$mp_actor_name`, such as `GPTBot` or `ClaudeBot`), and Automation Provider (`$mp_automation_provider`). Events that aren't flagged as either are treated as human.
+* **Drop bot traffic:** Turn on **Drop bot traffic** under Bot management in [Data Rules](https://docs.mixpanel.com/docs/data-governance/data-rules.md#bot-management) to drop events labelled `bot` automatically. Agent events are kept, so you can still analyze them.
+
+To exclude bots or agents from a report, filter on Actor Type is not `bot` or `agent`. Don't filter on Actor Type equals `none`: events tracked before classification was available show `(not set)` and would be left out.
+
+If you track server-side, forward your end user's user agent as `$mp_raw_user_agent`. Otherwise, Mixpanel classifies your server's user agent instead. See [Tracking Browser, Device, and OS](https://docs.mixpanel.com/docs/tracking-best-practices/server-side-best-practices.md#tracking-browser-device-and-os).
+
+To compare how agents and people use your product, see [Measure how AI agents use your product](https://docs.mixpanel.com/guides/guides-by-use-case/engage-your-users/measure-agent-users.md).
+
+[Learn more →](https://docs.mixpanel.com/docs/tracking-best-practices/bot-traffic.md#identify-ai-agent-and-bot-traffic)
+
+**2026-12-03**
+
+## Platform API: Manage Lexicon data definitions programmatically
+
+There was no public API that covered every type of Lexicon definition, so teams and AI agents that wanted to manage definitions in code had to work around it.
+
+Data Definitions endpoints in the Platform API are now generally available for all projects. They give you a managed, structured contract for reading and writing your Lexicon definitions. With this update, you can:
+
+* **Create, read, update, and delete definitions:** Manage events, event properties, custom events, custom properties, cohorts, metrics, and behaviors.
+* **Plan your Lexicon before you send data:** Create definitions for events and properties you plan to track before any data is ingested.
+* **Connect with standard HTTPS requests:** Authenticate with [service account](https://docs.mixpanel.com/reference/service-accounts.md) credentials. No MCP connection is required, so an AI agent can manage definitions with only a service account and an HTTPS request.
+* **Build your own tooling:** Build custom views and workflows on the same endpoints, with [Lexicon](https://docs.mixpanel.com/docs/data-governance/lexicon.md) as the single source of truth.
+
+[Learn more →](https://docs.mixpanel.com/reference/platform-api)
+
+**2026-12-01**
+
+## Mixpanel Agent: Carry context across conversations with memory
+
+Mixpanel Agent remembers what you told it in earlier conversations, so you don't have to explain the same definitions and findings each time you start a new chat.
+
+With this update, you can:
+
+* **Skip re-explaining definitions:** Tell the Agent once that "triage SLA" means a 30-day window, and it uses that definition the next time it's relevant.
+* **Build on earlier findings:** Causes you identified, known data problems, and questions your data can't answer carry over to later conversations.
+* **Get only relevant context:** The Agent recalls a memory when it fits your question and leaves out one-off details.
+* **Use your memory in other AI tools:** MCP clients connected to Mixpanel can recall the same memories with the `Recall-Context` tool.
+* **Stay in control:** Deleting a chat deletes what the Agent remembered from it. Memories that go unused for 30 days are removed automatically.
+
+Memory is personal. The Agent recalls only what you told it, never what your teammates told it.
+
+Memory is available wherever Mixpanel Agent is. Owners and Admins can turn off Mixpanel AI features in **AI Settings**.
+
+Define your key metrics once, and the Agent uses those definitions from then on. [Learn more →](https://docs.mixpanel.com/docs/mixpanel-agent.md#memory)
+
+**2026-12-01**
+
+## Feature Flags: Flag exposure events outside experiments no longer count toward Monthly Events
+
+On event-based plans, exposure events from Mixpanel feature flags that aren't running an experiment, such as feature gates and dynamic configs, no longer count toward your Monthly Events. The change applies to usage from December 1, 2026 onward and needs no change to your implementation.
+
+The exclusion covers the `$experiment_started` events that Mixpanel's flags SDKs track for a feature gate, a dynamic config, or a flag whose experiment has ended. Exposure events from flags running an experiment are metered as MEU rather than Monthly Events. This change doesn't apply to exposure events from third-party flagging tools or in-house systems, which are still metered as MEU.
+
+Applies to organizations on event-based plans that use Mixpanel Feature Flags. MTU plans already exclude `$experiment_started` from MTU.
+
+For example, rolling out a feature gate to all of your users no longer adds to your event usage. [Learn more →](https://docs.mixpanel.com/docs/featureflags#do-flag-exposure-events-count-toward-my-monthly-events)
+
+**2026-11-30**
+
+## Navigate Mixpanel faster with the command palette
+
+Press ⌘K or Ctrl+K, or click **Search** in the sidebar to open the command palette. Type to find a page, setting, project, or saved report and go straight to it.
+
+With this update, you can:
+
+* **Go to any page:** Jump to pages in the sidebar, Lexicon, and settings, including individual settings tabs such as two-factor authentication and invoice preferences.
+* **Find saved content:** See search results in the same list, with owners, view counts, and recently viewed items.
+* **Switch projects:** Open any project you have access to.
+* **Run actions:** Create new content from the **Create New** menu, open Mixpanel Agent, undo and redo, and export or share the report you're viewing.
+* **Link to a settings tab:** Each settings tab has its own URL, so you can bookmark it or share it with a teammate.
+
+The command palette is available on all plans. Open it and type "two-factor" to go straight to two-factor authentication settings.
+
+**2026-11-25**
+
+## Ingestion API /import: 403 response for data sent to the wrong Data Residency Server
+
+Starting **December 14, 2026**, the Ingestion API `/import` endpoint will return a `403` response code when you send data to an ingestion server that doesn't match your project's data residency.
+
+You choose a project's data residency (US, EU, or IN) when you create the project.
+Each residency has its own Ingestion API Server URL for the /import endpoint:
+
+| Data residency | Ingestion API /import URL |
+| :- | :- |
+| US | `api.mixpanel.com/import` |
+| EU | `api-eu.mixpanel.com/import` |
+| IN | `api-in.mixpanel.com/import` |
+
+As before, data sent to the wrong residency server isn't ingested. For example, events sent to `api.mixpanel.com` for an EU project don't reach that project. Until now, nothing in the response told you why, so a misconfigured implementation was easy to miss. The `403` makes it visible right away.
+
+* **What's changing:** Only the response. Data sent to the wrong residency server still isn't ingested, just like before.
+* **Who's affected:** Implementations that send data to a server that doesn't match the project's data residency will now see a `403` response code. If your data already reaches your project, nothing changes for you.
+* **What to do:** If you see a `403`, check your project's residency under **Project Settings → Data Residency**, then make sure your SDK, proxy, or partner integration sends to the matching server. See the setup steps for [EU](https://docs.mixpanel.com/docs/privacy/eu-residency.md) and [IN](https://docs.mixpanel.com/docs/privacy/in-residency.md) projects.
+
+> [!NOTE]
+>
+> **EU projects with an extended forwarding timeline:** A small number of EU projects still have US-to-EU data forwarding under an extended timeline. While forwarding is active, these EU projects won't get a `403` for data sent to `api.mixpanel.com`. Once their extension ends, they'll get the `403` too. If we notified you about an extension, update your implementation to `api-eu.mixpanel.com` before it ends. See the [US-to-EU forwarding notice](#2026-02-20) for the timeline.
+
+[Learn more →](https://docs.mixpanel.com/reference/import-events.md)
+
+**2026-11-23**
+
+## Lexicon: Preview and undo AI-filled metadata
+
+Fill in the blanks previously applied AI-generated display names and descriptions across your whole project in one click, with no review step or undo.
+
+You can now review and edit every suggestion before it is saved, and remove AI-written values later with one click. With this update, you can:
+
+* **Preview before you apply:** From Lexicon → Tidy Up → Fill in the blanks, a preview shows each suggested display name and description before anything is saved. Edit any suggestion, or clear it to skip it. Display names that break your naming rules are flagged with a warning.
+* **Undo previous fills:** Remove every display name and description written by Mixpanel AI in one click. Fields you edited in the preview are kept.
+* **Spot AI-written values:** A sparkle icon marks AI-written values in the events table, the sidebar, and event details, so you can see what to review.
+
+[Learn more →](https://docs.mixpanel.com/docs/data-governance/ai-powered-data-governance.md#automated-metadata-enrichment)
+
+**2026-11-20**
+
+## MCP Server: Plan your events in Mixpanel with tracking plans
+
+You can now save tracking plans in Mixpanel through the Mixpanel MCP Server. Ask your AI assistant to design the events for a new feature, then save them as a tracking plan. The events and their properties appear in Lexicon right away, before your developers write any tracking code.
+
+With this update, you can:
+
+* **Document events before they ship:** Events and properties that aren't in Lexicon yet are added with a Planned status, along with their descriptions and data types.
+* **Track implementation progress:** Ask which events and properties in a plan Mixpanel is receiving. Planned events and properties change to Live when Mixpanel starts to receive them.
+* **Keep plans up to date:** Rename a plan, add or remove events, and update event descriptions and properties. Removing an event or deleting a plan doesn't change Lexicon or the data you send.
+
+For the MCP tools, see [MCP Server tools](https://docs.mixpanel.com/docs/mcp#available-tools).
+
+Tracking plans are available to all Mixpanel customers through the Mixpanel MCP Server. To create, update, or delete a tracking plan, you need an admin or owner project role, or a custom role with the Edit Metadata permission.
+
+For example, ask "Which events in the Checkout Redesign tracking plan haven't been received yet?"
+
+[Learn more →](https://docs.mixpanel.com/docs/data-governance/tracking-plans.md)
+
+**2026-11-18**
+
+## Insights: Expected Range
+
+It was hard to tell whether a change in an Insights chart was normal or worth a closer look. You could only see a metric’s normal range while setting up an anomaly alert, and you couldn’t save it or change the dates.
+
+Now you can add Expected Range to Insights line charts. Mixpanel looks at the metric’s past data to estimate where it should be, shows that as a shaded band, and highlights any point that falls outside it. With this update, you can:
+
+* **Turn it on from Compare:** Select **Expected Range** from the **Compare** menu on Insights line charts.
+* **Monitor key metrics on a board:** Expected Range saves with the report and appears on its board card. Put your most important metrics on one board to see quickly if anything looks off.
+* **Find out what changed:** When a point falls outside the range, open [Root Cause Analysis](https://docs.mixpanel.com/docs/root-cause-analysis.md) to see what’s driving it.
+
+Expected Range only covers past dates. It doesn’t forecast future values yet.
+
+[Learn more →](https://docs.mixpanel.com/docs/reports/insights.md#expected-range-comparisons)
+
+**2026-11-18**
+
+## Agent Intelligence: Ask about your agents from Mixpanel Agent and MCP (Beta)
+
+You can now ask Mixpanel Agent, or any AI client connected to the Mixpanel MCP server, about the AI agents you track with Agent Intelligence. Both read the same Usage reports and conversations you see in Agent Intelligence, so the answers match the pages.
+
+With this update, you can:
+
+* **Run Usage reports:** Get cost, errors, run duration, and the other reports on the **Usage** page, for the date range, filters, and breakdowns you choose.
+* **Find conversations:** List conversations sorted by latest activity, cost, turns, tool calls, or tokens, and filter by any span attribute, such as agent, model, or tool.
+* **Read a transcript:** Read one conversation turn by turn, including the user's messages, the agent's tool calls, its answers, and any failures.
+* **Search and sort conversations:** Search and sort the list on the **Conversations** page.
+
+For the MCP tools, see [MCP Server tools](https://docs.mixpanel.com/docs/mcp#available-tools).
+
+These tools are available to organizations with Agent Intelligence, which is in beta. [Request access to Agent Intelligence](https://mxpnl.notion.site/93631162c3994cd1b274f0a6b439add4).
+
+For example, ask "How much did our agents cost last week, broken down by model?"
+
+[Learn more →](https://docs.mixpanel.com/docs/agent-intelligence#ask-an-ai-assistant-about-your-agents)
+
+**2026-11-16**
+
+## Real-Time Event Streams (Open Beta)
+
+Real-Time Event Streams are now in open beta. Every organization on the latest Growth plans or on any Enterprise plan has access to a free volume of event streaming via a custom webhook. Send your highest-intent behavioral signals to your own systems within seconds and use them to drive more personalized product experiences. With this update, you can:
+
+* Stream events to any HTTPS endpoint you control, with your own authentication
+* Choose which events to stream and narrow them with property filters
+* Shape the outbound payload with a Liquid template
+* Rely on at-least-once delivery with automatic retries, targeting p50 delivery within 60 seconds of ingestion
+
+Included streaming volume by plan to get started:
+
+* **Latest Growth plans:** 50K events streamed per month
+* **Enterprise plans:** 1M events streamed per month
+
+If your streamed volume exceeds your plan's limit, all Streams are disabled. You can re-enable your stream once the limit resets.
+
+[Learn more →](https://docs.mixpanel.com/docs/real-time-event-streams/overview.md)
+
+**2026-11-16**
+
+## Event list and object properties now hold slightly less data
+
+Event properties that hold a list or an object still have an [8KB size limit](https://docs.mixpanel.com/docs/data-structure/property-reference/data-type.md). Each text value in them now counts for one extra byte toward that limit.
+
+For most data this makes little difference: a list of 50-character strings, for example, keeps 151 items instead of 154. Lists and objects of many very short strings are affected most. Anything past the limit is dropped, starting from the last item.
+
+* **Who's affected:** Only event properties with large lists or objects. Most projects won't notice a difference. User profile properties don't change.
+* **What to do:** If you send large arrays or nested objects on events, keep them comfortably under 8KB, or split them across several properties.
+
+[Learn more →](https://docs.mixpanel.com/docs/data-structure/property-reference/data-type.md)
+
+**2026-11-12**
+
+## Web Experiments (Open Beta)
+
+Web Experiments launched in private beta in September, so teams had to request access before they could run a website A/B test without code.
+
+Web Experiments are now in open beta for every Mixpanel customer. Build variants on your live site in the visual editor and launch them without a code deploy. With this update, you can:
+
+* Change text, colors, CSS, classes, and attributes on your page, or hide elements
+* Describe a change to Mixpanel Agent and approve the edits it proposes
+* Preview each variant on your live page before you launch
+* Limit who can launch web experiments with the Launch Web Experiments permission
+
+The Chrome extension that runs the visual editor is now called Mixpanel. It still includes the Data Inspector for checking the events your site sends to Mixpanel in real time. Install or update it from the [Chrome Web Store](https://chromewebstore.google.com/detail/mixpanel/camknfenboildigjgpmhojlcnejppooh).
+
+Setup is a one-time JavaScript snippet on your site plus the extension. During beta, Web Experiments work best on static and marketing sites.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments/no-code-experiments.md)
+
+**2026-11-09**
+
+## Unlimited saved reports on every plan
+
+Free plan users were previously limited to 5 saved reports, so keeping a new analysis often meant deleting an old one first.
+
+That limit is gone. You can now save as many reports as you need to your Boards, on any plan, including Free.
+
+[Learn more →](https://mixpanel.com/pricing/)
+
+**2026-11-06**
+
+## MCP Connections: Read Access is now Generally Available
+
+[MCP Connections](https://docs.mixpanel.com/docs/mcp-connections) are now **Generally Available** for reading context. Mixpanel Agent can read GitHub, Jira, Linear, and Notion, so it can answer with your team's specs, tickets, and pull requests alongside your Mixpanel data. With this update, you can:
+
+* **Connect the tools you already use:** Notion, Linear, and Jira connect through OAuth. GitHub connects with a personal access token. Each tool connects once, to your own account.
+* **Bring your own context into an answer:** Ask the Agent whether any pull requests were merged to the signup service the day signups dropped, or have it check whether you track every step a Notion spec describes.
+* **Read-only and private to you:** The Agent only uses read tools, so it can't create, edit, or delete anything in a connected tool. Teammates can't see or use your connections, and the Agent sees only what your account on that tool can see.
+
+MCP Connections require Mixpanel AI. An organization admin or owner turns on **Connect Your Tools via MCP** under **Settings → Org → AI Settings**, and each member then adds their own connections from **Settings → Personal Settings**.
+
+Write access, which lets the Agent make changes in connected tools after you confirm each one, is still in Beta for a limited set of customers.
+
+[Learn more →](https://docs.mixpanel.com/docs/mcp-connections)
+
+**2026-11-03**
+
+## MCP Server: Auto-connect Claude.ai users with managed authorization (Beta)
+
+Admins can now connect Claude to the [Mixpanel MCP Server](https://docs.mixpanel.com/docs/mcp) for every member at once. When members open Claude, Mixpanel is already connected, with no sign-in or consent screen. With this update:
+
+* **One-time setup:** A Claude admin and a Mixpanel organization admin connect the two. In Claude, use the connector's **Managed authorization** settings. In Mixpanel, go to **Organization Settings** → **Access Security** → **Claude Access**.
+* **Choose the identity provider:** Use Claude as the issuer for the fastest setup, or use Okta so its sign-in and MFA policies apply and you control who gets access.
+* **Your permissions stay the same:** Claude acts as each member, and Mixpanel checks their project and data access on every request. Managed authorization grants no extra access.
+* **Every connection is audited:** Each connection appears in the [audit log](https://docs.mixpanel.com/docs/access-security/audit-log-reference.md#mcp) as an `mcp_client.authorized` entry, and changes to the issuer setup are logged as `trusted_identity_issuer.*` entries.
+
+Managed authorization (also called Enterprise Managed Auth) is in Beta on all Mixpanel plans, including Free. It requires a Claude Team or Enterprise plan. Your Mixpanel organization also needs MCP enabled and a claimed email domain that matches the emails members use in Claude.
+
+[Learn more →](https://docs.mixpanel.com/docs/mcp/claude-enterprise-managed-auth.md)
+
+**2026-10-29**
+
+## Rate Limiting for Web App Queries
+
+We've rolled out rate limiting for queries made from the Mixpanel web app, including reports and boards. This helps protect query capacity so performance stays consistent for everyone, even during heavy usage.
+
+**What you might notice**
+
+If there's a large burst of query activity in your project (for example, many people loading multiple boards at the same time, or loading boards with a large number of reports), some reports may briefly show an error. This is temporary. Wait about a minute, refresh, and your reports will load as usual.
+
+**What's not changing**
+
+This doesn't affect the [Query API](https://docs.mixpanel.com/reference/query-api.md). Requests to the public Query API endpoints aren't affected by this update.
+
+**2026-10-28**
+
+## Query API: Custom Insights Query (Beta)
+
+Getting Insights results through the Query API meant building and saving a report in Mixpanel first, then querying it by ID. Any change to the metrics, filters, or time range meant editing the saved report.
+
+The new Custom Insights Query endpoint lets you describe an Insights query in the request body and get the results back, with no saved report needed. With this update, you can:
+
+* **Build queries in code:** Choose multiple event, funnel, retention, cohort, or formula metrics, plus a time range and an optional time series unit.
+* **Slice your results:** Add up to 10 filters and up to three breakdowns by property value or cohort membership.
+* **Compare results:** Run the same query over an earlier period, or report each result as a change against a baseline.
+* **Pick a format:** Get results as JSON or CSV.
+
+The endpoint authenticates with a [service account](https://docs.mixpanel.com/reference/service-accounts.md) and is versioned with the `Mixpanel-Version` header.
+
+[Learn more →](https://docs.mixpanel.com/reference/insights-run-query.md)
+
+**2026-10-21**
+
+## Experiments: Add Experiments to Boards
+
+Experiment results lived only on the experiment page, so sharing progress meant sending a separate link or pasting screenshots next to the reports on your boards.
+
+You can now add experiments to [Boards](https://docs.mixpanel.com/docs/boards) and track their results alongside your other reports. With this update, you can:
+
+* **Add from either place:** Select **Add to board** from the experiment's header menu, or add an **Experiment** card from the board itself. An experiment can be added to multiple boards.
+* **Choose what each card shows:** Display the primary metrics with lift per variant, exposures over time by variant, the variants with their descriptions and screenshots, or the experiment's hypothesis.
+
+Experiment cards are view-only. Click **View experiment** on a card to open the experiment and make changes.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#experiments-on-boards)
+
+**2026-10-15**
+
+## Experiments: Built-in Sample Size Calculator
+
+Working out how many exposures or how much time an experiment needed used to mean leaving Mixpanel. You'd look up your metric's historical baseline and traffic, then type them by hand into the calculator on our website.
+
+The sample size calculator is now built into experiment setup. Choose your primary metric and Mixpanel fills in its baseline conversion rate and daily traffic from your own data, measured over the window you pick. With this update, you can:
+
+* **Tune your inputs:** Set your minimum detectable lift, confidence level, power, rollout %, and a one- or two-sided hypothesis.
+* **Get a complete estimate:** See the total exposures needed, the count per variant, and an estimated duration. The estimate accounts for your number of variants and primary metrics.
+* **Know if it's realistic:** A summary tells you whether the duration is reachable and suggests an experiment type.
+* **Apply it in one click:** Click **Apply to Experiment** to set the experiment's duration.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#step-4-select-the-test-duration)
+
+**2026-10-14**
+
+## Session Replay: Flutter Autocapture (Taps and Frustration Signals)
+
+Flutter apps had autocaptured screen views, but nothing about what users tapped. Native Android and iOS autocapture can't see Flutter elements because Flutter draws its own UI, so Flutter teams still had to add a track call to every element by hand. Rage taps and dead taps went unnoticed.
+
+Tap autocapture is now built into the Flutter SDK (v2.15.0), with rage taps and dead taps captured alongside tap events. With this update, you can:
+
+* **Cover every platform with one integration:** Because autocapture lives in the Flutter SDK, it works for Flutter apps on Android, iOS, web, and macOS.
+* **Surface broken interactions automatically:** Rage taps and dead taps are captured without any per-element code.
+* **Jump to the right sessions:** Every autocaptured event can be used to filter Session Replay playlists.
+
+With this release, Android, iOS, React Native, and Flutter all support tap and frustration-signal autocapture. Available in open beta on all plans.
+
+[Learn more →](https://docs.mixpanel.com/docs/tracking-methods/sdks/flutter#autocapture)
+
+**2026-10-01**
+
+## MCP Audit Log: see what AI assistants changed, and ask about it
+
+As more of your team connects AI assistants to Mixpanel, more changes arrive through the [MCP server](https://docs.mixpanel.com/docs/mcp) instead of the UI. Those changes are now recorded in the same audit log as everything else, and organization admins can ask about them in plain language.
+
+With this update, you can:
+
+* **Review AI changes alongside the rest:** Every MCP tool that changes something records an entry — boards, cohorts, experiments, feature flags, metrics, lookup tables, custom properties, Lexicon metadata, tags, and business context — attributed to the account the assistant is connected as.
+* **Tell AI changes apart from the rest:** MCP entries carry an **Origin** of MCP in the audit log UI, and a `service` value of `mcp` in exports and the API. Filter by Origin to see a single source. Read-only and failed tool calls are not recorded.
+* **Ask the audit log a question:** The [`Get-Audit-Log`](https://docs.mixpanel.com/docs/mcp#querying-the-audit-log) tool answers questions like "what changed in this project last week?" or "who deleted a board yesterday?" without filtering the audit log page by hand.
+
+A single MCP action usually produces more than one entry: one tool call entry recording the tool and its arguments, plus one detailed entry per object that changed. MCP tool call entries are retained for 90 days on all plans, while the detailed entries follow your plan's standard retention.
+
+The MCP Audit Log is in Beta for a limited set of customers, and `Get-Audit-Log` requires organization admin or owner access. [Request access here](https://mxpnl.notion.site/52931ceda0e94fa2bda6cb18420b5113?pvs=105).
+
+[Learn more →](https://docs.mixpanel.com/docs/access-security/audit-log#mcp-activity)
+
+**2026-10-01**
+
+## MCP Connections: let Mixpanel Agent read your GitHub, Jira, Linear, and Notion
+
+Your data lives in Mixpanel, but the context around it lives somewhere else — the strategy doc in Notion, the Jira ticket describing what a feature was supposed to do, the pull request that shipped it. MCP Connections let Mixpanel Agent read those tools directly, so it can answer with your team's context instead of only what the events say.
+
+With this update, you can:
+
+* **Connect the tools you already use:** Notion, Linear, and Jira connect through OAuth. GitHub connects with a personal access token. Each tool connects once, to your own account.
+* **Bring your own context into an answer:** Mixpanel Agent can read the spec behind a feature, the ticket that defines what counts as success, or the pull requests that changed a flow, and use them while it analyzes your data.
+* **Read-only and private to you:** Mixpanel Agent only exposes read tools, so it cannot create, edit, or delete anything in a connected tool. Teammates cannot see or use your connections, and the Agent sees only what your account on that tool can see.
+
+MCP Connections are off by default. An organization admin or owner turns on **Connect Your Tools via MCP** under **Settings → Org → AI Settings**, and each member then adds their own connections from **Settings → Personal Settings**.
+
+MCP Connections are in Beta for a limited set of customers and require Mixpanel AI. [Request access here](https://mxpnl.notion.site/5dc6d468f8aa48eebac5146fc9bd3759).
+
+[Learn more →](https://docs.mixpanel.com/docs/mcp-connections)
+
+**2026-10-01**
+
+## Agent Intelligence is now in Beta
+
+Agent Intelligence brings your AI agent data into Mixpanel, right next to the product data you already track. You can now see how your agent is used, fix issues faster, and measure whether it's driving the outcomes you care about.
+
+**What's included**
+
+* **Agent overview:** Conversations, turns, cost, latency, errors, models and tool calls are rolled up automatically, with no dashboard to build.
+* **Conversation view:** Open any conversation to see every turn and span in order. Slow, expensive or failing steps stand out right away.
+* **Outcome analysis:** Agent conversations are tied to the same users as your other events, so Funnels, Retention and Cohorts work on agent data out of the box. See whether agent users convert or retain better, or whether a pricier model paid for itself.
+* **Experiments and Session Replay:** Test prompts, models and tools with Experiments, using cost and error rate as metrics. Use Session Replay to see what a slow turn felt like to the user.
+
+**Setup**
+
+There's no new SDK. Point your existing OpenTelemetry exporter at Mixpanel and include a user ID, and every span lands in your project as an event. Ingested spans count toward your normal event volume.
+
+**Availability**
+
+Agent Intelligence is in early access. Request access [here](https://mxpnl.notion.site/93631162c3994cd1b274f0a6b439add4).
+
+**Learn more**
+
+* [Docs](https://docs.mixpanel.com/docs/agent-intelligence)
+* [Blog: Is your agent worth it? We built Agent Intelligence to find out](https://mixpanel.com/blog/mixpanel-agent-intelligence/)
+
+**2026-09-28**
+
+## Audit Log Streaming: send your audit log to your own cloud storage automatically
+
+Getting Mixpanel's [Audit Log](https://docs.mixpanel.com/docs/access-security/audit-log) into your security tooling used to mean exporting it by hand or building your own integration. Audit Log Streaming now delivers every audit log entry for your organization to a bucket you own, usually within minutes of the action.
+
+With this update, you can:
+
+* **Stream to AWS S3 or Google Cloud Storage:** Set up a stream once and new audit log entries flow to your bucket continuously, with no manual exports.
+* **See everything in one place:** A single stream covers your whole organization, from logins and role changes to report, board, and data governance changes across every project.
+* **Feed your existing tools:** Send audit activity into your SIEM, log pipeline, or compliance archive and monitor Mixpanel alongside the rest of your stack.
+
+Audit Log Streaming is available to organizations on an **Enterprise** plan. Organization Owners and Admins can set it up from **Organization Settings → Audit Log**.
+
+[Learn more →](https://docs.mixpanel.com/docs/access-security/audit-log-streaming.md)
+
+**2026-09-28**
+
+## Experiments: One-Sided Tests
+
+Mixpanel analyzed every metric with a two-sided test, which checks for an effect in either direction. When you only care about one direction, a two-sided test needs more exposures and takes longer to reach significance. A non-inferiority test is one example: you only need to confirm a change doesn't make a metric worse.
+
+You can now set each metric to a one-sided or two-sided test, and its results are calculated to match. One-sided metrics reach significance with fewer exposures when you only need to detect movement in one direction.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#how-mixpanel-calculates-results)
+
+**2026-09-28**
+
+## Experiments: Computation Tab
+
+It wasn't always clear how Mixpanel arrived at an experiment's results. The new **Computation** tab in the metric hover card shows you, step by step, how each result is calculated.
+
+Copy the output as Markdown and paste it into an LLM to independently verify the calculation.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#how-mixpanel-calculates-results)
+
+**2026-09-28**
+
+## Experiments: Discard Novelty Effects
+
+When you test something like a UX layout change, users often behave differently at first just because it's new. Their behavior only stabilizes after some time, which can skew early results.
+
+You can now exclude data from the first days after a user's initial exposure, so novelty effects don't distort your experiment results. Choose how many days to discard and Mixpanel analyzes only the behavior that follows.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments)
+
+**2026-09-21**
+
+## Feature Flags: Semantic Version Targeting for Runtime Properties
+
+Targeting a rollout by app version was hard to get right, especially for non-engineers. Version strings were compared as text, so `2.10.0` sorted below `2.9.0`.
+
+Runtime properties now support semantic versions, so you can target rollouts based on app version and have versions compared correctly. This builds on [typed runtime property values](#2026-08-20) released in August.
+
+[Learn more →](https://docs.mixpanel.com/docs/featureflags#data-types-for-runtime-values)
+
+**2026-09-18**
+
+## Session Replay: Mobile Wireframes for Mixpanel Agent
+
+Web replays record page structure, so Mixpanel Agent can read them, summarize them, and answer questions about them. Mobile replays are a series of image snapshots with no structure underneath, so Agent couldn't do any of that for mobile. To learn what happened in a mobile session, you had to watch it.
+
+Turn on wireframes in your mobile Session Replay SDK and, alongside the snapshots, the SDK sends a text-based layout of each screen: every element's role and position, plus its text. (On iOS, pure-SwiftUI views need `.mpWireframeText(_:)` to supply text.) With this update, you can:
+
+* **Summarize mobile replays:** [Mixpanel Agent](https://docs.mixpanel.com/docs/mixpanel-agent.md) can describe what happened in a mobile session in plain language.
+* **Ask questions across sessions:** Query one replay or many, like "Did users run into friction on the checkout screen?"
+* **Keep sensitive data protected:** Wireframes follow your existing replay masking, and typed input is never sent. Extra controls let you redact specific text.
+
+Wireframes are off by default and available in open beta. Set them up for your SDK:
+
+* [Android](https://docs.mixpanel.com/docs/tracking-methods/sdks/android/android-replay.md#wireframes-beta)
+* [iOS](https://docs.mixpanel.com/docs/tracking-methods/sdks/swift/swift-replay.md#wireframes-beta)
+* [Flutter](https://docs.mixpanel.com/docs/tracking-methods/sdks/flutter/flutter-replay.md#wireframes-beta)
+* [React Native](https://docs.mixpanel.com/docs/tracking-methods/sdks/react-native/react-native-replay.md#wireframes-beta)
+
+**2026-09-16**
+
+## Web Experiments (Private Beta)
+
+Running a simple website A/B test used to mean filing an engineering ticket and waiting for a release. Testing a headline or a button color was blocked on a sprint.
+
+Web Experiments let you build and launch website A/B tests without writing code. Open your live site in the visual editor, click the element you want to change, and configure each variant on the page. With this update, you can:
+
+* **Edit your page directly:** Change text, adjust styling, and hide or show existing elements.
+* **Describe changes in plain language:** Tell Mixpanel Agent what to change instead of using the control panel.
+* **Review every change:** See each variant's edits in the Changes panel, with variant screenshots on the experiment page.
+* **Control who can launch:** A new permission lets admins restrict who can launch web experiments through a custom project role.
+
+Results, metrics, and statistical models work the same as they do for code-based experiments. Setup is a one-time JavaScript snippet on your site plus the Mixpanel Chrome extension.
+
+Web Experiments are in private beta. Request access [here](https://mxpnl.notion.site/e2e0eaa760de4546a73fc3c6418acbd3).
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments/no-code-experiments.md)
+
+**2026-09-10**
+
+## Session Replay: Mobile Autocapture (Taps and Frustration Signals)
+
+[Mobile autocapture](#2026-08-07-2) only covered screen views, so teams could see which screens people visited but not what they tapped. Answering "did anyone tap this button?" meant adding a track call to every element by hand, then waiting for an app store release. Taps that did nothing, or repeated taps out of frustration, went unnoticed unless someone happened to watch the right session replay.
+
+Upgrade your SDK and turn on tap autocapture. With this update, you can:
+
+* **Capture taps with no code per element:** Tap events fire automatically.
+* **Surface broken interactions:** Rage taps and dead taps are captured alongside tap events, so problems show up without anyone hunting for them.
+* **Jump to the right sessions:** Every autocaptured event can be used to filter Session Replay playlists, taking you straight to the sessions where users got stuck.
+
+Available in open beta on all plans:
+
+* [Android](https://docs.mixpanel.com/docs/tracking-methods/sdks/android#autocapture) v8.10.0
+* [iOS](https://docs.mixpanel.com/docs/tracking-methods/sdks/swift#autocapture) v6.6.0
+* [React Native](https://docs.mixpanel.com/docs/tracking-methods/sdks/react-native#autocapture) v3.7.0
+
+**2026-09-09**
+
+## Mixpanel Agent Board Editing: change every report on a board at once
+
+Changing one filter across ten reports used to mean opening all ten and making the same edit ten times. Mixpanel Agent can now edit the reports already on a board, so a board-wide change takes a single request.
+
+With this update, you can:
+
+* **Change many reports in one pass:** Ask Mixpanel Agent for an edit — a new filter, a different breakdown, an updated date range — and the agent applies it to every report on the board it affects, instead of you clicking into each one.
+* **Approve before anything changes:** Mixpanel Agent always presents a plan of the exact edits it intends to make. Nothing is touched until you approve it.
+* **Leave it running:** Once approved, you'll see a queue of the changes as the agent works through them. Close the agent or navigate away and it keeps going.
+
+**2026-09-09**
+
+## Report Version History: preview and restore earlier versions of a report
+
+Every save to a report now creates a version you can review and return to. Click the clock icon in the top-right of a report to access history.
+
+With this update, you can:
+
+* **See what changed and who changed it:** Each version shows the save date and time in your project timezone, the user who saved it, and key details of what changed from the previous version — metrics added, removed, or updated, or a renamed report.
+* **Restore, duplicate, or link to any version:** Restore makes an earlier version current, Duplicate creates a separate copy without affecting the current report, and Copy link shares that exact version.
+* **Track agent-made changes too:** Edits made through Mixpanel Agent or the MCP server are also shown in history, credited to the user.
+
+Version history is available on Insights, Funnels, Flows, and Retention reports.
+
+[Learn more →](https://docs.mixpanel.com/docs/reports#version-history)
+
+**2026-08-27**
+
+## First-Party Domains: Route tracking through a subdomain you control
+
+Ad blockers, content blockers, and browser tracking protection may sometimes block requests to known analytics endpoints like `api.mixpanel.com`. When that happens, events never reach Mixpanel and the data is lost.
+
+First-Party Domains allow Enterprise organizations to route Mixpanel traffic through a subdomain they own instead, like `track.yourcompany.com`. Requests look like traffic to your own infrastructure, so they're far less likely to be blocked. Add a subdomain from **Organization Settings → First-Party Domains**, point two CNAME records at it, and Mixpanel automatically issues and renews the TLS certificate — no manual setup required.
+
+First-Party Domains require a subdomain (not an apex domain), Organization Owner or Admin permissions, and DNS access. Up to 3 domains per organization. Available to organizations on an **Enterprise** plan.
+
+[Learn more →](https://docs.mixpanel.com/docs/tracking-methods/first-party-domains.md)
+
+**2026-08-24**
+
+## Mixpanel plugin for Claude Code: analytics skills in one install
+
+Claude Code users can now install the Mixpanel plugin — 12 skills that guide tracking implementation, metric investigation, dashboard creation, experiments, feature flags, and Lexicon management. The skills work through the [Mixpanel MCP server](https://docs.mixpanel.com/docs/mcp) (any region) or the [mixpanel-headless](https://docs.mixpanel.com/docs/mixpanel-headless.md) Python SDK.
+
+```bash theme={"system"}
+claude plugin marketplace add mixpanel/ai-plugins
+claude plugin install mixpanel
+```
+
+Then run `/mixpanel:install` once per project to set up an engine and region. The skills are open source at [github.com/mixpanel/ai-plugins](https://github.com/mixpanel/ai-plugins).
+
+[Learn more →](https://docs.mixpanel.com/docs/mcp#claude-code-plugin)
+
+**2026-08-24**
+
+## Experiments and Feature Flags: Now on Free and Growth plans
+
+Run experiments and manage rollouts from the same place you do your analytics. Identify opportunities, spin up tests, interpret results, and ship the winner, all driven by AI that fits your workflow.
+
+With this update, you can:
+
+* **Move at the speed of AI:** Full MCP and Mixpanel Agent support means your AI assistant can propose tests from live metrics, launch them, and interpret the results — no context switching, no advanced stats knowledge required.
+* **Trust every result:** Pre-Experiment Bias and SRM checks run automatically, and advanced methodologies like CUPED, Winsorization, Bonferroni, Benjamini-Hochberg are available to keep every experiment statistically sound
+* **Target by behavior, not just identity:** Roll out to the cohorts and events you already use in Mixpanel.
+* **Ship with control:** Audit trails, multi-environment support, and dynamic config are all included.
+
+**What's included:**
+
+* **Free plan:** Unlimited experiments, 1k Monthly Experiment Users (MEU), up to 10 active feature flags.
+* **Growth plan:** 5k MEU/month, up to 50 active feature flags. Add up to 100k MEU/month and up to 500 active feature flags with additional MEUs.
+
+MEU = number of users exposed to an experiment.
+
+Get started: [Experiment & Optimize tour](https://docs.mixpanel.com/guides/self-guided-tours.md#experiment-&-optimize) | [Experiments docs](https://docs.mixpanel.com/docs/experiments) | [Feature Flags docs](https://docs.mixpanel.com/docs/featureflags)
+
+**2026-08-20**
+
+## Feature Flags: Typed Runtime Property Values
+
+Feature Flags can now target Runtime Properties by their actual data type — string, number, list, or fuzzy — instead of treating every value as a string. Targeting rules match correctly on numbers and lists, not just text.
+
+Previously, Runtime Property filters compared everything as a string. That meant no real numeric or boolean comparisons, making flag targeting less predictable and reliable.
+
+With this update, each targeting condition has a Data Type that controls how it's parsed and compared:
+
+* **String:** case-insensitive match, ordered comparisons in lexicographical order
+* **Number:** true numeric comparison (Is, Greater than, Less than, etc.)
+* **List:** match any/all elements, each evaluated by its own type
+* **Fuzzy:** loose, cross-type match (e.g. `"5"` matches `5`, `"1"` matches `true`)
+
+[Learn more →](https://docs.mixpanel.com/docs/featureflags#data-types-for-runtime-values)
+
+**2026-08-07**
+
+## Automated Metadata Enrichment
+
+Raw event names rarely explain themselves. `btn_clk_add_crt` means something to the engineer who instrumented it and little to anyone else, including Mixpanel Agent and MCP, which rely on Lexicon to understand your data. Writing a display name and description for every event takes time, so most projects have gaps. Mixpanel can now fill them for you.
+With this update, you can:
+
+* **Fill every gap in one action**: From Lexicon → Tidy Up → Fill in the blanks, Mixpanel generates a display name and description for each event missing one and applies them across your project.
+* **Get names that fit your data**: Suggestions draw on the event name, sample property values, and your project's Business Context, and follow your naming convention when Data Standards is enabled.
+* **Keep what you wrote**: Enrichment only fills gaps. Events with an existing display name or description keep what you gave them.
+* **See what changed**: Every enriched field is recorded in the event's history, attributed to the user who ran the fill, marked as AI-applied, and written to your audit log like any other Lexicon edit.
+
+The same fill is available to agents over MCP via the Fill-Event-Metadata tool and inside Mixpanel Agent.
+This release covers events. Property enrichment is next.
+
+[Learn more →](https://docs.mixpanel.com/docs/data-governance/ai-powered-data-governance.md#automated-metadata-enrichment)
+
+**2026-08-07**
+
+## Session Replay: Mobile Autocapture (Screen Views)
+
+Mobile teams can now autocapture screen view and screen leave events across our React Native, Swift, Android, and Flutter SDKs, with a one-time setup instead of per-screen instrumentation.
+
+Previously, autocapture was only available in our JS SDK. Mobile teams had no low-lift way to start capturing behavior, so getting basic screen-level data meant hand-instrumenting a track call on every screen, in every SDK, before they could answer even simple "which screens do people visit" questions.
+
+Autocapture hooks into your routing library, so screen view and screen leave events fire automatically after a one-time setup, with no per-screen tracking code. Teams get screen-level navigation data on mobile from a single integration with their router, with no ongoing per-screen tracking to write or maintain.
+
+Live across all four mobile SDKs:
+
+* [React Native](https://docs.mixpanel.com/docs/tracking-methods/sdks/react-native#autocapture)
+* [Swift](https://docs.mixpanel.com/docs/tracking-methods/sdks/swift#autocapture)
+* [Android](https://docs.mixpanel.com/docs/tracking-methods/sdks/android#autocapture)
+* [Flutter](https://docs.mixpanel.com/docs/tracking-methods/sdks/flutter#autocapture)
+
+**2026-07-28**
+
+## AI-Powered Data Governance: merge suggestions for duplicate events and properties
+
+Over time, the same concept often ends up tracked under several names — `Add to Cart`, `add_to_cart`, and `addToCart`, or `from_date` and `from-date`. These duplicates clutter Lexicon, split your data across reports, and make analysis harder. Mixpanel can now automatically discover these potential duplicates for you, so you no longer have to hunt for them by hand.
+
+With this update, you can:
+
+* **Automatically discover duplicates:** From **Lexicon → Tidy Up**, Mixpanel surfaces groups of near-duplicate events and event properties in your project — no manual searching required.
+* **Clean up in bulk:** Every suggested group comes with a canonical name and is selected by default, so you can review the list and merge them all in one submission instead of pair by pair.
+* **Stay in control:** Merges behave exactly like a manual Lexicon merge — the raw data is unaffected and the action can be undone. Unselected groups are dismissed on submit so they won't be suggested again.
+
+Merge suggestions cover events and event properties (not user/profile properties) and are available to organizations on an Enterprise plan with AI features enabled.
+
+[Learn more →](https://docs.mixpanel.com/docs/data-governance/ai-powered-data-governance.md#merge-suggestions)
+
+**2026-07-26**
+
+## Mixpanel Agent updates
+
+A roundup of more recent updates to Mixpanel Agent based on what you've been telling us.
+
+**Retention curves:** Mixpanel Agent now builds retention curves by default for retention analysis.
+
+**Cohorts saved automatically:** Cohorts the Agent creates are now saved to Lexicon, making it easy to use Agent cohorts.
+
+**Board date ranges:** When you ask the Agent to create a report from a Board, it uses the date range you're already viewing. Data stays consistent when you add the report to the board.
+
+**Artifacts:** Everything the Agent generates now appears in an Artifacts section at the bottom of the response. Reports, cohorts, custom properties, all in one place.
+
+**Lookup table properties:** The Agent can now find and use lookup table properties in analysis.
+
+**Answers grounded in Mixpanel Docs:** When you ask the Agent how Mixpanel works, it pulls from the actual documentation.
+
+**More types of page context:** The Agent now knows what you're looking at on Users and Events pages, so you can use it in more places.
+
+**2026-07-23**
+
+## Mixpanel Agent now works in the background
+
+Close the tab. Lose your connection. Start a new conversation. The Agent keeps going.
+
+Now you can send off a question to the Agent, go about your day, and the answer will be waiting whenever you're ready.
+
+**2026-07-20**
+
+## MCP: New Tools added
+
+Several new tools are now generally available on MCP Server.
+
+Note that to access the new tools you need to disconnect and reconnect Mixpanel MCP to authorize the new scopes.
+
+**Cohorts**:
+
+* `Create-Cohort`
+* `Get-Cohort`
+* `Update-Cohort`
+* `Delete-Cohort`
+* `List-Cohorts`
+* `Describe-Cohort-Schema`
+
+**Lookup Tables**:
+
+* `Create-Lookup-Table`
+* `Get-Lookup-Table`
+* `Update-Lookup-Table`
+
+**Custom Properties**:
+
+* `Create-Custom-Property`
+* `Get-Custom-Property`
+* `Update-Custom-Property`
+
+**Duplicate/entity merging**:
+
+* `Find-Duplicate-Groups`
+* `Dismiss-Duplicate-Group`
+* `Merge-Group`
+
+**Experiments additions**:
+
+* `Explain-Experiment-Health-Check`
+* `Run-Experiment-Pre-Launch-Checks`
+* `Search-Prior-Experiments`
+
+See the full list of tools in the [MCP Server documentation](https://docs.mixpanel.com/docs/mcp#available-tools).
+
+**2026-07-17**
+
+## Destinations: a simpler way to send data out of Mixpanel
+
+We've reworked the Integrations page to make it easier to create and manage Destinations, Cohort Syncs, and Data Pipelines.
+
+With this update:
+
+* **"Integrations" is now "Destinations":** The new name makes the page's purpose clearer — it's for connecting data flowing out of Mixpanel — and reduces confusion for users who came looking for ways to bring data in.
+* **Destinations lives in the Data menu:** Find it under **Data → Destinations** in the main nav. It's still available in the settings menu for now, but that entry point will be removed eventually.
+* **Onboard cohort syncs directly from Destinations:** No more bouncing between the Integrations page and Lexicon. Open a connected destination, go to the **Syncs** tab, and click **Add Cohort Sync**. Onboarding from Lexicon still works.
+* **Separate views for connected and available destinations:** Your connected destinations and the full library are now split, making it easier to see what's already connected and to add something new.
+
+[Learn more →](https://docs.mixpanel.com/docs/cohort-sync)
+
+**2026-07-14**
+
+## Passkeys
+
+You can now sign in to Mixpanel with a passkey - no password and no one-time code. Register a passkey once and authenticate with the same Touch ID, Face ID, Windows Hello, or hardware security key you already use to unlock your device.
+
+Passkeys are built on the WebAuthn/FIDO2 standard. The credential never leaves your device and is cryptographically bound to Mixpanel's domain, so it can't be phished, replayed, or used on a fake login page.
+
+With this update, you can:
+
+* **Sign in without a password:** Enable "skip password" for a fully passwordless login (org-mandated SSO still applies)
+* **Manage your passkeys:** Register, name, and remove passkeys from Personal Settings, one per device
+* **Stay covered if you lose a device:** Generate single-use recovery codes to sign in when you can't present a passkey
+
+[Learn more →](https://docs.mixpanel.com/docs/access-security/login-methods.md#passkey-login)
+
+**2026-07-10**
+
+## Feature Flags: React Native SDK
+
+Feature flagging is now generally available in the main React Native SDK (v3.5.0), with full parity to native iOS and Android.
+
+Previously, React Native customers had no supported native way to use feature flags — flags were beta-only and limited to JavaScript mode (Expo and RN Web), so teams on the main SDK couldn't gate features or run flag-based experiments.
+
+With this update, you can:
+
+* **Use flags across all RN modes:** Feature flagging works whether you're on the main React Native SDK, Expo, or RN Web.
+* **Get full native parity:** Evaluation, variant assignment, and automatic exposure tracking all work the same as they do on native iOS and Android.
+* **Gate features and run experiments:** Ship rollouts and flag-based experiments in React Native apps using the same workflow as the rest of your stack.
+
+Available in React Native SDK v3.5.0. [Learn more →](https://docs.mixpanel.com/docs/tracking-methods/sdks/react-native/react-native-flags.md)
+
+**2026-06-26**
+
+## **Share Mixpanel Agent chats**
+
+Now you can send a link to any Agent chat and let your team read exactly what you asked and what it found.
+
+Chats are private by default. When you're ready to share, click the chat name and select "Share link."
+
+[Learn more →](https://docs.mixpanel.com/docs/mixpanel-agent.md#sharing)
+
+**2026-06-25**
+
+## Introducing Mixpanel Agent: your always-on product analyst
+
+![Mixpanel Agent chat finding signup opportunities next to the funnel report it created](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/agent-signup-analysis.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=ffd452122f59a9f4c28b8073f67cf77b)
+
+Mixpanel Agent is now available for your team. It's an always-on product analyst that answers questions about your data in plain language, automatically investigates metric changes, and keeps you informed on the numbers you own.
+
+**Three ways to start using it today:**
+
+* **Self-serve answers:** Ask anything about your product and get an answer in seconds. No query builder, no data team required. *Try asking:*
+  * *"How many users signed up for a trial last month"*
+  * *"Summarize the insights from this analysis and give me top 3 takeaways."*
+  * *"Build a dashboard for this new feature launch"*
+* **Root cause analysis:** When a metric moves unexpectedly, Mixpanel Agent automatically investigates the likely drivers and helps you get to the bottom of it. 
+  * *Try asking: "Why did my activation rate drop last week?"*
+* **KPI monitoring:** Set up a monitor for any metric you own and Mixpanel Agent will surface what moved on your schedule, whether that’s daily, weekly, or monthly. 
+  * *Try it: Open Automations and set up a monitor for a key metric you own today.*
+
+[Get started →](https://mixpanel.com/agent) |[Learn more from our docs →](https://docs.mixpanel.com/docs/mixpanel-agent.md)
+
+**2026-06-23**
+
+## Session Replay: Flutter SDK for Android, iOS, and macOS
+
+Session Replay now supports Flutter. By many estimates, Flutter accounts for around 20% of all mobile apps being built — surpassing React Native and trailing only native — and until now, Flutter teams didn't have a way to capture replays from their apps.
+
+With this update, you can:
+
+* **Record replays across Flutter targets:** Capture sessions from Flutter apps running on Android, iOS, and macOS.
+* **Get parity with other mobile SDKs:** Flutter Session Replay matches the capabilities available on our other supported mobile platforms.
+* **Move seamlessly between reports and replays:** Filter Flutter replays with the same Mixpanel events, properties, and cohorts you already use.
+
+[Learn more →](https://docs.mixpanel.com/docs/tracking-methods/sdks/flutter/flutter-replay.md)
+
+**2026-06-18**
+
+## Experiments: Breakdowns in Experiment Results
+
+You can now break experiment results down by a property — like country or platform — to spot per-segment effects that would otherwise be hidden in the aggregate.
+
+Previously, experiment results only showed the aggregate effect, hiding heterogeneous impact. A treatment could help mobile while hurting desktop, and you'd never see it. This was one of our most requested experiment enhancements.
+
+With this update, you can:
+
+* **Segment results by any property:** Break down experiment results by country, platform, plan, or any other property to see how the treatment lands across your user base.
+* **Get guardrails on post-hoc segmentation:** A built-in warning surfaces the risk of false positives when you segment after the fact.
+* **Trust the numbers:** Benjamini-Hochberg correction is applied automatically to control false discovery rate as the number of segment-level tests grows.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#advanced-statistical-methods)
+
+**2026-06-18**
+
+## Experiments: Benjamini-Hochberg Correction
+
+Segmented experiment results now use Benjamini-Hochberg correction to preserve statistical power while still guarding against false positives.
+
+When you break experiment results into segments, the number of statistical tests explodes. Bonferroni correction becomes far too strict once multiplied by segment counts, killing statistical power and hiding real effects.
+
+With this update, you can:
+
+* **Preserve power in segmented analysis:** Benjamini-Hochberg controls the false discovery rate instead of family-wise error, so real segment-level effects still show up as significant.
+* **Stay protected from false positives:** BH still applies a principled correction — it just does so without over-penalizing the way Bonferroni does at scale.
+* **Get it automatically:** BH correction is auto-enabled the moment you segment experiment results, with an undo toast if you want to revert.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#advanced-statistical-methods)
+
+**2026-06-02**
+
+## Experiments and Feature Flags: Multi-Environment Support
+
+You can now copy experiments and feature flags between Mixpanel projects, so promoting work from dev → staging → production no longer means recreating everything from scratch.
+
+Some teams run separate Mixpanel projects per environment, but Experiments and Feature Flags had no way to move work between them. Customers had to manually rebuild every flag and experiment in production, leading to typos, drift, and long debugging sessions when something didn't match.
+
+With this update, you can:
+
+* **Copy flags and experiments between projects:** Promote work from dev to staging to production without manual recreation.
+* **See which projects an item is linked to:** A new **Environments** dropdown in the Experiments and Feature Flags side panel shows the projects a given flag or experiment is linked to.
+* **Manage connections over time:** Remove inter-project connections when you no longer need them.
+* **Works with third-party flags too:** Multi-environment support applies to experiments backed by Mixpanel flags or third-party flags.
+
+Faster, safer promotion from dev to prod, fewer manual recreation errors, and a clear path to the multi-environment best practice you already follow elsewhere in your stack.
+
+Learn more: [Experiments](https://docs.mixpanel.com/docs/experiments#multiple-environments) | [Feature Flags](https://docs.mixpanel.com/docs/featureflags#multiple-environments)
+
+**2026-05-20**
+
+## Feature Flags: Flag Persistence for Mobile and Web SDKs
+
+Client-side flags now resolve instantly on launch instead of blocking on a network round-trip.
+
+For mobile-first customers, every app launch meant the SDK had to wait for a network response before flag variants resolved. On slow or flaky connections, users would see the fallback experience before their assigned variant kicked in. Customers running large rollouts had been asking us: how do we serve the right experience during a slow or offline network connection, or a Mixpanel feature flag service outage?
+
+Client-side SDKs can now persist flag assignments locally and return them instantly on next launch.
+
+With this update, you can:
+
+* **Resolve flags instantly on launch:** Cached assignments are returned immediately, with no network round-trip required before variants are available.
+* **Stay resilient to network conditions:** Users see their assigned variant even on slow, flaky, or offline connections — and continue to during any service disruption.
+* **Ship consistent experiences:** Eliminate the fallback flash that occurs when a variant resolves after initial render.
+
+Learn more per SDK: [JavaScript](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript/javascript-flags.md#flag-persistence) | [Swift](https://docs.mixpanel.com/docs/tracking-methods/sdks/swift/swift-flags.md) | [Android](https://docs.mixpanel.com/docs/tracking-methods/sdks/android/android-flags.md#flag-persistence) | [Flutter](https://docs.mixpanel.com/docs/tracking-methods/sdks/flutter/flutter-flags.md#flag-persistence)
+
+**2026-05-19**
+
+## Audit Log: 60+ New Log Types
+
+Self-serve audit logs [launched last month](https://docs.mixpanel.com/changelogs.md), and we've been expanding what's captured so customers can investigate activity without filing support tickets.
+
+With this update, the self-serve Audit Log now captures entries for:
+
+* **Access changes:** User, Team, Organization, and Project access changes
+* **Data exports:** Raw Export API requests
+* **Feature flags and experiments:** Configuration and lifecycle changes
+* **And much more:** Dozens of additional event types across the platform
+
+See the full list of captured events in the [Audit Log documentation](https://docs.mixpanel.com/docs/access-security/audit-log).
+
+**2026-05-15**
+
+## Databricks Pipeline Integration is now Generally Available
+
+The **Databricks export destination** for Data Pipelines is now **Generally Available**.
+
+Since launching in Private Beta, we've worked with early customers to harden reliability and polish the setup experience. It's ready for production workloads.
+
+### What you can do with it
+
+Export your Mixpanel event data directly to your Databricks workspace via Unity Catalog Managed Volumes — no third-party ETL tools or custom infrastructure required. Mixpanel loads raw events into a single-column table and automatically creates a typed view on top, so your data team can start querying with standard SQL immediately.
+
+A few things that make this integration particularly useful:
+
+* **Works across all Databricks clouds** — AWS, GCP, and Azure are all supported
+* **Date-clustered tables** — raw tables use liquid clustering on `event_date`, so date-range queries are fast without manual optimization
+* **Static IP support** — works with IP allowlisting if your Databricks workspace has network restrictions
+* **Serverless-friendly** — pairs well with Serverless SQL Warehouses for fast startup and pay-per-use pricing
+
+If your analytics and data science teams are already working in Databricks, this is the simplest way to get your Mixpanel data into that environment without stitching together intermediate storage or custom export scripts.
+
+The Databricks destination is available to any Mixpanel customer with the Data Pipelines add-on package.
+
+Get started with the [Databricks integration](https://docs.mixpanel.com/docs/data-pipelines/integrations/databricks.md).
+
+**2026-05-12**
+
+## MCP Server: Support for Experiments and Feature Flags (Beta)
+
+You can now manage experiments and feature flags directly from the Mixpanel MCP Server. Ask your AI assistant to list, inspect, create, or update experiments and flags in natural language — no context switching required.
+
+**Experiments (Beta):**
+
+* **List Experiments:** List and search experiments in a project
+* **Get Experiment:** Retrieve experiment details, configuration, and results
+* **Create Experiment:** Create a new experiment
+* **Update Experiment:** Modify an experiment's configuration or manage its lifecycle
+* **Get Experiment Setup Guidance:** Best-practice guidance for designing an experiment
+* **Get Experiment Results Interpretation Guidance:** Best-practice guidance for interpreting experiment results
+
+**Feature Flags (Beta):**
+
+* **List Feature Flags:** List and search feature flags in a project
+* **Get Feature Flag:** Retrieve feature flag details and targeting rules
+* **Create Feature Flag:** Create a new feature flag
+* **Update Feature Flag:** Modify a feature flag's configuration or targeting
+* **Get Feature Flag Setup Guidance:** Best-practice guidance for creating and configuring a feature flag
+* **Get Feature Flag Lifecycle Guidance:** Best-practice guidance for rollout, kill-switch, and cleanup
+
+[Learn more →](https://docs.mixpanel.com/docs/mcp)
+
+**2026-05-11**
+
+## Drop Filters
+
+Keep unwanted events out of your project — before they're stored. You can now define filters in Lexicon using event names and properties to drop events at ingestion, so they never hit storage or count toward your volume.
+
+With this update, you can:
+
+* **Define drop rules in Lexicon:** Filter by event name, properties, and values to catch the events you don't want.
+* **Drop at ingestion:** Matching events are discarded before storage — they don't consume volume and don't show up in reports.
+* **Improve data quality:** Keep noisy, irrelevant, or misfired events out of your project automatically.
+* **Control cost:** Reduce event volume by filtering junk at the source instead of paying to store it.
+* **Enable self-serve governance:** Give data teams a way to keep projects clean and the ratio of used-to-tracked events high, without engineering involvement.
+
+[Learn more →](https://docs.mixpanel.com/docs/data-governance/data-clean-up.md#3-drop-filters)
+
+**2026-05-11**
+
+## Session Replay: Mobile Session Replay is now open source
+
+Session Replay for iOS and Android is now open source. The full source is public on GitHub alongside the rest of our SDK lineup.
+
+Android is now a single multi-module repo ([mixpanel-android](https://github.com/mixpanel/mixpanel-android)) covering analytics, session-replay, common, and openfeature-provider — one repo, one release flow, consistent versioning.
+
+With this update, you can:
+
+* **Debug Session Replay issues yourself:** Read the actual SDK source instead of filing a support ticket to understand behavior.
+* **Get better results from AI tooling:** Claude Code, Cursor, Copilot, and similar tools work dramatically better when they can read the SDK source directly.
+* **Contribute and inspect changes:** Follow development, open issues, and review changes in the open.
+
+On Android, cross-module changes are now a single PR instead of coordinated releases across multiple repos.
+
+Explore the repos: [iOS Session Replay](https://github.com/mixpanel/mixpanel-ios-session-replay-package) | [Android SDK](https://github.com/mixpanel/mixpanel-android)
+
+**2026-05-11**
+
+## Verified Cohorts in Lexicon
+
+Cohorts can now be verified in Lexicon, giving your team a clear signal for which cohorts are trusted for analysis. Until now, users could verify events and behaviors but had no way to do the same for cohorts.
+
+With this update, you can:
+
+* **Verify cohorts in Lexicon:** Bulk-verify up to 100 cohorts at a time from the cohorts table, or verify individual cohorts via the overflow menu or edit modal.
+* **See verification status at a glance:** Verified cohorts display a verified icon — just like events. Hovering over the icon shows who verified it and when.
+* **Filter by verification status:** Quickly find verified cohorts using the verification filter in the Lexicon cohorts table, or filter by verification status in the query builder.
+
+[Learn more →](https://docs.mixpanel.com/docs/users/cohorts.md#verifying-cohorts)
+
+**2026-05-08**
+
+## Experiments: Variant Screenshots, Configuration Tab, and Diagnostics Tab
+
+Reviewing and debugging experiments just got significantly easier. Previously, experiment variants were identified only by key name — reviewers couldn't see what was visually different between them. Health check alerts (SRM, Pre-Experiment Bias) were also unactionable, with no per-metric detail, no drill-through, and no way to inspect the underlying user population.
+
+This release brings visual context to variants, a redesigned configuration surface, and a new diagnostics workflow for investigating experiment health.
+
+With this update, you can:
+
+* **Attach screenshots to variants:** Give reviewers a visual reference for what each variant looks like, so approvals and QA don't rely on variant keys alone.
+* **Configure experiments in a full-width tab:** The new Configuration Tab replaces the sidebar, with room for cohort targeting and rollout group management alongside the rest of your setup.
+* **Investigate experiment health:** The new Diagnostics tab includes Health Checks (SRM and Pre-Experiment Bias) with per-metric breakdowns, actionable next steps, and drill-throughs into the underlying data.
+* **Inspect exposed users:** A new Exposed Users table surfaces the user population behind each experiment so you can validate assignments and troubleshoot unexpected results.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#advanced-statistical-methods)
+
+**2026-05-07**
+
+## Feature Flags: OpenFeature Providers Across Mixpanel SDKs
+
+Adopt Mixpanel Feature Flags without rewriting your flag-evaluation layer. Teams that have standardized on [OpenFeature](https://openfeature.dev/) — the vendor-agnostic feature flag API — can now plug Mixpanel in directly through official providers.
+
+With this update, you can:
+
+* **Keep your existing OpenFeature integration:** Swap Mixpanel in behind the standard OpenFeature interface with no application code changes.
+* **Standardize across languages:** Official providers are available for 8 languages — Web JS, Node.js, Go, Java, Python, Ruby, Kotlin, and Swift.
+* **Discover through the ecosystem:** All Mixpanel providers are listed on the [OpenFeature ecosystem page](https://openfeature.dev/ecosystem/?instant_search%5BrefinementList%5D%5Bvendor%5D%5B0%5D=Mixpanel).
+
+**2026-05-05**
+
+## Session Replay: UI Controls for Sampling
+
+Change sampling rates without shipping code. Previously, adjusting sampling required a code change and engineering effort — and on mobile, teams could be stuck with the wrong rate for months while waiting on app store review.
+
+Paid Session Replay customers can now manage sampling directly from the Mixpanel UI, with changes taking effect within the hour.
+
+With this update, you can:
+
+* **Set sampling rates from the UI:** Adjust replay sampling without touching code or waiting on a release.
+* **Add conditional rules:** Sample based on event, property, or URL to focus capture on the sessions that matter most.
+* **Iterate quickly on mobile:** Skip the app store review cycle when tuning replay volume on Android and iOS.
+
+**Availability:** Generally available on Web, Android, and iOS. Exclusive to paid Session Replay Add-On customers.
+
+[Learn more →](https://docs.mixpanel.com/docs/session-replay#ui-controls)
+
+**2026-04-29**
+
+## Stripe Projects: set up Mixpanel without leaving your CLI
+
+![Mixpanel and Stripe logos side by side for the Stripe Projects integration](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/mixpanel-stripe-logo.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=ec300b5bed85bfd7198dcfffa1596fc3)
+
+When you're building with Stripe, adding analytics shouldn't mean stopping to create a separate account. Mixpanel is now available in Stripe Projects — developers and AI agents can provision and configure Mixpanel directly from the Stripe Projects CLI, with account creation, authentication, and plan selection all handled in one place.
+
+With this integration, you can:
+
+* **Provision without context-switching:** Set up a Mixpanel account and project from the Stripe CLI. There's no separate signup flow and no manual implementation.
+* **Let your agent handle it:** AI agents assembling a project stack can now add Mixpanel automatically. Credentials flow directly to wherever they're needed, with no human intervention required.
+* **Go from zero to tracking fast:** Once provisioned, you get a fully configured Mixpanel project ready to receive events — skip the setup and start shipping.
+
+Search for Mixpanel in the [Stripe App Marketplace](https://marketplace.stripe.com/apps/mixpanel-provider-integration) or run the Stripe Projects CLI to discover and provision Mixpanel directly. See the [Stripe Projects documentation](https://docs.stripe.com/projects) for setup instructions.
+
+**Note:** Available for Free and Growth plans. Enterprise provisioning via Stripe Projects is not currently supported.
+
+**2026-04-20**
+
+## Session Replay: Console Logs & Network Calls
+
+Debug faster with full visibility into what your app was doing during a replay. Previously, troubleshooting from a replay meant guessing at what went wrong under the hood — no console errors, no failed requests, no way to see why something broke. It was the single biggest gap our customers cited compared to competing tools.
+
+Session Replay now captures console output and network activity, synced to playback so you can see exactly what happened at the moment of an issue.
+
+With this update, you can:
+
+* **See console errors and warnings:** Console messages are captured alongside the replay and synced to the timeline, so you can jump straight to the error and see the surrounding context.
+* **Inspect network calls:** `fetch`, `XHR`, and resource loads are captured with full request and response detail — status codes, headers, payloads — available in dedicated drawers as the replay plays.
+* **Debug without leaving Mixpanel:** No more toggling between replay and browser devtools or piecing together logs from your monitoring stack.
+
+Learn more about [console logs](https://docs.mixpanel.com/docs/session-replay#console-logs) and [network calls](https://docs.mixpanel.com/docs/session-replay#network-calls).
+
+**2026-04-20**
+
+## OpenAPI Specs for Feature Flags & Experiments APIs
+
+Feature Flags and Experiments management APIs are now fully documented with public OpenAPI specs at [developer.mixpanel.com](https://developer.mixpanel.com/reference).
+
+Previously, teams building automations against Flags and Experiments had to reverse-engineer network requests from the Mixpanel app or file support tickets to get endpoint details. Now, the full API surface is documented and ready to build against.
+
+With this update, you can:
+
+* **Automate flag and experiment management:** Programmatically create, update, and archive flags and experiments as part of your release workflows.
+* **Generate client code:** Use the OpenAPI specs to generate typed clients in your language of choice.
+* **Integrate with your stack:** Wire flag and experiment lifecycle into CI/CD, internal tools, or approval workflows without guesswork.
+
+Browse the specs at [developer.mixpanel.com](https://developer.mixpanel.com/reference).
+
+**2026-04-20**
+
+## Experiments: Dynamic Config Support
+
+Ship variant changes without shipping code. Previously, running an experiment meant hardcoding the logic for each variation in your app — any tweak to copy, layout, or a threshold required a code change and a release. There was no way to remotely control experiment parameters from Mixpanel the way you already could with a Dynamic Config feature flag.
+
+Now, experiment variants can carry a JSON parameter, matching the Dynamic Config behavior already available on flags.
+
+With this update, you can:
+
+* **Attach JSON to any variant:** Define an arbitrary JSON object per variant directly in the experiment setup UI.
+* **Read parameters from your SDK:** Access the structured parameter from your SDK the same way you read a Dynamic Config flag — no new integration required.
+* **Drive multiple changes from one experiment:** Control copy, layout, pricing tiers, thresholds, and more from a single experiment, all remotely from the Mixpanel app.
+
+Available in all SDKs today. [Learn more →](https://docs.mixpanel.com/docs/experiments#experiment-json-parameters)
+
+**2026-04-14**
+
+## Session Replay: Bookmarked Replays
+
+Save the replays that matter. Until now, Session Replay playlists only saved filters, not individual sessions — so there was no way to hold onto a specific replay inside Mixpanel.
+
+With Bookmarked Replays, you can save individual replays directly to a playlist for easy access later.
+
+With this update, you can:
+
+* **Bookmark individual replays:** Save any replay to a playlist so you can return to it without rebuilding filters or hunting through sessions.
+* **Keep expired replays visible:** Bookmarked replays that fall outside your retention window stay accessible in a separate "Expired" section, so you can see what you've lost and evaluate whether a longer retention window is worth it.
+
+[Learn more about bookmarking replays →](https://docs.mixpanel.com/docs/session-replay#bookmarking-replays)
+
+**2026-04-14**
+
+## Custom Roles: Granular project-level permissions
+
+Custom Roles let you create specialized access profiles beyond the four default project roles (Owner, Admin, Analyst, Consumer). Define granular permissions tailored to specific job functions or workflows — each project supports up to 5 Custom Roles.
+
+With Custom Roles, you can:
+
+* **Define precise access:** Configure permissions across six categories — Analysis, Feature Flags and Experimentation, Data Management, Data Access/Exports/Alerts, Data Sources and Definitions, and Settings and Notifications.
+* **Start from templates:** Use an existing role as a starting point and adjust permissions as needed.
+* **Copy roles across projects:** Clone a Custom Role to another project in the same organization.
+* **Assign to project members, service accounts and teams:** Custom Roles work with service accounts and organization-level teams for bulk role assignment.
+
+**Classified Data Access changes:** Previously managed via a separate per-user toggle, classified data access is now a permission within roles. No default role — including Owner and Admin — has classified data viewing access by default. This ensures access is always an explicit decision.
+
+Custom Roles is available to organizations on **Enterprise** plans. See our [pricing page](https://mixpanel.com/pricing/) for more details.
+
+For full documentation, see [Roles & Permissions → Custom Roles](https://docs.mixpanel.com/docs/orgs-and-projects/roles-and-permissions.md#custom-roles).
+
+**2026-04-13**
+
+## Glean integration: Mixpanel insights inside your enterprise AI
+
+![Banner showing Glean and Mixpanel logos for the MCP Apps integration in Glean Assistant](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/glean-mixpanel-integration.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=774b7ecc812b9c9cd45ea9f5ea91a9d1)
+
+Mixpanel is now live as an MCP app in [Glean Assistant](https://www.glean.com/blog/mcp-apps-assistant-apr-drop-2026). You can ask Glean about conversion rates, retention trends, and feature adoption and get live Mixpanel data back — in the same conversation as your Slack threads, Jira tickets, and Google Docs. No separate tab. No query builder.
+
+With this integration, you can:
+
+* **Root-cause incidents faster:** Ask "conversion dropped last Thursday — what happened?" and get Mixpanel's event-level breakdown alongside the deploy log and the Slack thread about the bug, all in one answer.
+* **Analyze launches in context:** Ask how a new flow is performing and Glean auto-brackets the right date range based on when it shipped — no manual date-picking required.
+* **Put data in reach of everyone:** Non-analysts — CS leads, marketing, execs — can get product metrics in the tools they already live in, without learning the query builder.
+
+Mixpanel is available in Glean's out-of-the-box MCP Apps template library today. Search for Mixpanel in the [Glean connectors directory](https://www.glean.com/connectors) and follow the setup instructions to connect your workspace.
+
+**Note:** This integration is available to all Mixpanel plans at no additional cost.
+
+**2026-04-10**
+
+## Postgres Connector is now Generally Available
+
+The **Postgres Connector** is now **Generally Available**.
+
+Since launching in Public Beta earlier this year, we've worked closely with early users to refine reliability, performance, and setup experience. It's ready for production.
+
+### What you can do with it
+
+Connect your Postgres database directly to Mixpanel and start analyzing your transactional data alongside your product usage — no ETL pipelines, no CDPs, no custom scripts required.
+
+This is especially useful if your most important data (user records, subscription state, AI model logs) lives in a transactional database and hasn't been making it into your analytics. The Postgres Connector closes that gap with minimal setup.
+
+Works with all major managed Postgres providers, including Amazon RDS, Google Cloud SQL, Supabase, Neon, and DigitalOcean Managed PostgreSQL.
+
+Get started with the [Postgres Connector](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors).
+
+**2026-04-09**
+
+## Alerts: Take control with scheduling, history, and webhooks
+
+![Alert notification schedule settings beside an Alert History panel listing triggered alerts](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/alert-history-schedule.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=9adf8519665382843b8d52bd8172f0fb)
+
+A well-configured alert can be the difference between catching a problem before it becomes a crisis and spotting an opportunity before it passes. That's why we've enhanced Mixpanel Alerts to give you more precision over when alerts fire, more visibility into how they're working, and more flexibility in where notifications go.
+
+With these improvements, you can:
+
+* **Schedule when alerts evaluate:** Notification windows let you define specific days, time ranges, or multiple schedules with different thresholds, so alerts fire when something is genuinely unexpected — not when your data follows its normal pattern
+* **Test before you enable:** Run a retroactive simulation over any time window to see how often an alert would have fired and at what values, before it reaches anyone's inbox
+* **See the full trigger history:** Every alert trigger is now logged with the exact metric value at that moment, so you can spot patterns without digging through email or Slack
+* **Manage everything in one place:** The enhanced alerts management hub shows status, last triggered time, trigger count, and sync health for every alert in your project
+* **Know when alerts break:** When a report change breaks an alert, Mixpanel notifies the owner immediately rather than going dark
+* **Route notifications via webhook:** Send alerts to any HTTP endpoint in your stack: incident management platforms, workflow tools like Zapier or Make, and custom dashboards
+* **More context in every notification:** Alert emails and Slack messages now include a trend chart at trigger time
+
+Less noise, more signal. [Learn more](https://docs.mixpanel.com/docs/features/alerts.md)
+
+**Note:** Alerts improvements are available on all plans. Growth plan customers are limited to 5 alerts per project. Enterprise customers have unlimited alerts.
+
+**2026-04-06**
+
+## Audit Log: Track activity across your organization and projects
+
+We've introduced Audit log to help you maintain visibility, security, and compliance across your Mixpanel organization and projects.
+
+Audit log provides a record of activity — who made changes, when they occurred, and what was modified. Whether you're investigating an issue, ensuring compliance, or monitoring security, audit log gives you the transparency you need.
+
+**What's tracked:**
+
+* **Alerts, Boards, Cohorts, & Reports:** Creation, updates, and deletions
+* **Data management:** Event deletions, data exports, and user data requests
+* **Access & security:** User authentication, service account management, and role changes
+* **Integrations:** Data pipeline and warehouse source configuration changes
+
+Audit log is available at both the organization and project level. Organization audit logging includes organization-wide events like user logins and service account creation in addition to project level logging. Audit log is available to organization owners and admins only.
+
+**Key features:**
+
+* **CSV export:** Download audit logs for analysis
+* **Event filtering:** Quickly find specific actions or changes by event type or user
+* **Retention:** 90 days for Free and Growth plans, 2 years for Enterprise plans
+
+Access audit log from Organization Settings or Project Settings.
+
+[Learn more about audit log →](https://docs.mixpanel.com/docs/access-security/audit-log)
+
+**2026-04-05**
+
+## Experiments: CUPED
+
+Reach significance faster on high-variance metrics. Engagement, revenue, and retention often take a long time to reach statistical significance because of natural user-to-user variance — slowing down decisions on real effects.
+
+CUPED (Controlled-experiment Using Pre-Experiment Data) uses each user's pre-experiment behavior to strip out that baseline variance from the analysis.
+
+With this update, you can:
+
+* **Tighten confidence intervals without shifting means:** CUPED removes variance driven by pre-existing user differences, so treatment effects surface more clearly.
+* **Ship decisions sooner:** With less noise, experiments cross the significance threshold with fewer users and less time.
+* **Apply it broadly:** CUPED is available for primary, secondary, and guardrail metrics.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#advanced-statistical-methods)
+
+**2026-04-05**
+
+## Experiments: Winsorization
+
+Stop outliers from dominating your experiment results. A single extreme value — one \$100k order, one user who binged 10,000 events — can swamp revenue and value metrics and mask the real treatment effect.
+
+Winsorization caps values beyond a chosen percentile so results reflect the typical user, not rare extremes.
+
+With this update, you can:
+
+* **Cap extreme values:** Set a percentile threshold and let Winsorization clip outliers on either tail before computing the metric.
+* **See the typical user's experience:** Results reflect what most users saw, not what a handful of extreme cases pulled the average toward.
+* **Diagnose outlier-driven conclusions:** If your significance or direction flips materially after applying Winsorization, that's itself a signal your original result was outlier-driven.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#advanced-statistical-methods)
+
+**2026-04-05**
+
+## Experiments: Pre-Experiment Bias Health Check
+
+Catch bad randomization before you act on it. Lift observed during an experiment might be a pre-existing difference between the assigned groups — bad randomization or biased assignment logic — rather than a true treatment effect. Until now, there was no built-in way to spot this.
+
+Pre-Experiment Bias runs a "Retro A/A" on a pre-experiment window you choose (1, 2, or 4 weeks) before exposure and re-applies the same analysis.
+
+With this update, you can:
+
+* **Detect non-equivalent groups:** Significant "lift" in the pre-experiment period is a red flag that your variant groups weren't actually equivalent going in.
+* **Choose the right window:** Configure a 1, 2, or 4 week pre-experiment window based on how much stable history you have.
+* **Fix it with confidence:** When bias is detected, the check prompts you to apply a CUPED correction or review your assignment logic before trusting the primary results.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#advanced-statistical-methods)
+
+**2026-04-05**
+
+## Experiments: Sample Ratio Mismatch (SRM) Health Check
+
+Detect bucketing bugs before they invalidate your results. A bug in bucketing, tracking, or assignment can skew the observed variant split — you configured 50/50 but got 60/40 — silently invalidating everything downstream.
+
+SRM is an opt-in health check that flags when the observed allocation drifts from the configured split beyond what chance would explain.
+
+With this update, you can:
+
+* **Catch skewed splits early:** A Chi-squared test compares observed vs. configured allocation and warns when the deviation is beyond chance.
+* **Opt in per experiment:** SRM isn't always-on — you enable it (and can disable it) so it doesn't fire on experiments where a mismatch is expected.
+* **Take corrective action:** When SRM triggers, pause the experiment, fix the root cause, and restart with confidence.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#advanced-statistical-methods)
+
+**2026-04-05**
+
+## Experiments: Bonferroni Correction
+
+Guard against false positives when testing multiple metrics or variants. Testing many metrics at 95% confidence inflates the odds that at least one "win" is a false positive — the classic many-dice problem.
+
+Bonferroni correction tightens the significance threshold based on the number of comparisons you're running.
+
+With this update, you can:
+
+* **Control family-wise error:** Bonferroni divides your confidence threshold by the number of comparisons (metrics × non-control variants), reducing false positives across the whole experiment.
+* **Trust multi-metric readouts:** When you track many metrics at once, Bonferroni makes sure a single flashy result isn't just noise.
+* **Pair with the right method:** For segmented results, Mixpanel automatically switches to Benjamini-Hochberg, which preserves more power at scale.
+
+[Learn more →](https://docs.mixpanel.com/docs/experiments#advanced-statistical-methods)
+
+**2026-03-24**
+
+## Mixpanel MCP: Talk to Your Data
+
+![Banner introducing Mixpanel MCP, with logos of supported AI tools](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/mcp-launch-clients.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=1a34444ad265bec3e9fe18fb85241592)
+
+Mixpanel MCP brings your product data into the AI tools you already use - Claude, ChatGPT, Gemini, Cursor, Notion, and more. Ask questions in natural language, get answers backed by real data, and take action without switching context.
+
+[Connect your first AI tool →](https://docs.mixpanel.com/docs/mcp)
+
+## What you can do
+
+* Build boards and reports in natural language. Ask a question, get an answer — and a Mixpanel report to go with it.
+* Combine behavioral data with qualitative context in a single conversation. Pull up a specific user's replays alongside their event history to understand not just *what* they did, but *how* they experienced it.
+* Project Owners and Admins can manage event and property metadata directly through MCP — generating descriptions, verifying data, tagging events, and hiding or dropping properties at scale.
+
+## Try these prompts
+
+* *"In the last three months, which channels have driven the most new users?"*
+* *"User X submitted negative feedback on \[date]. Analyze their session replays to understand what happened."*
+* *"Show me signup conversion rates by acquisition source for the last 30 days."*
+* *"Generate event descriptions for all of my events in Lexicon."*
+
+[Learn more about Mixpanel MCP →](https://mixpanel.com/blog/mixpanel-mcp/)
+
+**2026-03-13**
+
+## Feature Flags + Experiments: Now on Go and Flutter
+
+Feature Flags and Experiments are now supported in Go (server-side) and Flutter (client-side) SDKs.
+
+Mixpanel Feature Flags help you control rollouts, deliver variants for A/B tests, and change application behavior without redeploying code. Experiments build on those variants with measurement and analysis.
+
+Now, Feature Flags and Experiments are available in the Go and Flutter SDKs:
+
+* **Go (server-side):** Use the Mixpanel Go SDK to evaluate flags on the backend. Choose local evaluation for low-latency use cases, or remote evaluation when you want server-side evaluation with Mixpanel cohort targeting and sticky variants.
+* **Flutter (client-side):** Use the Mixpanel Flutter SDK across iOS, Android, and Web to fetch flag variants, evaluate gates, and automatically track exposure events for experiment analysis.
+
+Learn more →
+
+* [Go SDK](https://docs.mixpanel.com/docs/tracking-methods/sdks/go/go-flags.md) | [Github](https://github.com/mixpanel/mixpanel-go)
+* [Flutter SDK](https://docs.mixpanel.com/docs/tracking-methods/sdks/flutter/flutter-flags.md) | [Github](https://github.com/mixpanel/mixpanel-flutter)
+
+**2026-03-12**
+
+## Metric Trees: Build your first draft instantly with AI
+
+![The Create KPI Tree dialog, where AI builds a first draft of a metric tree from your business details](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/create-kpi-tree-dialog.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=a03023d31c151357ebc65795ee548fbb)
+
+Metric Trees are a structured way to map how your business actually grows, connecting your north star metric to the bets, drivers, and inputs that move it. [Learn more about Metric Trees →](https://mixpanel.com/blog/mixpanel-metric-trees/)
+
+AI Metric Trees gets you to a strong, structured first draft fast, so you can spend less time on setup and more time turning strategy into action. Just provide your company website and a bit of context, and AI handles the rest.
+
+## With AI Metric Trees, you can:
+
+* **Discover metrics you might miss:** Surface drivers, bets, and input metrics you may not have considered, organized around your growth model
+* **Start in seconds:** Just enter your company website and an optional description of your business or growth focus
+* **Get a thoughtful structure:** Receive a first draft with your north star, outputs, strategic bets, and input metrics
+* **Make it yours:** Edit the structure and connect nodes to your real Mixpanel metrics
+
+Generate your first AI metric tree and turn a blank canvas into a working foundation. [Learn more →](https://docs.mixpanel.com/docs/metric_tree.md#option-build-with-ai)
+
+**Note:** Metric Trees are available as an add-on for Enterprise customers.
+
+AI Metric Trees does not use your Mixpanel data. Generation is powered by OpenAI and based on industry best practices, common growth models, and the context you provide.
+
+**2026-03-03**
+
+## Feature Flags: Target users using real-time behavior with Runtime Events
+
+Target feature variants based on what users do, not just who they are.
+
+Mixpanel Feature Flags supports several targeting options, including cohorts (audiences based on behavior or attributes) and runtime properties (conditions like OS, app version, or browser).
+
+With Runtime Events, you can **target users based on specific Mixpanel events in real time**. When a user triggers a designated event, they receive the active variant on the next flag evaluation, without waiting for a cohort refresh.
+
+This unlocks serving features based on time-sensitive, behavior-driven patterns such as:
+
+* **Onboarding flows:** Show tutorial content after a user completes their first action
+* **Progressive feature unlocking:** Unlock advanced features after users complete key milestones
+* **Conditional promotions:** Display special offers after a user makes their first purchase
+* **Behavior-gated experiments:** Run experiments only on users who have demonstrated engagement
+
+You can also fine-tune Runtime Events with optional settings like First Time triggers (with session vs. indefinite duration) and event property filters (for example, triggering only on purchases over a certain amount or specific page paths).
+
+**Availability:** Runtime Events are designed for client-side SDKs that can monitor events in real time. Server-side implementations are not supported.
+
+* **Web SDK:** available now
+* **Mobile SDKs:** coming soon
+
+[Learn more →](https://docs.mixpanel.com/docs/featureflags/runtime-events.md)
+
+**2026-02-27**
+
+## Feature Flags: Exposures on User Profiles
+
+See which feature flags a user was exposed to — and which variant they saw — directly on their profile.
+
+With Mixpanel Feature Flags, you can target users [via](https://docs.mixpanel.com/docs/featureflags#types-of-feature-flags) Dynamic Configs, Experiments, and Feature Gates. When something looks off, the fastest way to debug is knowing exactly which flags a user saw and which variant they were served.
+
+Until now, validating targeting or troubleshooting support issues often meant digging through reports and stitching together the answer manually.
+
+Now, User Profiles include a new **Feature Flags** section that shows the enabled flags a user was most recently exposed to, including:
+
+* Variant assignment
+* Flag type (Experiment, Feature Gate, Dynamic Config)
+* A searchable table that loads progressively as you scroll
+
+This makes it much easier to confirm rollout behavior, validate experiment enrollment, and triage unexpected end-user experiences. [Learn more →](https://docs.mixpanel.com/docs/featureflags#identifying-user-exposures)
+
+**2026-02-26**
+
+## Security Protocol Update: Phasing Out TLS 1.0 and 1.1
+
+To ensure we provide the most robust protection against evolving threats, we are upgrading our network security configuration.
+
+**Starting April 2026, we will be deprecating support for legacy TLS 1.0 and 1.1 protocols and configuring TLS in accordance with NIST SP 800-52 Rev 2 across our APIs and web app.**
+
+After this date, all API requests must use at least TLS 1.2. Using at least TLS 1.2 is a recommended security best practice to improve data integrity and maintain compliance with industry standards.
+
+### Updated TLS Protocols Support
+
+| TLS Protocol Version | Support Status | Notes |
+| :- | :- | :- |
+| **TLS 1.0** | ❌ Disabled | No longer supported |
+| **TLS 1.1** | ❌ Disabled | No longer supported |
+| **TLS 1.2** | ✅ Enabled | Minimum supported version |
+| **TLS 1.3** | ✅ Enabled | Preferred where available |
+
+### Updated Mixpanel Cipher Suite Support by TLS version
+
+Mixpanel will also mirror the commonly accepted standards for TLS 1.2 and TLS 1.3 Cipher Suite compatibility, as listed in this [external resource](https://wiki.mozilla.org/Security/Server_Side_TLS#Intermediate_compatibility_\(recommended\)).
+
+| TLS Version | ✅ Supported Cipher Suite |
+| :- | :- |
+| **v1.2** | TLS\_ECDHE\_ECDSA\_WITH\_CHACHA20\_POLY1305\_SHA256 |
+| | TLS\_ECDHE\_ECDSA\_WITH\_AES\_256\_GCM\_SHA384 |
+| | TLS\_ECDHE\_ECDSA\_WITH\_AES\_128\_GCM\_SHA256 |
+| | TLS\_ECDHE\_RSA\_WITH\_CHACHA20\_POLY1305\_SHA256 |
+| | TLS\_ECDHE\_RSA\_WITH\_AES\_256\_GCM\_SHA384 |
+| | TLS\_ECDHE\_RSA\_WITH\_AES\_128\_GCM\_SHA256 |
+| | TLS\_DHE\_RSA\_WITH\_CHACHA20\_POLY1305\_SHA256 |
+| | TLS\_DHE\_RSA\_WITH\_AES\_256\_GCM\_SHA384 |
+| | TLS\_DHE\_RSA\_WITH\_AES\_128\_GCM\_SHA256 |
+| **v1.3** | TLS\_AES128\_GCM\_SHA256 |
+| | TLS\_AES256\_GCM\_SHA384 |
+| | TLS\_CHACHA20\_POLY1305\_SHA256 |
+
+## What’s the impact of this change?
+
+Any data sent to Mixpanel’s Ingestion API endpoints after **April 1, 2026** via TLS 1.0 and 1.1 will not be accepted, meaning you will not receive analytics information from users who engage with your applications using the 1.0 and 1.1 versions of TLS.
+
+While the vast majority of modern traffic uses TLS 1.2 or 1.3, data can be sent to Mixpanel via TLS 1.0 and 1.1 when end-users access your application from older browsers or devices with operating systems that don’t support or enforce modern TLS versions.
+
+### Commonly Affected Examples
+
+The following browsers and OS may still use TLS 1.0 or 1.1:
+
+| Category | Impacted Versions / Environments | Examples & Notes |
+| :- | :- | :- |
+| **Mobile** | Android \< 5.0 (pre-Lollipop) | 2012 Samsung Galaxy S4 |
+| | iOS \< 9 | 2010 iPhone 4 |
+| **Desktop OS** | Windows XP, Vista, early Windows 7 | Without critical security updates |
+| | macOS \< 10.9 | Legacy Apple systems |
+| **Browsers / Runtimes** | Internet Explorer ≤ 10 | |
+| | Firefox \< 78 | |
+| | Chrome \< 84 | |
+| | Java 6 / early Java 7 | |
+| | Python \< 2.7.9 | OpenSSL without TLS 1.2 support |
+| | Old OpenSSL versions (\< 1.0.1) | |
+| **Embedded / IoT** | Legacy firmware | Hardcoded TLS stacks / Non-upgradable |
+| **Protocol Specific** | Devices supporting only SSLv3 / TLS 1.0 | |
+
+Please Note: While we’ve listed some common versions above, compatibility can vary. For example, Chrome 30-32 started supporting TLS 1.2.
+
+For a comprehensive list of environments that may still use TLS 1.0/1.1, we recommend visiting the Browser/OS Official Documentation or referring to the [TLS Support Version History](https://en.wikipedia.org/wiki/Version_history_for_TLS/SSL_support_in_web_browsers) (External Resource).
+
+## How to identify affected users
+
+More than 99% of Mixpanel Web and API Traffic use TLS 1.2+; however, to assess how many users are potentially affected by this change in your projects:
+
+1. In an Insights report, select `All Events` as the primary metric
+2. Break down by the [following properties](https://docs.mixpanel.com/docs/data-structure/property-reference/default-properties.md), depending on your tracking SDK(s)
+   * JavaScript (Web): Browser (`$browser`) and Browser Version (`$browser_version`)
+   * Mobile: Operating System (`$os`), OS Version (`$os_version`)
+
+Tip: You can create a [Custom Property](https://docs.mixpanel.com/docs/features/custom-properties.md) to quickly bucket users. For example, the following Custom Property can help check against Chrome and Firefox.
+
+![A custom property formula that buckets browsers and versions that may still use TLS 1.0/1.1](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/browser-version-formula.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=18721e2aa8d0e7135c26567515170959)
+
+## Recommended Actions
+
+* **Client-Side Tracking:** Where possible, we recommend encouraging users to update their browsers or OS to a version that communicates using TLS 1.2+.
+* **Server-Side Tracking:** Verify your server environments are configured to use TLS 1.2+.
+* **Protocol Migration:** If your application currently utilizes legacy TLS versions, we recommend deprecating them in favor of TLS 1.2+ to ensure long-term security and compatibility.
+* **Proxying:** We understand that some devices have hardware/software limitations that may not be able to use TLS 1.2+. In these cases, if you would like to maintain tracking for these devices, you could consider implementing a proxy server that accepts TLS 1.0/1.1 from end users and forwards the tracking data to Mixpanel Ingestion APIs via TLS 1.2+.
+
+## Support & Inquiries
+
+We have notified users whose projects were detected receiving legacy TLS 1.0/1.1 Ingestion traffic. If you have questions about your project’s compatibility or need general assistance, please reach out to [Mixpanel Support](https://docs.mixpanel.com/docs/response-times.md#contacting-mixpanel-support).
+
+For technical questions about TLS protocols or broader security questions, please contact our GRC Team at [grc@mixpanel.com](mailto:grc@mixpanel.com).
+
+**2026-02-24**
+
+## Postgres Connectors now in Public Beta
+
+![Postgres Warehouse Connector announcement, with Postgres highlighted in a list of warehouse connectors](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/postgres-connector-banner.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=3979ccc7f4944a1d4524090edc33ea9e)
+
+## New: Postgres Connector (Public Beta)
+
+We’re pleased to announce the **Postgres Connector**, now available in **Public Beta** — a simpler way to bring your transactional data into Mixpanel.
+
+### What it does
+
+The Postgres Connector enables you to connect your Postgres database directly to Mixpanel and begin analyzing your data without needing intermediate tools or custom pipelines. This means you can get your most important user and product data into Mixpanel much faster and with less engineering effort.
+
+Unlike traditional ingestion approaches that require CDPs, ETL tools, or custom scripts, the Postgres Connector is built to work right from your database to Mixpanel. Early-stage teams, especially those without a data warehouse, can now include more complete data in their analytics workflows with minimal setup.
+
+### Why this matters
+
+Many small and growing customers have told us it’s hard to get **complete user context** into Mixpanel because:
+
+* Existing options often require costly third-party tools.
+* Building custom sync scripts takes significant engineering time.
+* Important data lives only in transactional databases.
+
+That’s especially true for AI-centric products where app and model usage logs are often stored in Postgres and aren’t feeding into analytics today. The Postgres Connector helps close that gap.
+
+### How it works
+
+* Connect your Postgres database directly from the Mixpanel UI.
+* Sync tables from Postgres into Mixpanel without intermediate services.
+* Compatible with all Postgres versions and major managed providers including:
+  * DigitalOcean Managed PostgreSQL
+  * Google Cloud SQL
+  * Supabase
+  * Neon
+  * Amazon RDS
+  * and more!
+
+This connector builds on Mixpanel’s Warehouse Connectors framework, which already supports popular data warehouses like Snowflake, BigQuery, Redshift, and Databricks. With this beta, we’re extending those same sync capabilities to transactional databases and bringing more of your source-of-truth data into Mixpanel for analysis. Learn more and get started [here](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors).
+
+### Try it today
+
+The Postgres Connector is now available in Public Beta. We encourage you to give it a try. It’s designed to make your data ingestion smoother and your analytics richer, with less friction.
+
+**2026-02-24**
+
+## SSO, Data Views, and Sensitive Data Classification now available on Growth Plans
+
+![Shield icon representing security features now available on Growth plans](https://mintcdn.com/mixpanel-edb78807/qosfcyvqREDownRB/images/changelog/growth-security-features.png?fit=max\&auto=format\&n=qosfcyvqREDownRB\&q=85\&s=5d5b806eb19201d5f1106a02db4ffab0)
+
+Growth customers now have access to powerful security and governance capabilities that give teams more control, protection, and flexibility as they scale.
+
+### What’s now included in Growth?
+
+#### Secure access with SSO
+
+Strengthen authentication and simplify user management with Single Sign-On across your organization. Learn more [here](https://docs.mixpanel.com/docs/access-security/single-sign-on).
+
+#### Control visibility with Data Views
+
+Create tailored views of your data so teams see exactly what they need — while maintaining appropriate boundaries. Learn more [here](https://docs.mixpanel.com/docs/data-governance/data-views-and-classification.md#data-views-overview).
+
+#### Protect data with Sensitive Data Classification
+
+Identify and manage sensitive data with greater precision to support compliance and responsible data practices. Learn more [here](https://docs.mixpanel.com/docs/data-governance/data-views-and-classification.md#data-classification).
+
+### Raising the standard for self-serve analytics
+
+Security and governance shouldn’t be an afterthought — or an obstacle to growth.
+
+By bringing these capabilities to all Growth plans, we’re raising the bar for what teams should expect from a self-serve analytics platform. Organizations no longer have to choose between ease of use and robust data controls.
+
+At the same time, our Enterprise plans continue to provide even deeper levels of governance, customization, support, and scale for organizations with the most advanced requirements.
+
+This update ensures that as our customers grow, Mixpanel grows with them, delivering strong security foundations at every stage.
+
+If you’re on Growth, these features are available now.
+
+You can find more details on our growth plans [here](https://mixpanel.com/pricing/).
+
+**2026-02-24**
+
+## AI-Powered Event Suggestions for Templates
+
+Setting up a new board just got a little easier.
+
+We’ve introduced **AI-Powered Event Suggestions for Templates** to help streamline the process of mapping your events to templates, reducing guesswork and saving time during setup.
+
+### Smarter event recommendations
+
+When selecting a template, it’s not always obvious which events in your project correspond to each slot. Now, Mixpanel automatically suggests the best-fit events based on your existing data.
+
+You can accept the recommendations as-is or swap in different events at any time, you’re always in control.
+
+This update is designed to smooth out one of the more common onboarding friction points: figuring out what events you have and how to use them. With AI-powered suggestions, getting from setup to insight takes less manual effort, and less second-guessing.
+
+You can give it a try the next time you create a board from a template.
+
+**2026-02-20**
+
+## Deprecation Notice: Legacy US-to-EU Data Forwarding ends July 2026 for EU Projects
+
+> [!WARNING]
+>
+> **⏳ Extended timeline to February 2027 (notified projects only)**
+>
+> **Only projects we notified directly have an extended timeline.** If you did not receive an email from Mixpanel about an extension, your project is not extended. US-to-EU forwarding ended on July 1, 2026, and events your EU projects send to US endpoints are no longer accepted as of August 1, 2026. See the July 1 update below.
+>
+> If we notified you that your project has an extended timeline:
+>
+> * **Now:** Review and update your implementations. Some updates take longer than others, so we recommend that you start before January.
+> * **January 2027:** A temporary reporting preview begins. Once the preview begins, events ingested through US Ingestion API Endpoints for your extended projects will be hidden from the Mixpanel UI and Query API results to help you identify affected reporting. These events will not be deleted and will remain available through the Event Export API.
+> * **February 2027:** Your extension ends. Complete your implementation updates by then to prevent data loss. After your extension ends, events sent to US endpoints will not be accepted. Previously hidden events will become visible again, which may change your report counts.
+>
+> To update your implementation, point it to Mixpanel's EU servers (`api-eu.mixpanel.com`). See **Required Action** below for SDK-specific steps.
+>
+> Not sure whether your project is extended? [Contact support](https://mixpanel.com/get-support) before planning around the February 2027 date.
+>
+> **Update:** We have pushed out the extended timeline from January 2027 to February 2027 to give customers additional time.
+
+> [accordion] 🚨 July 1, 2026 update: US-to-EU Data Forwarding has officially ended (standard timeline)
+>
+> As scheduled, we have sunset US-to-EU data forwarding. \
+> &#x20;**For EU Projects that still send data to the US, to help you assess the impact, events sent to US endpoints will be temporarily hidden from your UI and Query API endpoints until August 1, 2026.**\
+> \\
+>
+> **How events are being filtered**\\
+>
+> \[July 1, 2026 - August 1, 2026]: New US->EU Forwarded events have not been deleted. However, they are temporarily hidden from the UI and Query API endpoints if they match all of the following criteria:
+>
+> * The event was processed after July 1st (UTC) (`mp_processing_time_ms` > `<July 1st UTC>`).
+> * The event was forwarded from the US (`$mp_is_forwarded` is defined).
+>
+> These events are not deleted — they remain accessible via the Raw Export API during this period, and will be un-hidden on August 1, 2026, so your reporting counts may change at that time. \
+> \
+> **Events that are still being sent to the US after August 1, 2026 for EU Projects will not be accepted.** \
+> \
+> &#x20;**If you are affected, please ensure your implementation is updated to point to Mixpanel's EU Servers `api-eu.mixpanel.com` immediately to prevent permanent data loss after August 1, 2026.**\
+> \\
+>
+> *Need help or want to opt out? If you wish to opt out of this UI preview and un-hide your forwarded events early, please [contact support](https://mixpanel.com/get-support).*
+>
+> ⏳ **Note:** Some projects have an extended timeline to **February 2027**. These projects are not affected by the temporary event-hiding described above. If this applies to your project, we've already reached out with a notification. If you did not receive a notification, your deadline is **August 1, 2026**.
+
+Starting July 2026, we will be sunsetting the legacy automated US-to-EU Data Forwarding process for [EU Data Residency projects](https://docs.mixpanel.com/docs/privacy/eu-residency.md) to align with data residency best practices and improve ingestion performance. After this date, data sent to our US Ingestion Servers for EU Data Residency projects will no longer be forwarded, which can result in data loss.
+
+## Is my project affected?
+
+* **EU Projects created before August 18, 2025: If your implementation sends data to Mixpanel's US Ingestion Servers (`api.mixpanel.com`), you may be affected by this change. Please review the action required below.**
+* EU Projects created on or after August 18, 2025: These projects already require direct ingestion to our EU Servers. No action is needed.
+
+## Required Action for EU Projects sending data to US Servers
+
+To avoid any disruption to data ingestion for your EU Projects, **please review and update your implementations to use the dedicated Ingestion API EU Subdomain (`api-eu.mixpanel.com`).** This ensures your data is routed directly to its intended destination.
+
+**Guidance**
+
+1. **Verify which projects have EU Data Residency:** Navigate to [Organization Settings](https://docs.mixpanel.com/docs/orgs-and-projects/managing-projects.md#viewing-project-information) > Projects and click into each Project to confirm whether Data Residency is set to EU.
+2. **Identify Traffic:** In your EU Project(s), create an Insights Report and break down “All Events” by the API Endpoint (`$mp_api_endpoint` ) event property to determine which Ingestion Servers your events came from. `$mp_api_endpoint=api-eu.mixpanel.com` is EU and `$mp_api_endpoint=api.mixpanel.com` or `api-js.mixpanel.com` is US. Add breakdowns for Mixpanel Library (mp\_lib) and Event Name (\$event\_name) to pinpoint the affected SDKs and events.
+3. **Update and Review Implementation:** If your project has EU Data Residency, please follow the guides below that apply to your setup to ensure your data routes to our EU Servers.
+
+If you are using Mixpanel’s SDKs, the documentation linked below has instructions on updating your implementation code to EU:
+
+* [Javascript](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript#eu-data-residency)
+* [React Native](https://docs.mixpanel.com/docs/tracking-methods/sdks/react-native#eu-data-residency)
+* [Android](https://docs.mixpanel.com/docs/tracking-methods/sdks/android#eu-data-residency)
+* [iOS (Objective-C)](https://docs.mixpanel.com/docs/tracking-methods/sdks/ios.md#eu-data-residency)
+* [iOS (Swift)](https://docs.mixpanel.com/docs/tracking-methods/sdks/swift#eu-data-residency)
+* [Flutter](https://docs.mixpanel.com/docs/tracking-methods/sdks/flutter#eu-data-residency)
+* [Unity](https://docs.mixpanel.com/docs/tracking-methods/sdks/unity.md#eu-data-residency)
+* [Python](https://docs.mixpanel.com/docs/tracking-methods/sdks/python#eu-data-residency)
+* [Node.js](https://docs.mixpanel.com/docs/tracking-methods/sdks/nodejs#eu-data-residency)
+* [Ruby](https://docs.mixpanel.com/docs/tracking-methods/sdks/ruby#eu-data-residency)
+* [PHP](https://docs.mixpanel.com/docs/tracking-methods/sdks/php.md#eu-data-residency)
+* [Go](https://docs.mixpanel.com/docs/tracking-methods/sdks/go#eu-data-residency)
+* [Java](https://docs.mixpanel.com/docs/tracking-methods/sdks/java.md#eu-data-residency)
+
+If you are using Mixpanel’s Ingestion API Endpoints, Proxy Server, or an Implementation not listed above:
+
+* Please update your Ingestion API Base URL to the [EU Residency Server](https://docs.mixpanel.com/reference/overview.md): `api-eu.mixpanel.com`
+
+If you are using Partner Integrations that send data into Mixpanel (e.g., CDPs, Messaging, AB Testing):
+
+* Please contact the Partner’s Support Team for instructions on how to set the integration to point to Mixpanel’s EU Server URL.
+
+If you have questions about which specific projects we have observed US Traffic on or need further assistance, please don’t hesitate to reach out to [Mixpanel’s Support Team](https://docs.mixpanel.com/docs/response-times.md#contacting-mixpanel-support).
+
+**2026-02-17**
+
+## Feature Flags — Group Cohort Targeting
+
+![Feature flag cohort filter targeting specific project entities by distinct ID](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/data-group-cohort-targeting.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=83098bf15f8aa0fa0ae99e5e3359afea)
+
+Feature flag rollout groups can now target **group cohorts** — cohorts built on a group key dimension such as Company, Organization, or any custom group entity.
+
+**What's new:**
+
+* **Target groups, not just users:** When a flag's Variant Assignment Key is set to a group key (e.g., `company_id`), the cohort builder automatically shifts its identity-dimension to that group (instead of users).
+* **B2B-ready rollouts:** Build cohorts like "Enterprise companies with >50 seats" or "Organizations on the Pro plan" and target them directly for rollouts.
+* **Same cohort builder:** Group cohorts are created in the existing cohort builder, scoped to the relevant group key — no new tools to learn.
+* **Combine with [runtime targeting](https://docs.mixpanel.com/docs/featureflags#runtime-targeting):** Layer runtime properties (e.g., platform, region) on top of group cohort targeting with AND conditions for precise control.
+
+Group cohorts follow the same \~2-hour refresh cadence as user cohorts.
+
+[Learn more about Group Cohort Targeting →](https://docs.mixpanel.com/docs/featureflags#targeting-&-identity-management)
+
+**2026-01-30**
+
+## Custom Alerts via webhook
+
+Custom Alerts can now send notifications via webhooks, enabling you to integrate Mixpanel alerts with any third-party platform or custom system in your stack.
+
+Previously, alerts were limited to Email and Slack notifications. With webhook support, you can now route alert notifications to incident management tools, custom dashboards, monitoring systems, or any HTTP endpoint you configure.
+
+What's new:
+
+* Project-level webhook configuration: Add and manage webhook endpoints in Settings > Integrations > Webhooks
+* HTTP Basic Authentication: Secure your webhooks with username and password authentication
+* Test connection: Verify webhook connectivity before saving your configuration
+* Easy alert integration: Select your configured webhook from the "via Webhook" dropdown when creating or editing alerts
+
+When an alert triggers, Mixpanel automatically sends a JSON payload containing alert details to your specified endpoint.
+
+More details on how to get started in our [docs](https://docs.mixpanel.com/docs/features/alerts.md#webhook-alerts).
+
+**2026-01-28**
+
+## Annotations Timeline: Visualize Your Business Context
+
+Annotations enable you to add time-stamped notes, allowing you to view metrics with the context that matters to you. We've seen teams add valuable context about everything from product launches, marketing campaigns, outages, and holidays.
+
+Now, you can visualize all your annotations in a dedicated timeline view that shows how different types of events align across your data.
+
+## Timeline Visualization
+
+A new chart view displays annotations grouped by tag in separate rows, making it easy to see patterns and relationships across different event types. See at a glance when your Marketing campaigns overlapped with Product releases, or how Outages coincided with traffic spikes.
+
+## Automatic Alignment
+
+The timeline automatically syncs with your main chart, working seamlessly with both line and column visualizations to show annotations exactly where events occurred. No manual configuration needed - the timeline stays perfectly aligned as you zoom, change date ranges, or switch chart types.
+
+## Interactive Exploration
+
+* **Hover** over any annotation to preview its details
+* **Click** to view the full annotation list, edit existing notes, or create new ones right from the timeline
+* **Filter by tag** to focus on specific event types and hide the rest
+
+## Tag-Based Organization
+
+Use the tag filter to quickly analyze how particular categories of events impact your metrics. Focus on just Marketing campaigns, just Product releases, or any combination of tags that helps you tell your story.
+
+[Learn more →](https://docs.mixpanel.com/docs/features/annotations.md)
+
+If you have any questions or need assistance, please reach out to our [Support Team](https://mixpanel.com/get-support).
+
+**2026-01-27**
+
+## Data Volume Monitoring Default On for New Enterprise Customers
+
+![Toggle graphic representing Data Volume Monitoring turned on by default](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/dvm-default-on.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=bc594dd188adf63a326ebfaf42d9d1a3)
+
+New Enterprise accounts now have Data Volume Monitoring (DMV) enabled by default. Enterprise projects automatically monitor event volume, detect sudden or significant spikes, and notify admins so they can take corrective action quickly. No manual setup is required during project.
+
+You can enable or disable DMV at any time from Lexicon > Data Volume Monitoring.
+
+Learn more about DMV and configuration options in our [documentation](https://docs.mixpanel.com/docs/data-governance/data-volume-monitoring.md).
+
+**2026-01-26**
+
+## Retiring /decide Endpoint Used in Older Mixpanel SDK Versions
+
+> [!WARNING]
+>
+> The infrastructure for the `/decide` endpoint (officially deprecated in April 2026) was fully decommissioned in August 2026.
+
+Starting April 2026, we will be fully retiring the `/decide` endpoint, which was used in older versions of Mixpanel SDKs. We began deprecating this in 2022; newer SDK versions no longer rely on it.
+
+**If you’re running an SDK version from 2022 or earlier, please review the details below.**
+
+## How to check your project's current SDK Version:
+
+1. In an Insights Report, select "All Events" as your primary metric
+2. Break down by ["Mixpanel Library" and "Library Version"](https://docs.mixpanel.com/docs/data-structure/property-reference/default-properties.md) event properties
+
+Tip: You can find a list of all Projects in your Organization in [Organization Settings > Projects](https://docs.mixpanel.com/docs/orgs-and-projects/managing-projects.md#viewing-project-information), and use the above check to confirm which SDK and versions are in use.
+
+## Mobile SDKs
+
+The `/decide` endpoint controlled whether [Legacy Automatically Tracked Mobile Events](https://docs.mixpanel.com/docs/tracking-methods/sdks/ios.md#legacy-automatically-tracked-events) `$ae_first_open`, `$ae_updated`, `$ae_crashed`, `$ae_session`, and `$ae_iap` were enabled or disabled for a Mixpanel Project.
+
+If you currently collect these events and your Mobile SDK version does not meet the minimum versions listed below, your application will stop tracking the Automatic Mobile events after April 2026. To keep collecting the Automatic Mobile events, please complete the following:
+
+1. **Update to at least the minimum SDK** **versions listed below** and
+2. **Explicitly enable this tracking in your initialization code via `trackAutomaticEvents`**
+
+Minimum Version and Guides:
+
+* **Android:**  [v7.0.0+](https://github.com/mixpanel/mixpanel-android/releases/tag/v7.0.0) | [Initialization Guide](https://docs.mixpanel.com/docs/tracking-methods/sdks/android#library-configuration)
+* **React Native:** [v.2.0.0+](https://github.com/mixpanel/mixpanel-react-native/releases/tag/v2.0.0) | [Initialization Guide](https://docs.mixpanel.com/docs/tracking-methods/sdks/react-native#library-configuration)
+* **iOS (Objective-C):** [v.5.0.0+](https://github.com/mixpanel/mixpanel-iphone/releases/tag/v5.0.0) | [Initialization Guide](https://docs.mixpanel.com/docs/tracking-methods/sdks/ios.md#library-configuration)
+* **iOS (Swift):** [v.4.0.0+](https://github.com/mixpanel/mixpanel-swift/releases/tag/v4.0.0) | [Initialization Guide](https://docs.mixpanel.com/docs/tracking-methods/sdks/swift#library-configuration)
+* **Flutter:** [v.2.0.0+](https://github.com/mixpanel/mixpanel-flutter/releases/tag/v2.0.0) | [Initialization Guide](https://docs.mixpanel.com/docs/tracking-methods/sdks/flutter#library-configuration)
+
+## JavaScript (Web) SDK
+
+If your JavaScript SDK version is older than the minimum version below, there will be no functionality change; however, your application will begin receiving `410` Response Error Codes from this endpoint. We strongly recommend updating to the minimum version below.
+
+Minimum Version:
+
+* **JavaScript:** [v.2.45.0+](https://github.com/mixpanel/mixpanel-js/releases/tag/v2.45.0)
+
+If you have any questions or need assistance with checking your Mixpanel Project's SDK versions, you can reach out to [Mixpanel’s Support Team](https://docs.mixpanel.com/docs/response-times.md#contacting-mixpanel-support).
+
+**2026-01-20**
+
+## Mixpanel Data Inspector, now available for all Mixpanel JavaScript SDK users
+
+![Mixpanel Data Inspector browser extension listing tracked events as they fire](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/data-inspector-extension.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=fb4f451f0a6e0f9a808421d83e47b624)
+
+The Mixpanel Data Inspector Browser Extension is now available for all [JavaScript SDK users](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript), making it easier to debug issues and validate your Mixpanel implementation in real time, right in your browser. The extension can also now be used in each Chrome's DevTools window, enabling continuous usage even if the page refreshes.
+
+Get the improved extension today on [Chrome](https://chromewebstore.google.com/detail/mixpanel-data-inspector/camknfenboildigjgpmhojlcnejppooh) and [Firefox](https://addons.mozilla.org/en-US/firefox/addon/mixpanel-data-inspector/).
+
+For installation and usage instructions, see [Mixpanel Data Inspector documentation](https://docs.mixpanel.com/docs/tracking-methods/data-inspector.md).
+
+**2025-01-15**
+
+## 📱 Session Replay is now available for React Native
+
+![Session Replay playback of a React Native app, with a timeline of events alongside the recording](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/react-native-session-replay.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=89ba55d220ac4847c69243e86a3323c8)
+
+Now you can replay user sessions for React Native apps, bringing Session Replay to your cross-platform mobile development workflow. With React Native Session Replay, you can:
+
+* Answer the what and why in one place by moving seamlessly between reports and replays
+* Find what matters faster by filtering replays with trusted Mixpanel events, properties, or cohorts
+* Watch the complete user journey across your React Native iOS and Android apps
+
+Session Replay is free to try. Check out the resources below to get started!
+
+[View Docs →](https://docs.mixpanel.com/docs/session-replay)
+
+**2025-12-22**
+
+## Feature Flagging: Runtime Targeting
+
+![A feature flag rollout rule that filters at runtime for iOS users before applying a 50% rollout](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/runtime-targeting-filter.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=0824b3ca621026473c190e30674b2267)
+
+Use Runtime Targeting to evaluate feature flags using a live evaluation context, without storing data in Mixpanel.
+
+With runtime targeting, you can:
+
+* **Target instantly:** Evaluate flags using runtime properties like plan, device, or platform, or when they perform specific events tracked at runtime
+* **Stay accurate:** Ensure flag decisions always reflect a user’s current state
+* **Reduce overhead:** No persistence, no backfills, no user history required
+
+Ship more precise rollouts with runtime targeting. [Learn More →](https://docs.mixpanel.com/docs/featureflags#targeting-&-identity-management)
+
+Note: Runtime targeting is available as part of the Feature Flagging add-on for Enterprise customers. Reach out to your account team to learn more.
+
+**2025-12-17**
+
+## Updated Date Range and Metric Block Guardrails for Insights Reports
+
+To enable a great self-serve experience and quick queries, we have updated guardrails for Insights Reports as described below.
+
+## Updated Date Range Guardrails for 'All Events' and Line & Column Charts
+
+* For Line/Columns charts using “Hour” Unit, the report date range can be a maximum of 31 days
+* For Line/Columns charts using “Day” Unit, the report date range can be a maximum of 12 Months
+* For Insights Reports using “All Events”, the report date range can be a maximum of 93 days
+* For Insights Reports using “Cohort Over Time” with Line/Column charts, the report date range can be a maximum of 93 Unit Intervals (i.e., 93 Days for Day Unit, 93 Weeks for Week Unit)
+
+If your existing reports reach the guardrail, we recommend the following approaches to update your reports and receive the same analysis:
+
+* Combine events into [Custom Events](https://docs.mixpanel.com/docs/features/custom-events.md) or [Saved Behaviors](https://docs.mixpanel.com/docs/features/saved-metrics-and-behaviors.md), which are not subject to the 93-day “All Events” limit.
+* Utilize [Time Period Comparisons](https://docs.mixpanel.com/docs/reports/insights.md#time-period-comparisons) for year-over-year analysis.
+* Reduce the report date range, or create multiple reports with smaller date ranges in a single [Board](https://docs.mixpanel.com/docs/boards).
+
+## Updated Metric Block Guardrails
+
+Insights Reports will have a 40 metric/behavior block limit. This includes all metric and behavior blocks, such as hidden metrics and formulas.
+
+If you hit this limit, you can:
+
+* Migrate some metrics to a new report.
+* Utilize [Saved Formulas](https://docs.mixpanel.com/docs/reports/insights.md#save-formulas-for-re-use) if your report contains formulas.
+* Combine multiple events into [Saved Behaviors](https://docs.mixpanel.com/docs/features/saved-metrics-and-behaviors.md#simple-behaviors).
+
+If you have any questions or need assistance building a report, please don’t hesitate to reach out to our [Support Team](https://mixpanel.com/get-support).
+
+**2025-12-11**
+
+## Dynamic Config for Flexible Feature Rollouts
+
+Use dynamic config to update your application in real-time and target users with different experiences, without changing code, all from one JSON payload. With dynamic config, you can:
+
+* **Go beyond on/off:** Control UI, logic, and defaults with structured parameters
+* **Iterate faster:** Update configuration instantly without redeploys
+* **Deliver tailored experiences:** Serve different configurations to different users
+* **Reduce risk:** Adjust behavior in production with minimal blast radius
+
+Build more adaptable product experiences with dynamic config. [Learn More →](https://docs.mixpanel.com/docs/featureflags#types-of-feature-flags)
+
+Note: Dynamic config is available as part of the Feature Flagging add-on for enterprise customers.
+
+**2025-11-20**
+
+## Dynamic Segments
+
+![A table showing the top 12 operating systems as dynamic segments with average signups](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/dynamic-segments-table.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=659fe05dc15d996b617817cbaf0dbb32)
+
+You can now choose between Dynamic and Manual Segments in all reports and visualizations when you add Breakdowns.
+
+Dynamic Segments automatically stay up to date based on how your report is sorted as your data changes. With Dynamic Segments you can create reports like:
+
+* Funnels broken down by your top 5 app versions
+* Top 15 brands by weekly purchases
+* Bottom 10 pages by visits
+
+With added flexibility for Dynamic and Manual segments, you now have control over how segments update across your reports.
+
+**2025-11-20**
+
+## Expanded regional support for MCP
+
+![Banner announcing expanded regional support for Mixpanel MCP, with a globe icon](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/mcp-regional-support.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=492658c6fef8e8ac56ad269638d2c50a)
+
+## MCP Support for India and EU Projects
+
+The Mixpanel MCP Server is now available for projects hosted in India and the EU. Teams in these regions can now access the MCP server to talk with their data in natural language and democratize analytics across their organization, all while complying to local regulations.
+
+### Getting Started
+
+Organization administrators can enable MCP Server access in Settings > Organization > Overview.
+
+Learn more about the MCP Server and how to get started in our [documentation](https://docs.mixpanel.com/docs/mcp).
+
+**2025-11-14**
+
+## Session Replay: Heatmap Comparison Mode
+
+![Heatmaps of Control and Test Variant pages shown side by side in a Purchase Experiment comparison](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/heatmap-comparison.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=5a15bcdc863c6731cba75d7c25ca5133)
+
+## See engagement differences at a glance with side-by-side heatmap comparisons
+
+Now you can compare two Heatmaps (web only) side by side to see how user engagement differs across any cut of your data, including:
+
+* **Cohort:** Free vs. Paid
+* **Experiment Group:** Test vs. Control
+* **Browser:** Chrome vs. Safari
+* **Time:** Current quarter vs. Last quarter
+
+To get started, click `Compare` in the top-right corner of your Heatmap.
+
+With **Heatmap Comparison Mode**, it's easier than ever to validate design changes, spot patterns, and identify what drives better engagement, all within Mixpanel.
+
+Note: Heatmaps are currently only available on web.
+
+**2025-11-14**
+
+## Session Replay: Frustration Signals
+
+![Session Replay timeline with a Rage Click marker highlighted at 0:12](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/replay-rage-click.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=a6769cd50abd4e105cb42e0efe23b171)
+
+## Find user friction fast—view frustration signals in replays and analyze them in your reports
+
+Mixpanel now detects **Rage Clicks** and **Dead Clicks** automatically in Session Replay (web only), helping you instantly see where users experience friction.
+
+* **Rage Click:** When a user clicks the same spot multiple times in quick succession
+* **Dead Click:** When a user clicks an interactive element that produces no visible response
+
+These frustration signals are automatically tracked as events:
+
+* `[Auto] Dead Click`
+* `[Auto] Rage Click`
+
+You can analyze them in reports, funnels, and dashboards just like any other event data. Find the "why" behind drop-offs and fix issues before they impact more users.
+
+Note: Rage Clicks and Dead Clicks are currently only available on web.
+
+**2025-11-14**
+
+## Session Replay: AI Summaries
+
+![The Session Replay AI Summary panel describing a user's session and listing key actions](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/replay-ai-summary.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=7d2e390523d9ccac79bc174b475e656b)
+
+## Let AI do the watching for you with accurate summaries that help you understand the "why" instantly
+
+Skip the manual replay review. With **AI Summaries**, Mixpanel automatically highlights key moments and summarizes every session, helping you get the "so what" behind user behavior in seconds.
+
+Summaries appear right beside your replays, giving you an instant read on what happened and why. Powered by your governed event data, they're uniquely accurate, so you can trust the insights and move faster from understanding to action.
+
+**2025-11-13**
+
+## Filter at Item Level
+
+![A theme color picker for a segment in a chart legend](https://mintcdn.com/mixpanel-edb78807/qosfcyvqREDownRB/images/changelog/segment-coloring.png?fit=max\&auto=format\&n=qosfcyvqREDownRB\&q=85\&s=97d34573911f658579ebab1f52e29634)
+
+Mixpanel now allows you to choose “Matching items” to filter and aggregate only the list elements that meet your condition. Previously, when filtering on list properties like cart, filters used to apply to the entire list — not the individual items inside it. For example, if you filtered for cart.category = Garden, Mixpanel would include the entire cart’s revenue if just one item was from Garden, even if the rest were not.
+
+For example, if you filter on cart.sale\_price > 25 and were aggregating by taking the sum of cart.price then the sum would only be on elements that have cart.sale\_price > 25.
+
+**2025-11-04**
+
+## Connect Your LLM Metrics to Mixpanel with Langfuse
+
+![Mixpanel and Langfuse logos above a board that tracks AI agent cost per user](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/langfuse-integration-board.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=ff717e48119093e38400abc68428fbeb)
+
+We're excited to announce our integration with [Langfuse](https://langfuse.com), the open-source LLM engineering platform. Now you can automatically sync your AI application metrics from Langfuse directly into Mixpanel.
+
+This integration brings three new event types into Mixpanel:
+
+* **`[Langfuse] Trace`** - Complete LLM interactions with cost, latency, and observation counts
+* **`[Langfuse] Generation`** - Individual model calls with token usage and performance metrics
+* **`[Langfuse] Score`** - User feedback and quality evaluations
+
+Answer critical questions about your AI features:
+
+* How do AI interactions impact user retention and conversion?
+* Which users are driving the most LLM costs?
+* Does user feedback on AI outputs correlate with product engagement?
+
+**Set up in minutes:**
+
+1. Add your Mixpanel Project Token in Langfuse project settings
+2. Select your Mixpanel region (US, EU, or India)
+3. Enable the integration
+
+Data syncs automatically every hour with full historical backfill.
+
+[View full documentation →](https://docs.mixpanel.com/docs/tracking-methods/integrations/langfuse.md)
+
+Install our [Analytics for AI dashboard template](https://mixpanel.com/p/NaKPyubj6EuA4oV75taqrq) to see pre-built reports for adoption, cost analysis, performance metrics, and more.
+
+*Questions? Reach out to [Langfuse support](https://langfuse.com/support) or check the docs for setup details and troubleshooting.*
+
+**2025-10-13**
+
+## Feature Flagging — Precision control for every rollout
+
+![Feature Flags list showing status, flag type, tags, and daily usage for each flag](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/feature-flags-list.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=f093e42d98133380593c43e54dd0a363)
+
+Feature flagging gives teams fine-grained control over who sees what and when — so you can test new features safely, measure their impact, and roll out with confidence.
+
+**What's new:**
+
+* **Own every stage of your rollout:** Target specific audiences and ship with confidence. Start small, expand gradually, and stay in control at every phase of your release.
+* **Launch what matters, to who matters most:** Gate features by subscription tier, geography, or behavior — using dynamic Mixpanel cohorts that update automatically as users engage.
+* **Move fast without breaking things:** Safeguard reliability with kill switches, throttles, and instant rollbacks — plus audit trails, QA testers, and special role-based permissions to ensure stability and confidence at scale.
+* **One place to launch, learn, and grow:** Run roll outs and experiments, analyze results, watch replays and tie them directly to real user behavior — all without leaving Mixpanel.
+
+Ship safely and with clarity starting today. [Learn More →](https://docs.mixpanel.com/docs/featureflags)
+
+NOTE: Feature Flagging is available as a paid add-on for customers on the Enterprise plan. Reach out to your account team to learn more.
+
+**2025-09-26**
+
+## Mixpanel Data Inspector Browser Extension
+
+![Mixpanel Data Inspector browser extension listing tracked events as they fire](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/data-inspector-extension.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=fb4f451f0a6e0f9a808421d83e47b624)
+
+Validate your Mixpanel tracking implementation with a new browser extension that provides real-time visibility into events being sent from your website.
+
+**Why this matters**: Debugging tracking issues and validating implementation just became much easier. Instead of guessing whether events are firing correctly, you can now see exactly what data is being sent to Mixpanel in real-time.
+
+**What you'll see**: The Data Inspector shows events as they're sent from the Mixpanel SDK, complete JSON payloads you can copy and examine, and search functionality to quickly find specific properties across events.
+
+This enhancement streamlines the development and QA process, helping teams identify tracking issues before they reach production and ensuring data quality with greater confidence.
+
+Try out the extension today on [Chrome](https://chromewebstore.google.com/detail/mixpanel-data-inspector/camknfenboildigjgpmhojlcnejppooh) and [Firefox](https://addons.mozilla.org/en-US/firefox/addon/mixpanel-data-inspector/).
+
+For installation and usage instructions, see [Mixpanel Data Inspector documentation](https://docs.mixpanel.com/docs/tracking-methods/data-inspector.md).
+
+**2025-09-22**
+
+## Session Replay automatically appears in Event Metadata
+
+![An event's metadata card that now includes a recent Session Replay preview](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/event-metadata-replay.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=c3302e732e4df58453538d4546c799dc)
+
+Event details now include relevant Session Replays directly in Query Builder, Lexicon, and Event pages.
+
+**Why this matters**: Understanding the full context of when and where events occur just got much easier. Instead of manually connecting events to session replays, you'll automatically see the relevant replay footage right alongside your event data.
+
+**What you'll see**: When exploring any event, relevant Session Replays will appear directly in the event details view, giving you immediate visual context for user behavior.
+
+This enhancement makes Session Replay a powerful tool for data governance, helping teams understand their data with less manual work and more confidence.
+
+For more details on this feature, see [Session Replay in Event Metadata](https://docs.mixpanel.com/docs/data-governance/lexicon.md#session-replay-in-event-metadata).
+
+**2025-09-17**
+
+## Annotations, Now with Tags & Filters
+
+![Annotations panel next to a chart, with annotations filtered and labeled by tags](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/annotations-tags.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=9fc06992459974bf7e8ffe889ec760ee)
+
+Annotations let you add time-stamped notes so you can see metrics with context that matters to you. We’ve seen teams add valuable context about everything from product launches, marketing campaigns, outages, to holidays.
+
+Now, you can tag and filter Annotations, enabling you to review metrics against different layers of context. Curious how your Marketing initiatives have moved Signups? Or how all the launches for a specific team have moved a KPI? Annotations with tags and filters makes this easy.
+
+**What's new:**
+
+* **Tag & Filter:** Add tags to your Annotations to categorize them and filter in your report so you only see what's relevant.
+* **New Annotations sidebar:** See all annotations for your report’s date range in one place.
+* **Annotations on all chart types:** Previously, Annotations were restricted to time-based charts. Now, you can access this valuable context from any of your reports.
+
+**2025-09-10**
+
+## Mixpanel Model Context Protocol (MCP) Beta
+
+![Banner showing an AI assistant answering a question about Sign Up data using Mixpanel MCP](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/mcp-beta-answers.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=3fb63e355514faab07b7cd0293577c2f)
+
+What if you could talk to your data using natural language? Now you can with Mixpanel MCP Server beta, democratizing analytics access across your entire organization.
+
+### How It Works
+
+The MCP Server serves as a bridge between AI tools (i.e., Claude) and your Mixpanel data. Connect your AI assistant and ask questions in plain English, such as "What's the retention rate for users who completed onboarding?" or "Show me our top converting events this quarter".
+
+### Key Benefits
+
+Chat with your data like your most helpful coworker. Improve time-to-insight from "let me build you a dashboard" to "here is your answer". Empower non-technical team members to ask data questions without requiring analytics support.
+
+### Getting Started
+
+Organization administrators enable MCP Server access in **Settings > Organization > Overview**. Then connect your AI tool and start asking questions in natural language. [Learn more in our documentation](https://docs.mixpanel.com/docs/mcp).
+
+**2025-09-08**
+
+## Cohorts now in Lexicon
+
+![Navigation menu with Lexicon highlighted, showing where Cohorts now appear](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/lexicon-nav-cohorts.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=b017d8d3a4541f9b94e0ab754ffd7b8c)
+
+Cohorts have now been integrated into Lexicon, making it easier to manage and reference them alongside your other saved definitions like metrics, custom events, and custom properties.
+
+**2025-09-02**
+
+## Updated Billing & Data Retention: Simpler Pricing, Enhanced Privacy
+
+![Banner announcing updated billing and data retention, with a shield icon](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/billing-data-retention.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=401cd25d0660c59e05f8ec1a31847b74)
+
+We're making two important updates to improve your Mixpanel experience:
+
+We're transitioning to ingestion-time based billing. This change makes pricing more predictable and transparent—you'll be billed based on when data arrives in Mixpanel, eliminating confusion around backdated events and making it easier to track your usage in real-time.
+
+We're updating our default data retention period to 2 years. This change reflects our commitment to data privacy and security best practices, ensuring your customer data is stored only as long as needed for meaningful analysis.
+
+These changes take effect on September 1, 2025. You can see if your account is on ingestion time billing in [Organization Settings](https://mixpanel.com/settings/org/plan).
+
+If you have specific retention needs beyond 2 years, please contact your account team to discuss custom retention options.
+
+**2025-08-22**
+
+## Expand Event Images in Context Panel
+
+![Event image expanding inside the context panel](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/event-image-expansion.gif?s=16b6b0aaf1bd7392363585e1b0775801)
+
+Expand images in Query Builder's context panel for a clearer view. When hovering over the event name, you can click associated images to easily view without leaving Query Builder.
+
+Whether you're validating an event property or reviewing metadata details, expanded images give you the full picture without breaking your flow. No more switching tabs or guessing from a thumbnail.
+
+**2025-08-18**
+
+## Growth customers can now buy custom volumes of session replay
+
+![Banner announcing more session replays available on Growth plans](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/growth-custom-session-replay.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=9204882a60f8c8f84fccbae5982ae131)
+
+Growth customers can now buy custom volumes of Session Replay in addition to their 20k free replays!
+
+You've asked and we've answered: using more than 20k monthly replays is core to understanding your users. Growth customers can now purchase up to 500K monthly / 6M annual replays directly online.
+
+To purchase more replays:
+
+* Existing customers: you can manage your plan directly, including purchasing additional replays, from the pricing page or from your organization details page.
+* New customers: during your plan purchase, you can now directly add additional replays as you build your plan.
+
+You can view Session Replay pricing in our [plan builder](https://mixpanel.com/settings/org/plan?show-modal=plan-builder\&pb-step=session-replay). For questions about billing, check out our documentation [here](https://docs.mixpanel.com/docs/pricing#how-mixpanel-pricing-works)
+
+**2025-08-13**
+
+## 📱 Session Replay is now available for iOS and Android
+
+![A Session Replay of a mobile app shown on a phone, next to the list of replays](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/mobile-session-replay.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=a7061f7dbfcc683ad50d604c26ddfdfa)
+
+Now you can replay user sessions for web and mobile (iOS + Android), all in one unified platform alongside your analytics. With Mobile Session Replay, you can:
+
+* Answer the what and why in one place by moving seamlessly between reports and replays
+* Find what matters faster by filtering replays with trusted Mixpanel events, properties, or cohorts
+* Watch the complete user journey for web, iOS, and Android
+
+Session Replay is free to try. Check out resources below to get started!
+
+[View Docs →](https://docs.mixpanel.com/docs/session-replay)
+
+**2025-08-11**
+
+## Metric Trees
+
+![A Metric Tree canvas linking a top-level metric to supporting metrics, with an annotations panel on the right](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/metric-tree-canvas.gif?s=b2aff87ad5b4779270714c489d3c77e1)
+
+Metric Trees gives you a complete picture of what drives success, helping you make data backed decisions in the context of your growth strategy.
+
+With Metric Trees, you can:
+
+* **Rally around KPIs:** Align leaders to contributors on how every initiative ladders up to impact
+* **See impact instantly:** Spot what’s changed, and why, from inputs to outputs
+* **Create accountability:** Assign clear owners to each key metric and track progress
+* **Adapt with your strategy:** Keep your tree up-to-date as priorities shift
+* **Drive action:** Jump from metrics to contextual reports, discuss in real time, and log insights for traceability
+
+Map your path forward and drive meaningful growth. [Learn More →](https://docs.mixpanel.com/docs/metric_tree.md)
+
+NOTE: Metric Trees add-on is available for customers on the Enterprise plan. Reach out to your account team to learn more.
+
+**2025-08-11**
+
+## Experimentation Reporting 2.0 - Trusted Insights, Maximum Impact
+
+![Experiment report with a Ready for Review status, hypothesis, health, and primary metric results](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/experiment-report-results.webp?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=34788517dd1f0a6234e1a1d1528af036)
+
+With Mixpanel’s new Experimentation Reports, you can monitor every experiment with any Mixpanel Metric — business, performance, or behavioral — and ensure you’re making decisions based on statistically significant results.
+
+**What’s new:**
+
+* **All metrics supported:** Measure impact on any new or existing Mixpanel metric
+* **Decisions you can trust:** Analyze multi-variant experiments with robust statistical significance.
+* **Diagnose results:** See the “why” with integrated experiment data in your behavioral analytics flow.
+* **One place for all your experiments:** View and filter all active and past experiments, their results, and decisions made.
+* **See the complete picture:** Link results with user behavior, cohorts, and session replays for the complete picture.
+
+**Test, learn, and innovate faster** — all in one solution for turning data into confident decisions. [Learn More →](https://docs.mixpanel.com/docs/experiments)
+
+NOTE: Experimentation Reporting is available as a paid add-on for customers on the Enterprise plan. Reach out to your account team to learn more.
+
+**2025-08-10**
+
+## Save Column Widths in Tables
+
+![Insights table with a column border being dragged to resize and save column width](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/column-widths.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=05e89f6fdb31415c2ad204c72ecb7f6d)
+
+Create stakeholder-ready reports that are polished and clear. You can now save custom column widths for the segments in table visualizations so your data always looks the way you want it to.
+
+Whether you're analyzing top-performing pages by URL or error rates by message content, you can resize segments to see the full value and save that setting. No more clipped text, and no need to reformat every time you open a report or board.
+
+**2025-08-05**
+
+## Saved Metrics
+
+![The metric picker showing saved funnel and retention metrics, with a preview of one selected metric](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/saved-metrics-picker.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=1f2cc11a7ea86e87324d82c42c38a941)
+
+Saved Metrics lets you standardize and reuse your KPIs throughout Mixpanel. No more data inconsistencies or wasted effort. Saved Metrics empowers your entire organization to define your most important metrics.
+
+What’s new with Saved Metrics:
+
+* **Standardize Definitions:** Define and save a metric definition once
+* **Share Metrics:** Share your saved metrics with specific teams, individuals, or across your entire project to ensure everyone is using the same metric
+* **Reuse Across Workflows:** Apply saved metrics across your reports, boards, and other Mixpanel features. Save time by using the source of truth.
+* **Update with a Click:** When a metric's definition changes, update it once and those changes will automatically reflect everywhere the metric is used.
+* **Clear Context:** Automatically see more details about what’s in a metric definition before you select it
+* **Multi-Group Analysis:** For customers with the Groups Add-on, you can now analyze metrics across different groups in the same report. More details [here](https://docs.mixpanel.com/docs/data-structure/group-analytics).
+
+Saved Metrics enables your team to move faster, make more informed decisions, and focus on what truly matters: driving impactful business outcomes.
+
+Learn more in our documentation [here](https://docs.mixpanel.com/docs/features/saved-metrics-and-behaviors.md).
+
+Plan Availability: Saving Metrics is available on all plans. Sharing Saved Metrics is available on Growth and Enterprise Plans only. Saved Metrics are also compatible with purchased add-ons.
+
+**2025-07-30**
+
+## Heatmaps for Web
+
+Now available in Mixpanel: Heatmaps, a better  way to visually understand your customers.
+
+Quickly see where users are clicking (and where they aren’t), spot friction points, and identify hot spots and dead zones at a glance. Use these insights to optimize page layouts, CTAs, and content based on real user interactions.
+
+Heatmaps come included with Session Replay and are easy to enable - just change one line of code ([Read more](https://docs.mixpanel.com/docs/session-replay/heatmaps.md)). **Don’t have Session Replay enabled yet?** [Learn more](https://docs.mixpanel.com/docs/session-replay), or reach out to your account team to get started.
+
+**2025-07-15**
+
+## Customize Your Project Homepage
+
+![A Board set as the project homepage, titled Company Metrics, with the Home badge](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/home-board-customization.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=6fab547465316aebbbf84babc3e831b1)
+
+Tailor your Mixpanel experience to suit the needs of your organization. Now, project admins can set any Board in the project as the default project homepage. This means a personalized and productive start for every employee logging into Mixpanel.
+
+Since Mixpanel Boards are incredibly flexible, you can craft a homepage that suits your project. Here’s how a dedicated Homepage Board can improve your team's workflow:
+
+* **Access Key Information:** Direct your team to important documentation, onboarding guides, or key project data.
+* **Streamline Onboarding:** Guide new users to intro reports and content that’s specific to your organization.
+* **Highlight KPIs:** Put key KPIs front and center for your team by adding them to the Homepage Board.
+
+Users with the project admin role can configure the project's homepage in Project Settings. Removing the Homepage Board reverts the project to the default Mixpanel Home.
+
+**2025-05-19**
+
+## Track key AI metrics
+
+![The AI Company KPIs template card, a set of reports for measuring AI product engagement](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/analytics-for-ai-template.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=d83ea802cb8b36e80b2472d4beb05f9b)
+
+When building AI products and features, we want to help you measure impact and effectiveness. You need clear answers to questions like:
+
+* Are customers even using my chatbot?
+* How much value do they get from AI outputs?
+* Do improvements to my agent drive higher retention?
+
+Our new template helps you answer these questions quickly. Get a dashboard with proven AI metrics up and running with a few clicks, so you can start understanding how AI impacts user and business outcomes.
+
+Learn how to set up templates in our [help docs](https://docs.mixpanel.com/docs/boards/templates.md).
+
+**2025-04-22**
+
+## Optimized Funnel Re-entry
+
+When Optimized Re-entry mode is enabled, we actively evaluate all funnel entry attempts - even if the user’s previous funnel is still in progress. This allows us to capture potential conversions which might occur from subsequent entries, maximizing total conversions. If any user funnel entries within the report date range result in a conversion, we count the user as converted.
+
+With this mode, we are able to answer
+
+* How many unique users converted irrespective of if it was their first attempt or not?
+* How many total conversions were there, while counting simultaneous ongoing funnels?
+* Which webpages led to drop-offs?
+
+Learn more in our [help docs](https://docs.mixpanel.com/docs/reports/funnels/funnels-advanced.md#optimized-re-entry)
+
+**2025-04-16**
+
+## Global Sidenav
+
+![The new global sidebar navigation listing Home, Discover, Events, Users, Lexicon, and Cohorts](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/global-sidenav.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=9bec9c0da3491bb04844a409cd915995)
+
+We’ve reorganized Mixpanel’s navigation into a persistent left-side panel to make getting around simpler and more intuitive. Here’s what’s new:
+
+* **More Screen Space:** We’ve removed the top navigation bar to give you more space to work.
+* **Effortless Navigation:** All your navigation is now on the left - making it easier to switch projects, create new content, and access Events, Users, Lexicon, and Cohorts seamlessly.
+* **Always Accessible:** The navigation panel is always available as your navigate through Mixpanel - making it easier to get around.
+
+How it’s organized:
+
+* **Top:** Project switching, creating new content, search, and quick links to Events, Users, Lexicon, and Cohorts
+* **Middle:** Boards - grouped into Pinned, Favorites, and Your Boards
+* **Bottom:** Settings, Help, and advanced reporting features.
+
+**Keyboard shortcuts:** `CMD + K` Open search, \`\`\` Expand or collapse the side navigation, `Esc` Close a report to return to your Board
+
+**2025-03-27**
+
+## Enforce better governance with Data Standards
+
+![Event Standards settings for event name format, descriptions, owner, and image requirements](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/data-standards.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=1024473420af3b03b0eb5ba3cd0aea7a)
+
+### **Enforce better governance with Data Standards**
+
+We’ve made it easier than ever for teams to enforce trustworthy, consistent data with our new Data Standards feature — now available for Enterprise customers. This update empowers Data Governors to define event naming and metadata requirements for their projects, and instantly spot events that don’t comply.
+
+The new Data Standards feature includes:
+
+* **Custom Rules**: Define rules for naming conventions, event owners, descriptions, and uploaded images — all from the new Data Standards tab in Lexicon.
+* **Compliance Statuses in Lexicon**: Events are automatically evaluated and flagged as compliant or non-compliant, with visual indicators for events that are misnamed or missing metadata
+* **Filters for Fast Cleanup**: Quickly surface and fix non-compliant events using a new, dedicated filter view in Lexicon
+
+Data Standards gives Data Governors peace of mind — and makes it easier for everyone else to trust, explore, and analyze clean, reliable data.
+
+This feature is available exclusively for Enterprise plans. Learn more in our documentation [here](https://docs.mixpanel.com/docs/data-governance/data-standards.md).
+
+PS: Up next is automation! We’re exploring ways to apply automated actions when your Data Standards are met or violated — such as auto-hiding non-compliant events, or automating Event Approval. Interested in early access? Reach out to your Mixpanel Account Manager today.
+
+**2025-03-25**
+
+## Mirror Sync Mode for Redshift Warehouse Connectors
+
+[Mirror](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors#mirror) — a sync mode keeps your data in Mixpanel fully in sync with any changes that occur in the warehouse — is now generally available for the [Redshift Warehouse Connector](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors).
+
+With Mirror, any time data is modified in your underlying warehouse table, that change is automatically reflected in Mixpanel through change data capture (CDC). You can iteratively implement, rename or remove columns, or reconcile transactions in your warehouse without any worry of data divergence in Mixpanel. This sync enables accurate analysis for all data types, including business data that changes often such as purchases.
+
+The Redshift Warehouse Connector is an add-on for Enterprise plans. Contact your account team to inquire about access
+
+**2025-02-10**
+
+## New features for enhanced B2B account analytics!
+
+!\[New features for enhanced B2B account analytics!]\(/images/changelog/B2B - Summary.png)
+
+[Two new features built for B2B analysis](https://docs.mixpanel.com/docs/data-structure/group-analytics#how-is-b2b-company-analytics-different-than-group-analytics) are now available for customers with the [Group Analytics](https://docs.mixpanel.com/docs/data-structure/group-analytics) add-on! You can now improve adoption and reduce churn risk by monitoring strategic accounts with out-of-the-box **Account Profiles** and **Activation Metrics**.
+
+You can now answer questions such as:
+
+* Who are the power users within our strategic accounts?
+* How active are users within our strategic accounts?
+* How are users within our strategic accounts flowing through our activation funnels?
+* What are potential upsell opportunities for our strategic accounts?
+
+To access the new features, customers will need the Group Analytics add-on. In addition, you will need to turn on the advanced B2B Account Analytics functionality, steps for which are [here](https://docs.mixpanel.com/docs/data-structure/group-analytics#setup-b2b-company-key).
+
+Once done, [Account Profiles](https://docs.mixpanel.com/docs/data-structure/group-analytics#company-profiles) will automatically be created per each account, and can be accessed in the Users tab. You can also share Account Profiles with key stakeholders for simple account health reporting, such as Sales teams, Customer Success teams, and executives.
+
+To identify your [Account Activation Metrics](https://docs.mixpanel.com/docs/data-structure/group-analytics#activation-metrics), head over to an insights report and use the new computed property now available: **Number of users who did… (then select an event)**. This property makes it easy to create reports to track account activation, i.e., their adoption progress as an account.
+
+***
+
+We have also deprecated the Revenue App as of Dec. 31, 2024. Thanks to our recently released [Revenue Analytics](https://docs.mixpanel.com/changelogs.md#2024-10-08), you can rebuild this report (and more) and save anything you create to dashboards. This [help document](https://docs.mixpanel.com/docs/features/revenue-analytics.md#metrics-definitions) guides you through step-by-step.
+
+\*Requires ingesting revenue data from [Data Warehouse Connectors](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors).
+
+**2025-02-04**
+
+## Introducing Autocapture from Mixpanel
+
+![Autocapture announcement banner](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/auto-capture.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=f18502dc6c4ecc2f9bf2b21b954fea75)
+
+Introducing Autocapture from Mixpanel! With just a single code snippet, you can now track common events like pageviews, button clicks, and form fills without custom code, enabling you to get started with analytics in less than 2 minutes.
+
+Mixpanel’s Autocapture is a great starting point for analytics, getting you to critical user insights quickly. It’s also designed to work well in tandem with precision tracking — so you can go deeper and add more refined tracking over time.
+
+Learn more about Autocapture and setting it up in Mixpanel [here](https://docs.mixpanel.com/docs/tracking-methods/autocapture.md).
+
+**2025-02-04**
+
+## Our Growth plan just got 100x more generous
+
+![Banner announcing 1M free monthly events on the Growth plan](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/1million-free-events.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=7fb7f511f9ca52c0d75bd4b047eefab2)
+
+No more getting stuck on arbitrary feature limits—get 1M monthly events free on Mixpanel’s Growth plan by simply putting down a credit card. Powerful analytics, unlimited reports, 20K session replays, cohorts for behavioral segmentation, and more… now starting at the affordable price of free.
+
+Read more on our [blog](https://mixpanel.com/blog/mixpanel-pricing-1m-free-events-autocapture/), and check out our new pricing [here](https://mixpanel.com/pricing/).
+
+**2025-01-31**
+
+## Watch replays for any event — even backend events
+
+![The Replays panel with the Enable Stitching toggle on, linking backend events to a user's session](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/replay-stitching-toggle.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=bc9c25511773982fbad2271334a0a640)
+
+### **Watch replays for any event—even server-side**
+
+Coming soon on all plans, exclusively at Mixpanel: **Server-Side Stitching**!
+
+Session Replays now work for **all** your data, not just client-side or front-end events. That means you can jump straight from reports to replays, even for events tracked via APIs, sent from your data warehouse, or sent from the server-side.
+
+Here’s what’s new:
+
+* **Replays for your most important events** like purchases or signups—events typically tracked server-side or sent from the data warehouse. Now, you can see exactly what users did leading up to those moments.
+* **No more dead ends** – Product teams track data in many ways, and now, instead of hitting empty playlists for many of your events, you can watch replays seamlessly across all data sources.
+* **Complete view of the user journey** – Diagnose issues, optimize funnels, and improve your product experience with replays that work across client-side **and** server-side data.
+
+With **Server-Side Stitching**, you get a **fuller picture of user behavior**, helping you better diagnose issues, optimize funnels, and hone your product.
+
+This feature is **only available with Mixpanel**—no other session replay provider offers this level of visibility.
+
+You can learn more in our documentation [here](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript/javascript-replay.md#server-side-stitching).
+
+**2025-01-21**
+
+## Mixpanel for Startups now provides over \$150k in value
+
+![Mixpanel for Startups banner with the tagline Where startups grow](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/startup-program-banner.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=6fd5e38e193b9a55b540c268e865367d)
+
+The [Mixpanel for Startups](https://mixpanel.com/startups/) program has been revamped to ensure founders and product teams have the tools they need to build and scale, from day one.
+
+Eligible companies receive their first year of Mixpanel free on the Startup Plan — a new plan designed exclusively for participants in the program. This includes:
+
+* Advanced analytics capabilities
+* No feature gates
+* 500K Session Replay recordings
+* 1B annual events
+* Unlimited team seats
+* World-class support
+* And more!
+
+The new offer is worth over \$150k in value and startups who meet the eligibility criteria are welcome to [apply here](https://mixpanel.com/startups/).
+
+Note: The Startup Plan is not eligible for BAAs or MSAs. Additional details can be found in our [docs here](https://docs.mixpanel.com/docs/pricing/startup-program.md).
+
+**2024-12-19**
+
+## Pin Filters to Boards
+
+![The filter settings menu for a pinned board filter, with the option to limit values to the selection](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/pinned-filter-settings.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=4d534e075e6fec6bba3243fd6746ed8e)
+
+Mixpanel has new customization options for the filters applied to your Boards. These Board-wide filter settings give you more control and flexibility over how people interact with your Boards.
+
+Board-wide filter settings:
+
+* Limit Filter Values: Improve Board clarity by limiting the number of filter values displayed. This is particularly helpful when you have a filter with a large number of values, allowing you to show only the most relevant options. For example, limit a "Country" filter to only include countries within a specific region.
+* Start Filter with Nothing Selected: Guide users towards specific filtering options by pinning a filter option to the top of a board without applying any filter values. This gives anyone using the Board quick access to a filter without automatically updating the data in the Board for all users. For example, pin a "Region" filter to a board with nothing selected. By default, users will see global data and will have quick access to filter the reports down to a particular region.
+
+Note: Currently available only for enterprise plans.
+
+**2024-12-02**
+
+## Session Replay is now available on Free and Growth plans
+
+![Announcement graphic for Session Replay, now available on all Mixpanel plans](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/session-replay-plans.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=8348cf518895ef03857db96f42c9a3f8)
+
+Session Replay is now available on Free and Growth plans!
+
+* Customers on the Free plan have access to 10k free replays per month.
+* Customers on the Growth and Enterprise plans have access to 20k free replays per month.
+* Additional custom volumes of Session Replay are available as an add-on purchase for Enterprise plans.
+
+To access free replays, customers will need to ensure they’re on the latest Mixpanel plans.
+
+For customers on an existing Free plan:
+
+* Switch your plan to the latest Free plan, which includes 1M monthly events and 10k session replays. You can make this switch directly from the pricing page.
+
+For customers on an existing Growth plan:
+
+* You’re on the latest plan if you purchased or edited your plan after April 2024. If you’re not sure if you’re on the latest plan, you confirm on the pricing page - if you see ‘Make the Switch’ on the Growth plan, then you are on an older version.
+* You can make the switch to our latest plan directly from the pricing page.
+
+Enterprise customers should contact their account manager to determine their plan status.
+
+Read more about Session Replay in our [docs here](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript/javascript-replay.md).
+
+**2024-11-14**
+
+## Add verification tags to your data
+
+![The event picker with a verified badge, and a tooltip showing who verified it and when](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/verified-event-tooltip.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=fadb589ba0b76e45324609dc4760b8d1)
+
+Introducing Verified Content!
+
+We’ve now made it easy for teams to identify and use “verified” metrics, events, and formulas confidently. This feature helps governors mark vetted content, making it crystal clear which metrics are trusted across the organization.
+
+The new Verified Content feature includes:
+
+* Badges in Lexicon: We've added a badge next to verified Events, Behaviors, Formulas, and Custom Events
+* Verification Context: Hovering over badges displays who verified the item and when, adding accountability and transparency
+* Verification Button in Details Page: On each item’s details page, you can verify it with a single click
+* Dedicated Category in Query Builder: We introduced a Verified category in Query Builder so users can quickly filter to see only trusted content
+* Verified Badge in Query Builder Context Panel: In the footer of the Query Builder’s context panel, the verified badge shows up, reassuring users that they’re working with golden metrics
+
+You can learn more in documentation [here](https://docs.mixpanel.com/docs/data-governance/lexicon.md#verify-data)
+
+Note: this feature is available only for enterprise plans currently.
+
+**2024-10-11**
+
+## India Data Residency for Mixpanel
+
+![India Data Residency announcement showing a database pin over a map of India](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/india-data-residency.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=43373cd1e5a453c7df6bb78152bf603d)
+
+Like our EU Data Residency, Mixpanel's India Data Residency helps you process, protect, and manage personal data securely and according to local requirements.
+
+Our Data Residencies are overseen by our dynamic Global Privacy Program, which is a dedicated team at Mixpanel monitoring trends and developing solutions to ensure that Mixpanel can meet your privacy and data transfer needs, now and in the future.
+
+Read more on our Blog: [https://mixpanel.com/blog/india-data-residency/](https://mixpanel.com/blog/india-data-residency/)
+
+**2024-10-09**
+
+## Choose colors for your segments
+
+![The color picker for a segment, shown from the chart legend](https://mintcdn.com/mixpanel-edb78807/qosfcyvqREDownRB/images/changelog/segment-coloring.png?fit=max\&auto=format\&n=qosfcyvqREDownRB\&q=85\&s=97d34573911f658579ebab1f52e29634)
+
+Mixpanel now allows you to select the colors of various segments in your reports. You can choose the color for a particular segment by clicking the legend at the top of the chart. Choose between colors that exist in the theme, or choose an entirely separate color.
+
+Some common uses for this:
+
+* Highlight a particular segment for emphasis
+* On boards with the same breakdown repeatedly, set the colors for segments so they can be aligned across the board
+
+Color selection is available on both boards and reports, so you can easily update the segment colors for a report on a board as well. You can learn more in documentation [here](https://docs.mixpanel.com/docs/features/chart-customization.md#segment-coloring)
+
+Note: this feature is available only for enterprise plans currently.
+
+**2024-10-09**
+
+## Set units for your metrics
+
+![The metric unit menu, with options for unit, abbreviation, and decimals and a live preview](https://mintcdn.com/mixpanel-edb78807/qosfcyvqREDownRB/images/changelog/metric-units.png?fit=max\&auto=format\&n=qosfcyvqREDownRB\&q=85\&s=b4d8534a856765e64c070e4488caec89)
+
+Mixpanel now allows you to set the units for each of your metrics. You can set the unit, the precision, and whether or not you want an abbreviated value. This gets updated for tooltips as well as in the table below the chart.
+
+Some common uses for this:
+
+* Create a % based formula, and add the % unit so it's clear what the metric is measuring
+* Revenue based metrics, adding a \$ symbol to know what currency is involved
+
+You can also save the unit to a formula so that future uses of that formula will already be configured with the right unit. You can learn more in documentation [here](https://docs.mixpanel.com/docs/features/chart-customization.md#metric-units)
+
+Note: this feature is available only for enterprise plans currently.
+
+**2024-10-08**
+
+## Mixpanel Revenue Analytics
+
+Mixpanel now helps you analyze the impact of your product and marketing initiatives on your key company revenue metrics. You can now answer questions like
+
+* How much new revenue has been generated by this product launch? Has it grown by more than 5%?
+* Why has LTV/CAC reduced, i.e why has cost of acquiring a valuable customer gone up? Which user segments are driving this?
+* Which product SKUs is contributing to the most upsell revenue? Is NRR (net revenue retention) also going up accordingly? Does it differ by company size?
+
+Irrespective of whether you have a transaction-based business model or a subscription-based business model, you can measure and monitor your top metrics in Mixpanel. We have built the analysis capabilities and underlying data model to ensure the differences in business models are accounted for throughout, providing 100% accurate revenue metrics analysis. Check out our [help docs](https://docs.mixpanel.com/docs/features/revenue-analytics.md) to learn more about when and how to use these new capabilities.
+
+You can also read more about [why we’re launching Mixpanel Revenue Metrics](https://mixpanel.com/blog/introducing-mixpanel-revenue-analytics-ltv-arpu-roas/) on our blog.
+
+NOTE: Revenue analytics features are only available to customers who have [setup Mixpanel using Warehouse Connectors](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors)
+
+**2024-09-23**
+
+## Mixpanel in your language
+
+![Banner announcing that the Mixpanel UI is now available in multiple languages](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/multilingual-ui-banner.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=34563e443de422d0969ed0309777f75a)
+
+Mixpanel is now available to use in additional languages, including Français, Español, Português, 한국어, 日本語, 繁體中文, 简体中文, and Bahasa Indonesia. You can choose your language from the settings menu in the top right of the page.
+
+![A Mixpanel board displayed in Korean after switching the language in settings](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/localized-board-korean.gif?s=8b03e638c04df5ec39a6dd9b595a7ca4)
+
+Everything in Mixpanel other than events, properties, and named entities (such as board and cohorts) are translated. Mixpanel intentionally won't translate your data or named entities because you may attach your own meaning, and you have the ability to rename, or set a display name. If you have any feedback on translations, whether that is a missing translation or incorrectly translated words, please submit feedback to use [here](http://mixpanel.com/submit-feedback).
+
+**2024-09-11**
+
+## Mixpanel Session Replay is Now Available
+
+![The Session Replay player replaying a checkout flow, next to a list of recorded sessions](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/session-replay-player.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=4855740fb60ed9714aed1e5d78c34331)
+
+Mixpanel Session Replay is officially out of beta!
+
+With a unified platform for quantitative and qualitative insights, you can now make faster and more informed product decisions. Quickly pinpoint drop-offs in your funnels and instantly dive into replays to understand exactly why users get stuck. From improving conversions to driving team alignment with visual stories, Mixpanel Session Replay helps you watch and learn from your users.
+
+Note: this feature is currently available to enterprise plans only.
+
+Read more on our [blog announcement.](https://mixpanel.com/blog/mixpanel-session-replay/)
+
+**2024-07-17**
+
+## Pick time ranges down to the minute
+
+![A date range picker with start and end times set to the minute, above an hourly line chart](https://mintcdn.com/mixpanel-edb78807/qosfcyvqREDownRB/images/changelog/minute-granularity.png?fit=max\&auto=format\&n=qosfcyvqREDownRB\&q=85\&s=fc35166419940346a6528d10e734da4c)
+
+You choose date ranges that are specified up to the minute. If there's a metric that you want to drill in on for only a few hours, you can set your time range and see only that exact range. This saves you work from having to create a detailed time filter or custom property to do the same thing. Use this new feature to:
+
+* Look at a metric as a trend for under a day
+* Zoom into your data on trends
+* Share insights on a smaller timeframe without having to zoom in again
+
+This is supported for all chart types in Insights, Funnels, Flows and Retention.
+
+**2024-06-27**
+
+## Color Themes
+
+![Chart tab Themes panel with a color theme applied to a column chart](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/color-themes.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=365ccb50fe3aca0ac2356fd94bef524a)
+
+You can now set the color theme of your charts in Mixpanel. We have a few preset themes for you, but you can also create and save your own theme. You use a different theme for every report, and even have a dashboard with reports using different themes. You'll also be able to set a project wide default for color themes.
+
+You can learn more in documentation [here](https://docs.mixpanel.com/docs/features/chart-customization.md#theme-customization)
+
+**2024-06-27**
+
+## Axis Customization
+
+![Chart tab Axis settings for label, unit, threshold, and scale beside a column chart](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/axis-customization.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=e33cb5c6d04701aae163da25ade5509a)
+
+You can now customize the axes of your charts. Using this, you can build better dashboards and tell the story you want more easily. Any changes you make can be saved and will be reflected on the dashboard. To access these new options, go to the "Chart" tab of the query builder.
+
+You'll be able to:
+
+* create a secondary y axis on the right hand side to show data of different scales
+* determine the axis thresholds, so you can zoom in or out
+* add labels to make what you're measuring more clear
+* determine the unit and decimal precision of your axes
+
+You can learn more in documentation [here](https://docs.mixpanel.com/docs/features/chart-customization.md#axis-customization)
+
+**2024-06-18**
+
+## Know where you are with a persistent navigation panel
+
+![An Insights report with the persistent left navigation panel showing pinned boards](https://mintcdn.com/mixpanel-edb78807/qosfcyvqREDownRB/images/changelog/persistent-nav.png?fit=max\&auto=format\&n=qosfcyvqREDownRB\&q=85\&s=f5d7fdc16d8be4f2cd623812effc13ff)
+
+Now when switch between Boards or reports, you will always see the side navigation panel and keep your context. Your current Board will also be highlighted on the side as you're viewing a report within a Board. You'll be able to see where you are with respect to your Boards, and easily create a new Board, search, or go to Home.
+
+As part of these changes, the query builder has moved to the right of your screen. This allows for consistent placement of report tools, and makes access to report level controls easier. If you prefer to keep the query builder on the left side, you can press the button on the bottom right of the panel to switch it back to left. This setting will be persisted for any future visit to Mixpanel.
+
+As part of these changes we've also added keyboard shortcuts: \`\`\` to expand or collapse the side navigation, `Esc` to close out of a report and return the your Board.
+
+**2024-06-18**
+
+## Mirror Sync Mode for Warehouse Connectors
+
+Mirror is a new mode on Warehouse Connectors that keeps Mixpanel in perfect sync with your warehouse. Any time data is modified in your underlying warehouse table, that change is automatically reflected in Mixpanel through change data capture (CDC). You can iteratively implement, rename or remove columns, or reconcile transactions in your warehouse without any worry of data divergence in Mixpanel. This sync enables accurate analysis for all data types, including business data that changes often like purchases.
+
+Supported for BigQuery and Snowflake today. Contact your account team to get access.
+
+**2024-05-09**
+
+## Home
+
+![The Home page, with recent reports, key metrics, top boards, new events, and resources](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/project-home-page.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=de7c2a370b7d99db8c49d969f1468383)
+
+Home is the new landing experience in Mixpanel. It’s for you to jump back into your workflows and get a glimpse into what’s happening across your product and your project in Mixpanel.
+
+The main sections of Home includes:
+
+* **Your Recents**: your most recently viewed reports and boards
+* **Your Product**: this section is default populated with the top insights reports in your project, you can customize and change which insight report you’d like to display on Home
+* **Top Boards**: the most popular boards in your project
+* **Suggested Creators**: people in Mixpanel who are building boards and reports that we recommend checking out
+* **Recent Users**: a list of recently seen users on your product
+* **New Events**: a list of newly tracked events in your project
+* **Resources**: a list of resources that are also available in the top navigation
+
+**2024-05-09**
+
+## Column Chart Visualization
+
+![Column chart of purchases by payment method, grouped by day](https://mintcdn.com/mixpanel-edb78807/f8futtLpmSLP3U3y/images/changelog/column-chart.png?fit=max\&auto=format\&n=f8futtLpmSLP3U3y\&q=85\&s=1484d875212cc7038d204725b3674aa1)
+
+You can now view your time series as a column or stacked column chart in Insights report. You can use Column charts to:
+
+* Visualize and compare customer segments by behaviors or engagement over time
+* Compare product sales performance across different regions or customer types
+* Compare funnels or retention metrics
+* Visualize monthly new sign-ups, active users, and churn rates
+* Present financial trends and health over time
+
+Column charts give you another way to visualize your data. Column charts tend to be better when visualizing data over shorter time frames.
+
+**2024-04-08**
+
+## AI Chatbot and Search in Mixpanel Docs
+
+[Link to Demo](https://www.loom.com/share/3407a37ce1634f51b94b380c40c96306)
+
+Mixpanel has added AI to the search tool in our docs! Now, get instant AI answers to technical questions about Mixpanel, any time you’d like. Try it now with questions like:
+
+1. What should be the first event I track?
+2. How do I migrate off Google Analytics?
+3. How do I calculate time spent?
+4. How do I import Snowflake data?
+
+**2024-04-03**
+
+## Save and Reuse Funnel and Retention Behavior definitions
+
+[Link to Demo](https://www.loom.com/share/e84c62b2454d496b960fb0fdb09b9785)
+
+You can now save a funnel or retention behavior definition, and reuse it across your reports. This allows you standardize on a definition and feel confident in not missing any changes if you need to update a definition. This also saves time from not having to redefine your funnel or retention behavior for every report.
+
+Note that the [behavior](https://docs.mixpanel.com/docs/reports#behaviors) is saved, and not the [metric](https://docs.mixpanel.com/docs/reports#metrics), so you can use the same funnel to in your conversion rate metric, as well as your time to convert metric.
+
+You can save and share your behavior definitions just like a custom event or custom property. You'll be able to see all saved behaviors in Lexicon. See [docs](https://docs.mixpanel.com/docs/features/saved-metrics-and-behaviors.md) for more information on saved behaviors.
+
+**2024-04-03**
+
+## Plot Insights, Funnels, and Retention on the same chart
+
+[Link to Demo](https://www.loom.com/share/81c25f63005d4d0da8d06c1558ac1c70)
+
+You can now plot any funnel or retention metric in Insights, and you can plot any combination of them together. Insights is where you can see how any of your metrics are doing and how different metrics are doing side by side.
+
+With these changes you can now:
+
+* compare retention of different actions on the same retention curve chart
+* see how the conversion rate for different steps in a funnel trend over time in the same chart
+* see funnel and retention metrics in a table visualization of your board
+* use table, pie, stacked bar and stacked line visualizations for funnel and retention metrics
+* build a detailed table of funnel metrics in one space
+* plot different types of metrics on the same line chart
+* make formulas that use funnel and retention metrics
+
+You can see [here](https://mixpanel.com/p/FN3F4aWpunCKSuZNxQQz38) to see some examples of new types of reports you can now build in Mixpanel.
+
+**2024-03-27**
+
+## Ask your questions in natural language with Spark AI
+
+![Spark AI turning a natural-language question into a chart, with a Generate button](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/spark-ai-prompt.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=7b674b5d5512fce2ebce14cdd001b4a7)
+
+Spark is now available on Boards. Launch a Spark card and use it to ask any question in natural language. You’ll be able to iterate on the prompt and jump in to see what was produced.
+
+[Link to Demo](https://www.loom.com/share/d6d2919a4c0649d18c35a218cf343d0a)
+
+You can learn more in docs [here](https://docs.mixpanel.com/docs/mixpanel-agent.md).
+
+**2024-03-14**
+
+## Merge data from different events on-the-fly with Borrowed Properties
+
+[Link to Demo](https://www.loom.com/share/d45c325a7ee544a9965e90c3a5127257?sid=0cc8f226-72a4-4817-bd6d-13732a3b4237)
+
+Introducing Borrowed Properties, where you can ‘borrow’ a property from another event on-the-fly and leverage it for analysis as though you’ve tracked it all along. No re-tracking or complicated joins required.
+
+Here’s some scenarios where Borrowed Properties makes life a whole lot easier:
+
+### Merging data from client-side to server-side
+
+* **Scenario**: You want to understand which restaurant category leads to the most confirmed purchases.
+  * “Order placed” is a client-side event that has a property called restaurant category.
+  * “Transaction completed” is the server-side event of interest that you’d like to break down by restaurant category.
+* **Solution**: Borrow the restaurant category property from “Order placed” onto “Transaction completed” and poof! It’s like “Transaction completed” always had the restaurant category property.
+
+### Analyzing across two different teams
+
+* **Scenario**: One team created a “Speed Mode” feature that runs the app faster. There’s a “Speed Mode” event with the property Speed Mode Enabled.
+  * Another team wants to know how Speed Mode impacts how many pages are viewed. But the “Page View” event doesn’t have the Speed Mode Enabled property.
+* **Solution**: Borrow the Speed Mode Enabled property onto “Page View” and teams can instantly understand how page views differed when Speed Mode was turned on.
+
+All these use cases, without engineers needing to re-track data or develop complicated workarounds.
+
+Borrowed Properties is available for customers on Growth & Enterprise plans. For more information, check out our [help docs.](https://docs.mixpanel.com/docs/features/custom-properties.md#borrowed-properties)
+
+**2024-03-11**
+
+## Subscribe to Boards for ongoing notifications on metrics
+
+Boards are a useful tool to collect a series of reports in one place, but they shouldn't be a set and forget experience. It's important to stay in the loop with how these key metrics are moving.
+
+To keep you and your team up to date on how much progress you're making towards your metrics, you can [Subscribe to a Board](https://docs.mixpanel.com/docs/boards#board-subscriptions).
+
+All it takes is setting the schedule of how often you want to receive this information and selecting where you want to read it (email or Slack). Teams that are collectively informed on their data can stay on the same page, and using Subscribe to Boards can help them get there.
+
+![The Create a Subscription menu on a board, with email or Slack and a daily, weekly, or monthly schedule](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/board-subscription-menu.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=ee9337f6fff20cba4be04b7263608d83)
+
+You can also subscribe people outside of your team to continuously provide them a quick and meaningful insight into key metrics.
+
+**2024-03-11**
+
+## See what actions lead to retention with Behavioral Properties in Retention
+
+[Link to Demo](https://www.loom.com/share/dd4042654e6f46039d011a680fe93948)
+
+Now in Retention, we’ve made it possible to breakdown users by what they do, not just who they are. This unlocks the ability to find the actions you can influence that will increase the long term retention of a user finding value. At its core, Behavioral Properties in Retention allows you to:
+
+* Summarize user activity after the starting event, whether it is a count of events, or a summary of properties on those events.
+* Set that summary of activity in a timeframe, for example, the number of times a user does the specified activity within 7 days / 1 hour / 30 minutes of the starting event.
+* Uncover what activities within a certain timeframe correlate with the how often your users do the action you want them to do in the long term.
+
+A powerful use case for Behavioral Properties in Retention is finding the “aha” moment in your product, which describes the actions a new user does after signup that lead them to become an active user of your product. A classic example is Facebook’s “aha" moment, which was “adding 10 friends within 7 days results in a huge jump in daily active usage”.
+
+In our own example, you can dig into what actions a user does within 7 days after signup that lead them to watch more videos long term. The result we find is that the more channels they subscribe to, the more likely they are to retain. This insight can drive a strategy to create an experience that prompts users to subscribe to popular channels when they first signup.
+
+![A retention query broken down by Frequency per User, with a table of retention rates by times subscribed](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/retention-behavioral-breakdown.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=35bfdf000207c0e078d83bc34ca15940)
+
+**2024-03-07**
+
+## Compare against the best with the Benchmarks 2024 Report
+
+![A Board comparing company KPIs against 2024 benchmarks, including a MoM Growth card and growth reports](https://mintcdn.com/mixpanel-edb78807/75RViqPwRfiQUDDl/images/benchmarks-changelog.png?fit=max\&auto=format\&n=75RViqPwRfiQUDDl\&q=85\&s=6d4df4c93b187b3875d151e45d5395e0)
+
+Find out what good versus great performance looks like and put your own performance in perspective. Try out our new Company KPIs template to see how your key metrics in 2023 directly measure up to those of your peers. Simply click "New board", select "Use a Template", and pick the Company KPIs template - Benchmarks 2024 edition. After inputting your signup and value moment events, you'll see your last year's growth, retention, stickiness, and engagement metrics next to your industry's benchmarks. Use these to shape your product plans and visions for 2024. You can also download the [Benchmarks report](https://mixpanel.com/content/benchmarks-2026)to explore product benchmarks by industry. From layoffs in the Tech space, to a surge in mobile users in Gaming, to consumer trends in Ecommerce, 2023 performance varied greatly. We examined data from over 7,500 companies to understand what growth, retention, engagement, and marketing metrics looked like last year across six key industries.
+
+**2024-03-05**
+
+## Set your visualization to WTD/MTD/QTD/YTD
+
+Mixpanel now supports the ability to set the timeframe of your visualization by “X”-to-date:
+
+* Week to Date (WTD): The period from the beginning of the current week up to the present day.
+* Month to Date (MTD): The interval starting from the first day of the current month up until the current date.
+* Quarter to Date (QTD): The time span from the start of the current quarter (three-month period) to today.
+* Year to Date (YTD): The duration from the beginning of the current calendar year to the present day.
+
+![The XTD date menu with Week, Month, Quarter, and Year to Date options](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/xtd-date-menu.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=39345b7e1aef51950fb38591dca89574)
+
+Adjusting your visualizations to these time frames can be a useful way to align to the way you track progress in your business.
+
+You can select the start of the week and the start of the quarter in your project settings.
+
+![Project settings for choosing the start of the week and the start of the quarter](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/time-period-settings.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=4c4f6245d3522ff191410aa00c587f52)
+
+**2024-03-05**
+
+## Measure revenue drop-off at each funnel step
+
+[Link to Demo](https://www.loom.com/share/e041e17a02d4429b84304ba0ce1345dc)
+
+It’s always been possible to view a series of events through a funnel, but now, we’ve added the functionality to [sum a property](https://docs.mixpanel.com/docs/reports/funnels#property-sum) on those events and visualize those values through a funnel. This type of analysis sets the focus on the outcome of the funnel being completed, not just that the conversion rate of the funnel is high.
+
+The most exciting use case unlocked from being able to view the sum of a property moving through a funnel is what we call Revenue Conversion. This analysis can help answer the question: “a segment of users might all convert, but how much dollar value of items did they have at each step, at which steps was this money lost, and how much did they ultimately convert with?” ![changelog Image](https://mintcdn.com/mixpanel-edb78807/qosfcyvqREDownRB/images/changelog/revenueconversion_\(2\).png?fit=max\&auto=format\&n=qosfcyvqREDownRB\&q=85\&s=d8065214b6fbe7eee8c0e1482d21a1f6)
+
+A couple instances where Revenue Conversion analysis can be useful are:
+
+1. Can determine which page a user lands on (sale, men’s wear, etc) ends up with the most money spent at checkout. All pages might have similar conversion rate to purchase, but some might drive more revenue at checkout.
+2. Can shift marketing spend to the industry (Healthcare, Fintech, etc) that have the highest average revenue when they purchase.
+
+**2024-03-05**
+
+## Expanded Time To Convert functionality in Funnels
+
+[Link to Demo](https://www.loom.com/share/5150be7a7b194de0ac538ff85c35c3ce)
+
+Understanding how long it takes users to do actions or convert is key in building an efficient product that gets users to value fast, or, timing marketing strategies. We’ve improved this analysis by opening up new ways to answer questions on the time it takes users to complete a series of actions — this is made possible with our new expanded functionality of [TTC in Funnels](https://docs.mixpanel.com/docs/reports/funnels#time-to-convert).
+
+Now, you can measure the amount of time it takes a user to convert in **all of our aggregations** (Average, Median, Percentile, Min & Max) to learn whether the adjustments to a workflow are decreasing the friction it takes to get to a moment of value.
+
+* Who are the users that look the lowest amount of time to signup after viewing our new landing page?
+
+![Time to Convert menu with Average selected, charting average time to convert over months](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/funnel-average-time-convert.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=93129599704fad4d239d55df0c912f15)
+
+Can also bucket any of these funnel metrics by the Time To Convert on the whole funnel or a certain step.
+
+* How many users converted through our signup funnel based on how quickly they went from step 3 (Upload Media) to step 4 (Invite Friends)?
+
+![Funnel users bucketed by time to convert from Upload Media to Invite Friend](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/funnel-time-convert-buckets.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=526fd6fa76a545422ab8e81b0a87556c)
+
+Finally, you can decouple the time to convert metric from the time to convert breakdown based on a specific step in the funnel to understand which actions lead users to reach value faster.
+
+* Do prospects purchase faster when their time to convert from viewing a product to adding it to cart is quick?
+
+![Time to convert buckets for the product viewed to added step, with an overall average metric](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/funnel-time-convert-step.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=d93ec10fcde51aec1c70e4a1efe39886)
+
+**2024-03-05**
+
+## Segment users by their behaviors in Funnels
+
+[Link to Demo](https://www.loom.com/share/e6e9806db88b448bb82044033ac052cf)
+
+Now in Funnels, we’ve made it possible to breakdown users by what they do, not just who they are. This unlocks the ability to find the actions you can influence that will increase the likelihood of users converting through a funnel or completing a specific step.
+
+The core functionality of Behavioral Properties in Funnels is as follows:
+
+1. You can analyze how often one step of a funnel was done and how that contributes to overall conversion:
+
+* Insight: users who watch more videos subscribe to channels at a faster rate.
+* Result: when a user finishes a video, autoplay another similar video in an attempt to keep them watching more.
+
+![Funnel with an average time to convert metric broken down by how often users watched videos](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/funnel-video-frequency.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=6a81bb33ddb7d686b376db5315d4ed2f)
+
+2. It’s also possible to learn how actions outside of your funnel influence overall conversion or certain steps. We’ve built this workflow so that you don’t have to put arbitrary steps into your funnel:
+
+* Insight: for the users who completed the signup funnel, most of them read help docs over 10 times before doing so.
+* Result: make help docs more apparent at the beginning of the funnel.
+
+![Funnel measured by conversion rate and broken down by page view frequency per user](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/funnel-page-view-frequency.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=91af1f5afbfc6dc63cc7662f1573d2f3)
+
+3. The other unique functionality to Funnels Behavioral Properties is the ability to decouple the breakdown step from the metric step. This is useful to answer questions about whether the frequency of a step in a funnel influenced a different step:
+
+* Insight: users \*\*\*\*who complete step 1 (product view) to step 2 (add to cart) more often have a higher rate of converting from step 2 (add to cart) to step 3 (purchase).
+* Result: when a user adds an item to the cart, show them a pop up with other related items they might also want to add to cart.
+
+![Step 2 to 3 conversion rate broken down by how often users completed step 1 to 2](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/funnel-step-conversion-frequency.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=61ae7ecc6b3941a497089fc0ac1d917c)
+
+4. Use the *Aggregate Property per User* breakdown to segment metrics by things like time, cost, or “variety”.
+
+* Insight: Users who add a wider variety of brands to cart have a higher rate of purchase.
+* Result: Create Black Friday landing page to have an assortment of goods rather than focused on one specific category.
+
+![Breakdown by distinct count of brands in a cart, showing conversion rate for each count](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/funnel-brand-distinct-count.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=695f2434411cb5a2d0927955625414f2)
+
+5. Set a Behavioral Property as a filter to dig deep into a select group of users who are behaving a specific way in the funnel
+
+* Metric: Users that added at least five items to their cart before purchasing.
+* Result: Can grab their email and send them a note when there is an offer for another five items at a different date.
+
+![Funnel filtered to users who added at least five products, showing 234 users](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/funnel-behavioral-filter.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=927f82849d4c6ba99e4d8aeee509b08b)
+
+**2024-03-05**
+
+## Get alerted when product experiences break
+
+[Link to Demo](https://www.loom.com/share/0284fcd216c74397966996fbb558b053)
+
+We’ve expanded the amount of funnel metrics you can set an [Alert](https://docs.mixpanel.com/changelogs.md#2023-03-29) on so you can have full coverage into knowing whether your product is running smoothly:
+
+* Conversion Rate
+* Unique Converting Users
+* Total Conversions
+* Time to Convert
+* Sum of a property
+* The metrics above, but for specific step ranges in a funnel
+
+When your funnel metric is visualized as a line chart, it is also possible to use our [Anomaly Detection](https://docs.mixpanel.com/changelogs.md#2023-05-05) feature.
+
+**2024-02-27**
+
+## Track your ad performance metrics in less than 10 minutes
+
+Note: this is our latest offering for [Mixpanel Marketing Analytics](https://mixpanel.com/m/mixpanel-marketing-analytics/)
+
+Ad-performance metrics are key to help marketers adjust their marketing spend and create the most return on investment. On a daily basis, it’s important to measure ROAS, CPC, CPM and ad-spend — and now, Mixpanel has made it quick and easy to bring this data into Mixpanel.
+
+![Table report showing return on ad spend, revenue, and ad spend by UTM source](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/roas-by-source-table.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=afa80ee1f360a49ecd58e5be287d047a)
+
+Our solution was built based on two key market trends:
+
+1. The number of Ad platforms has grown, and marketers want to leverage these channels. Rarely do you advertise only on 2 platforms: Google and Meta.
+2. Warehouses have fast become the central location of housing all a company’s data. Considering this, ad-networks are making it easier to export ad performance data (spend, clicks, impressions) to the warehouse.
+
+In line with these trends, we’re launching the new Ad-Spend Warehouse Connector, which makes it easy to bring ad data from the warehouse and into Mixpanel. Our solution provides a simple setup experience to send data from all of your ad networks into Mixpanel, and it only takes a few minutes to do so.
+
+[Link to Demo](https://www.loom.com/share/69dbc98ffeca415aafb10ede7a52b925)
+
+**2024-02-13**
+
+## New Experience and Features in Funnels and Retention
+
+Mixpanel's funnels and retention reports are where you can see user behavior through a series of events. With our next set of changes, we are making funnels and retention reports more powerful, while making them easier to use and keeping our controls in a place consistent with insights.
+
+You can try the new funnels and retention experience in our demo projects, [here](https://mixpanel.com/project/3018488/view/3536632/app/funnels).
+
+## Funnels Report Changes
+
+[New Funnels Report Walkthrough](https://www.loom.com/share/7905e588beea48c5bc757ce8c43aae8b)
+
+Here is a quick summary of changes:
+
+* Funnels is getting revamped so that your funnel definition as well as the way you measure your funnel will be displayed in the query builder at all times.
+* You can explicitly define which steps of the funnel you are interested in.
+* More chart types are available across all different funnel metric measurements.
+* [Time to Convert is available as a measurement](https://docs.mixpanel.com/docs/reports/funnels/funnels-advanced.md#time-to-convert-measurement), if you are looking to see a trend or summary of your conversion times.
+* Time to Convert is available as a breakdown, if you are interested in seeing something like a distribution of conversions, by their conversion time.
+* Frequency per User is available as a breakdown.
+
+## Retention Report Changes
+
+[New Retention Report Walkthrough](https://www.loom.com/share/45ddc28851aa494ead99bccafe1f9a37)
+
+Here is a quick summary of changes:
+
+* Retention is getting updated so that your retention behavior definition as well as the way you measure your retention behavior will be displayed in the query builder at all times.
+* You can explicitly define which retention group you are interested in.
+
+## New Analysis Capabilities
+
+### Build and Visualize More Metrics, Faster
+
+[Funnels and Retention Reports: Build and Visualize Metrics Faster](https://www.loom.com/share/bee5153decf441c49d141f8b68f161e4)
+
+Insights, Funnels and Retention now all follow the same structure. In the query builder on the left, you can define the behavior you want to measure, as well as the way to measure it. Each query builder now has its own self contained definition of a [metric](https://docs.mixpanel.com/docs/reports#metrics). We’ll be leveraging this concept more in the future. More chart types are available across funnels and retention, allowing you to visualize funnel and retention metrics in more way than before.
+
+### See Revenue Drop off in Funnels
+
+[Revenue Funnel Drop-off for E-commerce Companies](https://www.loom.com/share/e041e17a02d4429b84304ba0ce1345dc)
+
+For e-commerce companies, the most important thing is their sales funnel. Seeing how many users convert is great, but the real end goal is seeing how many dollars converted. With revenue drop off, you can now see the revenue at each stage in the funnel, and not just the users. This helps identify which steps are seeing the most lost dollars and which segments are performing or not.
+
+### More Time to Convert Options
+
+[New Funnels Time to Convert Analysis Capabilities](https://www.loom.com/share/5150be7a7b194de0ac538ff85c35c3ce)
+
+See how your funnels are performing beyond just average time to convert over time, and median time to convert as a bar chart. We have added the ability to see median, average, P25, P75, P90, P99, min and max time to convert, using any visualization you’d like.
+
+You also have more power in [Time to Convert breakdowns](https://docs.mixpanel.com/docs/reports/funnels/funnels-advanced.md#time-to-convert-breakdown). You can choose the step range you would like the breakdown to apply to, while using a different step range for your measurement. This can allow you to see if converting quick on step 1 → 2 leads to higher conversion overall, and draw more insights from time to convert.
+
+### Alerts of Funnel Metrics
+
+[Link to Demo](https://www.loom.com/share/0284fcd216c74397966996fbb558b053)
+
+Alerts are much more powerful in funnels now. Instead of only being able to alert on conversion rate, you can now alert on any funnel metric, such as time to convert, or the number of conversions. You also get the power of anomaly detection, if you’d like us to detect when there’s something strange happening.
+
+### Behavioral Properties in Funnels
+
+[New Funnels Alerts Features](https://www.loom.com/share/e6e9806db88b448bb82044033ac052cf)
+
+You are no longer limited to only seeing the number of times a certain step was performed in a funnel. You can now choose any event, and see how that influences your funnel. This is especially useful if you have a set funnel definition, and you’re interested in how non-core actions might affect your conversion rate. You no longer have to add and remove steps in between your funnel to see how different events affect your funnel.
+
+You can also see how the properties of events done between funnel steps affects funnel conversion. For example, you can see how many different categories of items were viewed in a purchase funnel, which may be more telling than a raw count of items viewed.
+
+[See more about Frequency Per User in Funnels](https://docs.mixpanel.com/docs/reports/funnels/funnels-advanced.md#frequency-per-user).
+
+### Behavioral Properties in Retention
+
+[New Funnels Alerts Features](https://www.loom.com/share/dd4042654e6f46039d011a680fe93948)
+
+Have you wondered if doing certain actions affect retention? With the new Frequency per User and Aggregate Property per User options available in breakdowns, you can summarize user activity and see how it affects retention. Mixpanel will summarize activity after the starting event, whether it is a count of events, or a summary of properties on those events. You can answer questions like: how many song plays does it take after sign up before my retention is 50%? Being able to analyze what actions correlate with retention will give you new insight on how to improve your product.
+
+**2024-02-08**
+
+## Be notified of major shifts in data volume
+
+[Link to Demo](https://www.loom.com/share/eae9ce08b2e94104afe2f41b634d82ea)
+
+Our new governance setting makes it easier to get ahead of data issues in your overall Mixpanel project. With data volume monitoring, you can be notified via Slack or email whenever any tracked event unexpectedly spikes or drops in volume.
+
+Instead of getting asked about suspicious data, you can jump in and resolve issues before anyone notices or loses trust.
+
+This setting is available for all organizations on an enterprise plan. For more information, check out our [docs](https://docs.mixpanel.com/docs/data-governance/data-volume-monitoring.md).
+
+**2024-01-26**
+
+## Event Approval now supports new property detection
+
+Event Approval now supports notifications for new properties on existing events, in addition to notifications for newly tracked events. You can turn on new property detection in project settings. For more information, check out our [docs](https://docs.mixpanel.com/docs/data-governance/event-approval.md). Available for all enterprise plans today.
+
+**2024-01-17**
+
+## Easier to use Event & Property Menus
+
+[Link to Demo](https://www.loom.com/share/2ebb3ec708334fd69e27130cf6bfc3db)
+
+The Events Menu and Properties Menu is where you find the events and properties needed to craft your metrics, charts, or graphs. Mixpanel users spend a lot of time searching within these menus to find the right building blocks, so, we’ve made some adjustments to make the experience simpler and get you to value faster.
+
+## Event Menu
+
+An important feature we have available to organize your events is Tagging. In our old experience, it wasn’t clear as to where to find Tagged events. Now, Tags are easily discoverable on the left side of the menu. You can leverage Tagging to hone in on a set of behaviors you’re interested in analyzing (setup, mobile, payment, etc) and quickly find the events related to those behaviors.
+
+![Before and after of the event menu, which now has a tag sidebar and a search that filters by tag](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/event-menu-before-after.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=577c175a9fb06df32e5c6c39a644f163)
+
+## Property Menu
+
+Similar to tagging, we’ve categorized all of your properties on the left side of the Properties menu based on what they’re related to. For example, if you want to filter your metric by a property that’s on a user, you can simply click the User category and find all the related properties. A category you might not be familiar with is Computed - these will create a calculation of any property to frame your analysis in a unique way. The Computed Properties we have available today are:
+
+* Frequency per User: understand how often users did an action and correlate it to another action
+* Aggregate Property per User: understand the value of an action and correlating it to another action
+* Attributed by: understand which touchpoints in a user journey impacted conversion
+* Duration: find the time spent between two continuous events, like Page View
+
+![The property picker before and after the redesign, which adds categories and a Recents list](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/property-menu-redesign.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=0d07e200fdee338c5f2cd4d3ee38fee7)
+
+**2023-11-22**
+
+## Find the right data more easily with Event Context
+
+[Link to Demo](https://www.loom.com/share/f7e0cbde17d04c6eac858f3d7e69aacf?sid=ef579161-ad52-46f4-96e9-a5ad2c500dcf)
+
+You can now see rich context about an event, such as an image of the event, frequent users, reports that query it, or an owner for follow-up questions. With these contextual details, teams can build reports more quickly by trusting that they’re using the right event.
+
+Types of Event Context now available:
+
+* Embedded image of the event
+* Teammates that recently queried the event
+* Other reports that query the event
+* Event Owner, who you can contact for follow-up questions
+
+In addition to having easy access to this context via the query builder, you can also leverage Event Context throughout the product. You can filter the Discover page to see existing analyses about an event.
+
+Event Context is available for all customers on all plans.
+
+**2023-11-16**
+
+## Track your Web Analytics on one Board
+
+[Link to Demo](https://www.loom.com/share/a8940230695943ecb743dda421fef673)
+
+Our new Web Analytics Template gets you up and running with all your core website performance metrics in just a few seconds. You’ll be able to make informed decisions about what to highlight, improve, or remove from your site to build a more engaging & relevant user experience.
+
+Simply select your Page View event and Page Title property (note: these are automatically tracked if you implemented Mixpanel with the Javascript SDK) and you’ll get everything you need:
+
+* User Metrics: understand more about the users that visit your website (how many new users, how many returning users, where are they from, and more)
+* Session Metrics: track all the key session metrics (session start/end, bounce rate, average session duration, what source did they come from, and more)
+* Page Metrics: find which pages provide the most valuable and engaging content to users (page exits, average page views per user, and more)
+
+Checkout the Web Analytics Template for yourself on one of our demo datasets: [https://mixpanel.com/project/3018488/view/3536632/app/boards#id=6020908](https://mixpanel.com/project/3018488/view/3536632/app/boards#id=6020908)
+
+**2023-11-16**
+
+## Measure how long users view webpages
+
+[Link to Demo](https://www.loom.com/share/19461fe6014c48c3806721e735daac30?sid=3b6a69c3-3618-4300-8ce8-25d437ba32d4)
+
+Tracking the number of views your website pages get is a useful way to learn if users have landed on your page. But, it doesn’t tell the complete story of whether these users got value from their visit:
+
+* Your blog might have 100s of views, but how do you know if users are actually reading all the content?
+* Users are reaching your signup page, but are they moving through that experience quickly or getting stuck?
+* Two different pages are getting similar views, but one is converting more sales than the other - are users finding content more engaging on that page?
+
+The missing piece of the puzzle is understanding how long users visit your page, and to access this data **we’ve added a *Duration* property on your *Page View* event** that tracks your users’ “time spent on a page”.
+
+It takes no additional setup — *Duration* is auto-computed by calculating the time between *Page View* events.
+
+Checkout the video above to learn how you can answer questions like:
+
+* What blog content are our users finding the most engaging? (find the average time spent on blog pages)
+* Which pages are users not finding any value from? (find the pages that have an average visit time of less than 10 seconds)
+
+**2023-11-16**
+
+## Manage channel definitions with Channel Classifier
+
+[Link to Demo](https://www.loom.com/share/0e773e307f574f398e5a3609462cfa01)
+
+Breaking down your analysis by *Channels* is a useful way to answer key questions like:
+
+* which channels drive most of the traffic towards our website?
+* which channels send users that are more likely to make a purchase?
+
+There are many directions you can go with a simple breakdown of channels, and now, we’ve made it much faster to setup your *Channels* property.
+
+1. Add a new Breakdown and select “Create Custom”
+2. Select “Insert Example” in the next menu, and choose “Channel Classifier”
+3. Make any edits you need to channel definitions, change the title to “Channels”, and click save
+
+![Insights report where a custom Channel Classifier breakdown is added from an example](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/channel-classifier-breakdown.gif?s=277b0c5fe5755f6d0fa3924897f42674)
+
+This initial setup needs to happen once so that all members of your organization can access the *Channels* property.
+
+Our Channel Classifier definitions align with standard practices used in other tools, such as GA4. Most users will keep the out-of-the-box definitions we provide, but you can also add in new properties to a channel (ex. adding DuckDuckGo in to the “Search” channel), as well as tweak any definitions to your liking.
+
+[Visit our help doc](https://docs.mixpanel.com/docs/features/custom-properties.md#grouping-marketing-channels) for more information on how to group your marketing channels.
+
+**2023-11-09**
+
+## Save Formulas for reuse and metric standardization
+
+[Link to Demo](https://www.loom.com/share/8579c1ac4e2a4b06a0a12e4416b07918?sid=7a3ccce7-5513-455f-8397-fb1269c807f1)
+
+Sometimes your analysis calls for a calculated metric, meaning a metric that’s computed from existing metrics or data. An example would be Bounce Rate (Total Sessions less than 10s / Total Session Starts), where we are trying to calculate the percent of site visitors who left without reaching any value. In analytics tools, a typical workflow is to use a “formula” to create a metric like Bounce Rate, but there are some issues with that route:
+
+* Every time you need to calculate Bounce Rate in a new report, you have to create a formula from scratch
+* Other people in your organization don’t know how to define Bounce Rate, so they will figure out their own definition that might not fit the context of your business
+* There’s no way for the person in your organization that manages the analytics tool to set a standardized Bounce Rate metric that everyone can trust is accurate
+
+To solve these pain points, Mixpanel is introducing Saved Formulas, which allows you to save a Formula for reuse across your organization.
+
+After creating a new metric using a Formula, you can save it. This allows you and others to reuse it once you start a new analysis - no need to rebuild it from scratch. Simply navigate to Metric, click on Formulas, and you’ll find you Saved Formula.
+
+![Insights report where a formula is saved for reuse from the Metric menu](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/saved-formula-create.gif?s=2c9c4813644f63b2fb3ba4ad9162a9c5)
+
+You can also expand the Saved Formula to see the components that contribute to the calculation. Other tools might come with calculated metrics built in (like Bounce Rate), but you can’t see how they’re calculated or adjust the calculation to your use case.
+
+![Insights report where a saved formula is expanded to show the metrics it is built from](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/saved-formula-expand.gif?s=41cfcb32814a3ef02981b631206e5c4b)
+
+Once you have your Saved Formulas, your organization can trust them as standardized metrics. There’s no pressure for you and your team to have to figure out how to build this metric again and again, simply add it to the visualization just like you’d do any other event, metric, or cohort.
+
+[Visit our help doc](https://docs.mixpanel.com/docs/reports/insights.md#save-formulas-for-re-use) on Saved Formulas to learn more.
+
+**2023-11-07**
+
+## Databricks now supported with Warehouse Connectors
+
+[Link to Demo](https://www.loom.com/share/56a21b31e75342498317cbb6f31285eb?sid=5cd6c82c-87d4-48c3-9f19-1e44b8327923)
+
+Today, all customers can leverage Warehouse Connectors to import data via Databricks, in addition to Snowflake, BigQuery, and Redshift. You can set up recurring syncs from Databricks and ensure that Mixpanel is always in sync with your trusted data. You can import event, User, Group profile, and lookup table data.
+
+Navigate to Project Settings > Warehouse Sources to get started today. For more information, check out our [docs on Warehouse Connectors](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors).
+
+**2023-11-07**
+
+## Lookup Tables Import now supported with Warehouse Connectors
+
+Today, all customers can use Warehouse Connectors to import Lookup Tables from their warehouse. For a list of supported warehouses, check out this [list](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors). This capability allows you to periodically enrich Mixpanel with data from your source-of-truth.
+
+For more information, check out our [docs](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors#lookup-tables).
+
+**2023-11-02**
+
+## Count a Unique user towards one segment
+
+In the past, when breaking down an event counted by *Uniques*, you often came across this question: why is the sum of users in segments not equating the the overall uniques? In the below example, unique users is 1760, but sum of users in segments Chrome + Firefox + all others = 1900. Why don’t these numbers match?
+
+![Before and after: counting each user in only one segment makes segment totals match the overall unique count](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/unique-count-comparison.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=c5f99c300bd99e8057ccc8e93fcff93a)
+
+While there are 1,760 unique users who made a purchase, one of those unique users might make a purchase on two different browsers, and so the user gets counted in both the browsers (segments). The focus was on the segment, so you were looking at how many users were part of each segment.
+
+With this new feature addition, you can choose to associate a user to only one segment, either their first or last segment in the time interval. This way your sum of users across segments will total to the overall 1760. The focus with this counting type is on the user, so you are looking at how are these 1760 users distributed across the segment. This approach also reduces ambiguity and ensures that users aren't double-counted across multiple segments.
+
+How do you choose which approach to use?
+
+* If you are looking to answer questions focused on the segment - how many users watched Taylor Swift’s Movie or watched Squid Game, you want to count a user across every video they have watched. Choosing the count “per segment” option here
+* If you want to understand the "last value of" - what was the last item that my users purchased in the past seven days? You would select the "last time" option within Uniques to answer this question.
+* If you are looking to answer how your users are distributed across segments - I have 2000 users, how are they distributed across video category? Also, I’d like to consider their last watched category as their most recent preference to target them? Choose the count “last time” option here
+
+[Visit our help doc](https://docs.mixpanel.com/docs/features/computed-properties.md#attribution#what-does-attribution-on-unique-users-mean) for more information on how to leverage this new Uniques setting, and how it applies to [Attribution](https://docs.mixpanel.com/docs/features/computed-properties.md#attribution).
+
+**2023-10-20**
+
+## Iterate on existing reports faster than ever with a new workflow
+
+ß
+
+[Link to Demo](https://www.loom.com/share/9d992239e7ba498a99ae3442cd639b8d?sid=abff6216-3323-4811-9d67-bb31037d87c9)
+
+Our new report iteration workflow makes it easier to explore existing reports and save new iterations, through simplified duplication, clearer permissions, and better auto-naming. It’s now faster to build on existing work or go down exploratory deep-dives without losing your flow.
+
+An example streamlined workflow:
+
+* On an existing Board, you see a purchase conversion funnel filtered for United States in the last 60 days, and broken down by age group.
+* You want to examine what the funnel looks like when broken down by city instead of age group.
+* After changing the breakdown, the results look significant to track, so in 1 click you can save this iteration as a new saved report.
+* On the original Board, the new report iteration is automatically added to the bottom of the Board.
+
+This report iteration workflow is available for all customers. If you still wish to duplicate Boards as in the previously supported workflow, you can access the Duplicate button in the 3 dot menu in the top right.
+
+**2023-10-04**
+
+## Redshift now supported with Warehouse Connectors
+
+[Link to Demo](https://www.loom.com/share/76f4658dd850457e9634c706ee0d9430?sid=2cc72a2a-ca9b-406e-80d3-86500a29f48e)
+
+Today, all customers can leverage Warehouse Connectors to import data via Redshift, in addition to Snowflake and BigQuery. You can set up recurring syncs from Redshift and ensure that Mixpanel is always in sync with your trusted data. You can import event, User, and Group profile data.
+
+Navigate to Project Settings > Warehouse Sources to get started today. For more information, check out our [docs](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors) on setting up Redshift.
+
+**2023-09-25**
+
+## Plot Profile Metrics alongside other Metrics
+
+Profiles have always been a powerful tool to slice & dice your user-base to learn key insights about where your users are from, what browser they’re using, or any other property. The new functionality we’ve added to Profiles allows for more depth of analysis - specifically, you can compare these metrics alongside other events in the same view.
+
+In the past, Mixpanel was switched into a different “mode” in order to access Profile Metrics. While in this mode, you weren’t able to add other events or cohorts to your visualization, and you could not plot a Profile Metric as a trend (ex. line chart).
+
+![The previous Profiles mode in Insights, which blocked adding events or cohorts to the report](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/old-profile-mode.jpg?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=46092225b37ce8f2b8a2eb73b15fb81f)
+
+Now, Profile Metrics behave like any other Event, Cohort, or Formula metric. You add them to your visualization in the same spot, and can compare them in the same chart type and date range. Profile metrics can also be used in a Formula with other events.
+
+![Profile metrics added to an Insights report alongside event metrics, with a chart comparing both](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/profile-metric-insights.gif?s=4f34d0e6d1771ff8d676f1cb4b9c801c)
+
+**2023-09-25**
+
+## Workflow Improvements in Insights Report
+
+[Link to Demo](https://www.loom.com/share/f0d467f6b10247838f2edac6e8e4fca4)
+
+Recently, we worked on improving upon some of the core workflows you could do in our Insights report. Some of these changes added metric building functionality that open up new analysis possibilities, and some of these changes refreshed existing workflows to help Mixpanel become simpler to use - all in all, we’ve working hard to polish our existing workflows and setup Mixpanel’s design for long term success.
+
+**Improvements to the measurement menu**
+
+* The default measurement has changed from Total Events to Unique Users
+* Total Per User has been updated to Frequency Per User
+
+![Before and after of the Insights measurement menu, now defaulting to Unique Users](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/measurement-menu-before-after.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=e5b8b5b384999464cca522cc271ceea8)
+
+* DAU/WAU/MAU has moved under Unique Users (click on the “>” button)
+
+![The updated measurement menu, where DAU, WAU, and MAU sit under Unique Users](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/insights-unique-users-menu.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=92acd905e528493da2c0711a170a45cd)
+
+**Individual metrics can now be measured as Rolling or Cumulative**
+
+* Metrics can be measure to Rolling or Cumulative in the “Advanced” menu, which means it’s now possible to compare a rolling/cumulative metric with metrics using a different count
+* You can also set a Formula to be Rolling or Cumulative
+* This allows for comparisons that aren’t bottle necked by needing all metrics to be Rolling or Cumulative, for example, you can set a “target metric” in the same analysis as multiple cumulative metrics to visualize how long it will take for a trend to reach a goal.
+
+![Three rolling-average metrics plotted with a fixed target line of 250 on one chart](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/rolling-cumulative-metrics.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=cb7b6b7e7e08709e90f5a1cc2ad7ac9c)
+
+**2023-09-19**
+
+## Focus on the right metrics with Hide/Unhide
+
+It’s now possible to hide or unhide events from your visualization so you can focus on the metrics that matter.
+
+For example, when you have two events and one formula, your formula metric might be difficult to analyze since it’s a significantly smaller number than the other events. By hiding the other events, your visualization can scale appropriately to view the formula properly.
+
+![Insights report with two metrics, where one is hidden to make the other easier to read](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/hide-unhide-metrics.gif?s=ad3cfd8f3f7ca81413a65a2c97b36965)
+
+**2023-09-19**
+
+## Formulas now behave as metrics
+
+Formulas have forever been an integral part of Mixpanel to create new metrics (Bounce Rate, Conversion) from existing data — and now, we’ve improved the usability of Formulas to help you encounter less roadblocks and speed up your analysis workflow.
+
+In the past, Formulas behaved as their own entity in the query builder, and you had to create separate Formulas (A = Product Added, B = Purchase Completed) to resurface the original events in the visualization.
+
+![Previous Insights query builder with a separate Formulas section listing B/A, A, and B](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/old-formulas-section.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=e60b69096b488dc4ec50728461577090)
+
+Now, Formulas are added through the Metric button, and they behave like a metric. This means that the original events aren’t removed from the visualization when you add a Formula (note: you can hide the original metrics to focus on just the Formula).
+
+![Adding a formula through the Metric button so the original events stay in the chart](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/formula-as-metric.gif?s=45c8dacafcd2087e1a3937a999259b32)
+
+Since Formulas behave like a Metric, you can also reorder them without any adjustments and setup your ideal visualization.
+
+![Net Products Added formula listed with other metrics, which can be reordered like a metric](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/formula-reorder.gif?s=c85c7d92b216fb839a623f32249d930b)
+
+**2023-09-07**
+
+## Finding a template is easier than ever
+
+Templates are supposed to make your life easier, but we heard that figuring out how to access templates was confusing and difficult. So we’ve rolled out phase one of our plan to make finding templates easier, starting with when you click the New Board button.
+
+![The Boards Discover page, where the New Board option now leads to sample templates](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/boards-discover-templates.gif?s=1243f4e5853aae4cb0118e4a9b126b11)
+
+Instead of a greyed out button, you’re greeted with a nice tile welcoming you to the template world. From there, you can follow the same process as before: select your template and input your events. You can start building analyses more easily with a clear entry point into templates.
+
+Templates are available to all users on all plans and are designed for both new and power users alike. You can read more about templates in our [docs](https://docs.mixpanel.com/docs/boards/templates.md).
+
+**2023-09-07**
+
+## Automagically answer questions with Starter Board
+
+![Animation of a Starter Board filling in with active user reports by city and country](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/starter-board-animation.gif?s=900693d3ef5fedc3feb44c0ddedc6936)
+
+Now when creating a new project, you will be prompted to view your automatically generated 🌱Starter Board. You’ll be greeted by empty reports, but they won’t stay that way for long. Starter Board automatically populates when you connect data to the new project. This means that once data is flowing, you can get things going by answering key questions about your active users in seconds.
+
+Starter Board is available for all organizations on all plans. To see Starter Board in action, you can check out this [loom overview](https://www.loom.com/share/677846ecfe094d74bb174dcca43baa2c?sid=fefa476e-ea56-4a5e-ab04-159071d351bb).
+
+**2023-09-05**
+
+## Warehouse Connectors now supports importing Users & Groups
+
+You can now use Warehouse Connectors to import User and Group tables from your warehouse. With this capability, you can extend source-of-truth data about users and groups into Mixpanel for analysis.
+
+This importer leverages the same modal as the event importer so that there is one cohesive experience for event, user, and group data. We support importing user and group tables where properties are stored as columns or JSON objects. For more information, check out our [docs](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors).
+
+**2023-08-30**
+
+## Manage implementations more easily with event metadata
+
+[Link to Demo](https://www.loom.com/share/d68d2f2f213144d8817d414eddd88f46?sid=04b74494-7aea-4eb7-aeb3-943e41ac7ec3)
+
+Our latest data governance improvement makes it easier to investigate and fix data discrepancies, with peace of mind that you’re not disrupting your team’s workflows.
+
+You can now see event usage context in Lexicon, such as:
+
+* Who first queried an event?
+* When was it first tracked?
+* Which people queried it most recently? When?
+
+With this event metadata, data teams can not only sort events to identify your highest volume / least queried events, but also identify relevant stakeholders to confirm whether this event is still necessary.
+
+Less fear of disrupting the team, less time spent cleaning data.
+
+**2023-08-29**
+
+## Fluid, flexible organization with Boards on Boards
+
+You can now nest Boards within other Boards for more flexible, contextual organization of your analyses.
+
+Boards on Boards allows you to customize your workspace in whatever way that best suits how your company works. Rigid folders or spaces don’t account for the fact that people at modern organizations collaborate across teams, projects, or topics. Spend less time figuring out organizational hierarchy, and more time sharing ideas.
+
+Some ideas for how you can nest Boards:
+
+* Product Focus Area Boards on General Product Team Board
+* Feature Launch Boards on Enterprise Team Board
+* Landing Page Deep-dive Board on Growth Team Board, on Company Board
+
+The beauty of Boards on Boards is that you get the organizational benefit of folders with the rich functionality of Boards, such as contextual text or media cards.
+
+This setting available for all organizations on an enterprise plan. For more information, check out our [docs](https://docs.mixpanel.com/docs/boards/boards-on-boards.md).
+
+**2023-08-14**
+
+## Find what's impacting conversion with Attribution
+
+Your users will experience a multitude of touchpoints along their journey to a conversion moment like signup or purchase. But, how do you know which touchpoints are valuable - should you invest more budget in certain ads, or, are there certain banners on your website that get lots of clicks? With our long awaited Attribution feature, you can answer the million dollar question to make these critical decisions — which touchpoints contributed the most to conversion?
+
+Our multi-touch attribution models allow you to to assign fractional credit to each touchpoint in a user journey and find the highest performers. It’s also possible to compare how these models affect your conversion moment in one table.
+
+You can also adjust the Lookback Window of your Attribution calculation to take into account a shorter or longer period for users to reach a touchpoint. This can be useful when analyzing your marketing campaigns that have a longer lasting impact on customer decision making.
+
+![Breakdown "Attributed by UTM Source" with a 30 day lookback window applied to sign-ups](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/attribution-lookback-window.gif?s=75ace4f420cb9ed3c8aaa067f91f7eb7)
+
+We hope you enjoy Attribution, and stay tuned — we’ll soon be bringing this feature to both the Funnels and Retention reports.
+
+**2023-08-10**
+
+## Introducing Warehouse Connectors: Sync event data from Snowflake & BigQuery
+
+[Link to Demo](https://www.loom.com/share/04f4ea75310744cdab477e1b47684db3?sid=ae77291d-d61a-4f91-9be0-887206896b18)
+
+Today, all customers have access to Warehouse Connectors, which allows you to natively import data from Snowflake or BigQuery into Mixpanel. With this feature, you can set up recurring syncs from your data warehouse and ensure that Mixpanel is always in sync with your trusted data.
+
+This native connection not only simplifies event implementation by eliminating the need for engineering resources to manually track events, but it also makes analyzing all types of company data in Mixpanel easier, providing a holistic view of your customers.
+
+For example, you can bring into Mixpanel:
+
+* **Application database tables**: Signups, Reports Created, Dashboards Created
+* **Salesforce data**: Opportunity Created, Account Created, Account Upsell
+* **Support data**: Ticket Created, Ticket Resolved
+* **Billing/Consumption data:** Invoice paid, subscription renewed
+* **Ad spend data:** Click-through rate, cost per click, Google Ads spend
+* **Clickstream data from Snowplow:** Views, clicks, etc.
+
+This lets you answer questions like:
+
+* What is the % of sales opportunities do we win? What is the average deal size in North America?
+* Which campaigns account for the most revenue? What is the breakdown of the ARR of customers that use this feature?
+* What is our average time to resolve a ticket?
+
+Navigate to Project Settings > Warehouse Sources to get started today. For more information, check out our docs on [Warehouse Connectors](https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors).
+
+**2023-08-02**
+
+## Troubleshoot better with a new design for Boards without data
+
+We’re excited to announce that we have released a new design for Boards without data. Now when a report can’t populate, it will display one of two states: a faded out sample report or a “no data” status.
+
+![Board with reports showing a faded sample state and "Selections needed" prompts when there is no data](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/board-empty-state.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=f7a095fcf88d31aa2a1f71e8498bb088)
+
+* Charts that show "no data" occur when an event has been tracked in the last 30 days, but a selected filter or date range result in no data for the report.
+* If the report is configured with an event that hasn't been tracked in past 30 days or has never existed, the faded sample report will appear.
+
+For example: you are an ecommerce company with a new Start Subscription event and you'd like to make a report to track subscriptions over time.
+
+* If you set up a report before this event starts being tracked, the report you create will show a faded out sample report like above.
+* As data starts flowing, the report will populate as expected.
+* If you set the date range on the report to a day where no one signed up for a subscription, the report will show “no data” because there were no subscription events tracked that day.
+
+This change is designed to make the experiences of creating a new Board and moving a Board to a new project easier to navigate and understand. Nothing needs to be done to experience this new state - it is live for all users on all plans.
+
+**2023-07-27**
+
+## You can now move Boards between projects with Move
+
+Introducing Move, a powerful new feature that allows you to move Boards from one project to another, or one organization to another. Simply hover over the menu icon in the top right corner and mouse over “Move to” to move a Board to a new project. This feature is available on all plan types at no additional charge. Permissions for this feature are managed by group admins, who have the ability to allow moving Boards between projects, or even organizations. It's important to note that if you would like a version of the Board to stay in the parent project, duplicate it and move the new duplicate Board. Moving boards from projects based in the US -> EU as well as EU -> US is unavailable at this time.
+
+![Animation of moving a Board to another project from the Board's menu.](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/move-board-demo.gif?s=80b1fb75eeede29cc8e3777f72366843)
+
+For example:
+
+1. An organization has Project A and Project B that support different products and teams within the organization.
+2. Team A has some fantastic Boards that have been well received by leadership and executives.
+3. Team B would like to replicate these reports without having to build them all from scratch.
+
+This is where Move comes in. With the right permissions, Team A can move copies of their Boards to Team B’s project, allowing Team B to fill in their events and be up and running quickly, saving everyone time and energy.
+
+Coming soon: moving Boards to and from demo projects, saving you even more time.
+
+**2023-06-16**
+
+## Discover purchase behaviors with Cart Analysis
+
+For ecommerce companies, understanding the purchase behavior of your users is vital when creating any revenue-driving strategy — whether that’s through website changes, marketing tactics, or product offerings. That’s why we built Cart Analysis to allow you to surface details about the items in your user’s cart (brand, category, price, etc) at different moments in their purchase journey (viewed product, added to cart, purchased). This is made possible by being able to look at any sub-property within a list of objects.
+
+![A cart list property in an event payload on the left, used as a filter in an Insights query on the right](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/changelog/cart-list-filter.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=f1d838d1549bd3e8ec2fbbd431ecfe74)
+
+An example question you can ask in Mixpanel with the power of Cart Analysis might be “how many cart checkouts with a total of over \$75 have a sneaker product as an item?”
+
+A key feature we used to create the above visualization was the "Sum" computed property, which select a numeric property contained within the objects of the list and sums those values together (in this case, price). The other computed properties available with Cart Analysis are:
+
+* **Size**: Buckets carts by the number of items they contain.
+* **Distinct Count**: Count the number of carts that contain a specific brand or category.
+
+Getting the answer to this question can help inform a product offering strategy, like if you wanted to consider offering discounts or incentives for customers who purchase sneakers along with other products to encourage cart values over \$75.
+
+If you want to learn more about how Cart Analysis can upgrade your ecommerce analytics, read our help doc on the [List of Objects data type](https://docs.mixpanel.com/docs/data-structure/property-reference/data-type.md#list-of-objects), the [analysis unlocked with List of Objects](https://docs.mixpanel.com/docs/data-structure/property-reference/data-type.md#list-of-objects-property-support) , and watch the demo video below.
+
+[Link to Demo](https://www.loom.com/share/ff350b78206a4eb6948f86ed67e62ac3)
+
+**2023-06-07**
+
+## Correlate user actions to key outcomes with Behavioral Breakdowns
+
+[Link to Demo](https://www.loom.com/share/c0cc228cb4bc4e6c8ce25084178f8d30)
+
+Actions speak louder than demographics, especially when it comes to finding what behaviors lead users to key outcomes.
+
+That’s why we built Behavioral Breakdowns — a new way to segment users by what they do, not just who they are. Now, you have the ability to measure the correlation between a user's actions and their level of engagement, monetization, or other essential metrics.
+
+Here are a few examples of how you can leverage Behavioral Breakdowns to inform your approach in getting users to perform a key action:
+
+* When trying to get users to follow more accounts, you see that users who comment on 5 pieces of content within a week have a higher rate of following others. So, you make the comment button more accessible to decrease the friction it takes to comment.
+* To get more users signed up for your credit card, you target your emails to users that spend, on average, over \$100 every time they shop on your eCommerce store because that segment is more likely to apply for a credit card.
+
+**2023-06-06**
+
+## Learn how users engage with your marketing tactics
+
+![Bar chart of the top pages visited by a new user, from the web marketing analytics update](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/top-pages-new-user.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=edaa103dbb0fb18b2541fd9dd520e1c9)
+
+Your analysis is only as good as the data you capture, and we work hard to make it easy to setup the right data tracking to get you to insights quick and easy.
+
+That’s why we’ve updated our our [Mixpanel Javascript SDK](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript) to automatically collect:
+
+* UTM Tags (default: on) — automatically adds these parameters to all events:
+  * utm\_source: track the source where traffic is coming from, including a website or advertiser
+  * utm\_medium: track the advertising medium, including email and banner ads
+  * utm\_campaign: track the campaign name associated with the traffic
+  * utm\_content: track the specific link within in an ad that a user clicked
+  * utm\_term: track keywords associated with campaigns
+  * Initial UTM: tracks the first time a user reaches any of the above parameters Tracking UTM tags help fuel attribution analysis so you can understand which campaigns, ads, or content is contributing the most, or least, to conversion.
+* Page Views (default: off) —  auto-track page views to build metrics like:
+  1. Total Views: identify top performing pages to learn what content your users like best
+  2. Bounce Rate: percentage of visitors who leave your website within 10s of viewing it
+  3. Conversion Rate: percentage of visitors who complete a key action after visiting a page. Tracking the performance of your pages is the main way to understand if your website is driving value to your users and business. If you want to get started with web analytics, turning on auto-tracking pages can help you get started.
+
+**2023-06-06**
+
+## Track key ad metrics
+
+![Table of ad sources with clicks, impressions, cost per click, and ad spend metrics](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/ad-spend-table.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=7215b0a21f3bca6aaa9e75ade6de3b2b)
+
+It’s easier than ever to start sending ad network data to Mixpanel with our [how-to guide](https://docs.mixpanel.com/docs/tracking-methods/integrations/ad-spend.md).
+
+We walk you through every step of implementation so you can start analyzing your ad data in no time and monitor key ad performance metrics like (CPC) cost-per-click, (CPM) cost-per-impression and (CTR) click-through-rate. It’s a one time setup for a lifetime of tracking ad metrics.
+
+It’s vital to understand whether your digital advertising is worth the money, and these metrics help inform whether your ads are driving return on investment so you can get informed on where to adjust ad spend to maximize results.
+
+Here are a few ways you can leverage ad performance metrics:
+
+* Compare campaigns and how they affect cost-per-click to borrow strategies from well performing campaigns into poor performing campaigns
+* Track the return-on-ad-spend across all ads to determine what channels need an increase in investment
+* Compare different versions of an ad and compare which one has the higher click-through-rate to learn what copy, imagery, or other aspects resonate most with your audience
+
+**2023-06-01**
+
+## Vet new events and ensure data trust with Event Approval
+
+[Link to Demo](https://www.loom.com/share/afa48331dd3f44deb3f4e63327bf2389)
+
+Our new data governance setting ensures that only trustworthy data is surfaced to your team. Event Approval allows you to hide newly tracked events by default, and notify admins of these new events.
+
+With Event Approval, you can:
+
+1. Provide a “stamp of approval” by making an event visible
+2. Let an event continue to be hidden if you’re unsure if it was implemented correctly
+3. Delete events that are mistakes
+
+This setting available for all organizations on an enterprise plan.
+
+**2023-05-05**
+
+## Get ahead of issues with Anomaly Detection and Root Cause Analysis
+
+[Anomaly Detection Demo](https://www.loom.com/share/572a0f59d22e43069ba0c3bc1b4210f4)
+
+[Root Cause Analysis Demo](https://www.loom.com/share/53fd92c89b394e0c92324a4515e88443)
+
+Introducing Anomaly Detection and Root Cause Analysis, two new features to help you save time staying on top of metrics and getting ahead of potential issues in your product, data, or company.
+
+In addition to [Custom Alerts](https://help.mixpanel.com/docs/features/alerts) where you can manually set a threshold for alerting, you can now use Anomaly Detection to be automatically alerted in Slack or email when your data falls outside an expected range. We use a robust open-source tool [Prophet](https://facebook.github.io/prophet/) to forecast your time series data and determine whether the data point falls outside of your selected confidence interval.
+
+With any fired alert, you can create a Root Cause Analysis in one click that will automatically generate a Board with 12 reports broken down by popular properties of the event. This Board helps you quickly investigate potential causes of the metric change, and each alert is tethered to one Root Cause Analysis so you aren’t duplicating work if you see that others already diagnosed the issue.
+
+Ways you can catch and diagnose regressions faster with Mixpanel:
+
+* Alerted in #marketing Slack channel of a major drop in traffic for a key content landing page. From the Root Cause Analysis, see from last touch breakdown that there’s an issue in a paid ad campaign no longer driving traffic.
+* Alerted via email of a major drop in your team’s recent feature launch engagement. From the Root Cause Analysis, see from browser breakdown that there’s a severe drop-off for Safari due to a new bug.
+* Alerted in #engineering Slack channel of a major drop in DAU. From the Root Cause Analysis, see that the drop is driven by users in APAC, coinciding with holiday of Lunar New Year.
+
+With Anomaly Detection and Root Cause Analysis, you can stay on top of metrics and get your team moving quickly to a solution, without all the manual labor.
+
+**2023-04-14**
+
+## Explore analysis better with Discover
+
+Our new Discover feature makes it easier to explore popular analyses to springboard your own work. The Discover page automatically surfaces top analyses and creators and provides more search controls to filter reports & Boards.
+
+[Link to Demo](https://www.loom.com/share/5353fc9abb624e2685d787f43b003dc2)
+
+Here are a few ways to use Discover:
+
+* Find existing analyses: filter searches by the teammate or object type (Board, Insights, Flows, etc.). Build off someone’s previous work instead of redoing an analysis.
+* Onboard new teammates: new people can quickly get their bearings by discovering the most popular analyses, or by exploring what top builders in the organization are measuring.
+* Get inspired: browse what your teammates measure or how they organize their Boards, and be inspired to create similar high-quality analyses
+
+**2023-04-06**
+
+## Compare metrics side-by-side in one table
+
+With Mixpanel’s revamped Tables report, you can compare your key metrics side-by-side to understand how your segments are performing.
+
+[Link to Demo](https://www.loom.com/share/f3e4791604fb48f9bfad4bee2021decf)
+
+Tables are often the best visualization to process a lot of data at once — so, we made sure to include controls that can quickly get you to the most readable layout, fast:
+
+* Focus on the performance of a specific metric by 1) selecting a metric to sort your segments by, and 2) specifying it as ascending or descending order.
+* Treat each data point as its own row in Ungrouped View, or preserve the hierarchy of your breakdowns in Grouped View.
+* Control how many segments are displayed, so you can focus on the most relevant data.
+
+This unique flexibility of our Tables allow you to spend less time setting up your visualization and get to your takeaway quicker.
+
+Here are a few ways you can leverage our new Tables:
+
+* As a product manager, you can consider offering localized content that is tailored to the needs of users in specific countries and cities that are not performing well.
+
+![image](https://user-images.githubusercontent.com/2077899/233897155-abf1ba47-a39e-4b1b-9997-a5623e349140.png)
+
+* As a growth marketer, you can compare how an increase in marketing spend since last month has effected the key metrics across marketing channels.
+
+![image](https://user-images.githubusercontent.com/2077899/233897168-56a31677-ae64-4e91-b9d8-9e6e5bc8a355.png)
+
+* As a product manager in e-commerce, you can determine what product you no longer want to sell by surfacing which items have the worst performing conversion.
+
+![image](https://user-images.githubusercontent.com/2077899/233897180-8f336ee6-a336-4827-b5e8-9040e9ef95b2.png)
+
+**2023-03-29**
+
+## Easily create and manage Custom Alerts
+
+We’ve revamped Custom Alerts to make it easier for you to notify your team when a metric significantly changes.
+
+[Link to Demo](https://www.loom.com/share/2feb00896e90458e8d085495a2e62f14)
+
+With just one click, you can set up Slack or email alerts for:
+
+* When an important metric reaches a target, such as if "sign-ups" in "Japan" reaches 1000
+* Monitoring unexpected behavior (or potentially faulty data), such as when any event in any segment changes by more than 25%
+
+As a bonus, we’ve also improved admin controls so that you can better organize your workspace through bulk deletion and clearer invalid alert symbols.
+
+**2023-03-28**
+
+## Explore new questions with Custom Buckets
+
+Introducing **Custom Buckets**, a super simple way to group existing breakdowns to form meaningful segments. This added power can help you explore new, complex questions about your product usage by slicing & dicing like never before - all on the fly in an easy-to-use interface. Here are a few types of analysis you can build with Custom Buckets:
+
+**Age Cohorts:** Group an age breakdown to determine how a new feature has affected a key usage metric for different generations (Gen Z = ages 18-26, Millennial = ages 27-41) since last month.
+
+![Age breakdown before and after applying a custom bucket that groups ages 18-26 and 27-41](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/custom-buckets-age.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=78f29f07d5d6d0aa0c5954d285f96397)
+
+**Channel Source:** Group all social channel segments into a single value (Social Media Channels = Facebook + Instagram + Twitter) to determine if your investment in social is driving signups.
+
+![Campaign source breakdown before and after a custom bucket groups social channels into one value](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/custom-buckets-channel.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=e2204ec3cbf4093b858b8ab37439fd64)
+
+**2023-02-28**
+
+## Calculate retention based on a calendar interval
+
+Our new Calendar Retention setting allows our users to define retention on their own terms - now, you can switch your retention calculations from a rolling time window to calendar interval in just one click. Whether you want to align your retention data to internal records or other analysis tools, you can now create a reliable retention analysis that you and your team can trust to be accurate with your business’s needs.
+
+You might enjoy Calendar Retention if:
+
+* Your app or service has one engagement a day, so you want to capture the daily sessions that fall outside of the 24-hour window but occur on the next calendar day.
+* There’s a marketing campaign running week-to-week, so you can scale weekly marketing spend based on calendar week retention increasing or decreasing.
+* You need to align your retention metric to a monthly or quarterly calendar interval when sharing out retention performance to investors.
+
+Please checkout our help document if you would like to learn more on how to use Calendar Retention.
+
+![Retention criteria set to On or after each Calendar Day, with the Group by Date toggle turned on](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/calendar-retention-setting.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=f8d1ada28db124a54f22139bfe8c31d6)
+
+**2023-01-31**
+
+## Embed Mixpanel in Figma, Notion, Coda, and more
+
+![Mixpanel Board embedded in a Figma-style page alongside OKR status notes and collaborator cursors](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/embed-mixpanel-figma.gif?s=8e5462e06348251bc8cfc1f14409434b)
+
+You can now embed Mixpanel across your favorite product tools like Figma, Notion, Coda, Jira, and more. Specifically, Mixpanel Boards and reports can be embedded in any third party tool that supports embedding, unlocking integrations with many apps at no additional cost.
+
+A few ideas to get started on collaborating with data:
+
+Add OKRs to your team hub Embed success metrics in your PRDs Check in on metrics progress for your weekly syncs
+
+**2023-01-23**
+
+## View Users now available in Flows & more charts
+
+Back in March of 2022, we upgraded Mixpanel’s user insights analysis with View Users - a simple way to discover who’s contributing to a point on a chart or metric. Since then, Mixpanelers have leveraged this feature to learn more about their users who are driving product growth or stagnation.
+
+With so many people enjoying the power of View Users, we’re excited to bring this functionality to additional areas of Mixpanel:
+
+* **Flows report**
+* **Trends Chart** in Funnels, Retention, and Retention Frequency report
+* **Frequency Chart** in Funnels report
+* **Top Paths Chart** in Funnels report
+* **Time To Convert Chart** in Funnels report
+* **Metric Chart** in Insights and Funnels report
+* **Pie Chart** in Insights report
+
+![Flows report with the View users panel listing users who completed a step](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/view-users-flows.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=3b81d3d88c568ab55bc8587351aa8458)
+
+**2023-01-18**
+
+## Add your Insights Table to Boards
+
+If you’re a fan of visualizing data in table format, you can now save your table to a Board and preserve your analysis. To leverage this new capability, simply add a table to your Board or switch an existing Insights chart into its table format.
+
+![Board with a line chart next to an Insights table of metrics by browser, labeled New](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/insights-table-board.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=d42f88291124b87e2010f43a212c954b)
+
+## Other Updates
+
+URLs are meant to be short and sweet - now, sharing your Mixpanel analysis is super easy with shortened URLs supported on all reports and Boards.
+
+**2022-12-13**
+
+## Collaboration just got easier with Boards
+
+We’re excited to introduce Mixpanel Boards, a new collaborative workspace that replaces our existing dashboards. Unlike an inflexible dashboard that only shows product metrics, Boards empowers teams to share complete context, dig into the data, and make better product decisions together. **What's included in Boards:**
+
+* **Text cards:** Add text to share the reasoning behind tracking any metric (with support for rich text formatting!)
+* **Media cards:** Give more color with a screenshot or feature walkthrough with YouTube, Vimeo, or Loom, or just spice things up with great memes
+* **Adjustable card height and width:** Insert, drag, and resize cards to make your analyses more organized and readable
+* **Viewer transparency:** Hover over the top right corner to quickly see who has recently viewed your Board, so you can know your impact
+
+Check out more use cases for collaboration in our [blog](https://mixpanel.com/blog/boards-collaborate-cards-mixpanel-feature-update/).
+
+**2022-12-01**
+
+## Mixed Improvements in Mixpanel
+
+Perfecting Mixpanel’s workflows are a top priority for us, and that’s why our customers appreciate our best-in-class design when answering their everyday product questions. We take pride in focusing on the small, but vital incremental improvements that help Mixpanel become faster, more intuitive, and an overall joyous experience for our users.
+
+This month, we’re introducing our **Mixed Improvements**: updates that enhance Mixpanel’s workflows and upgrade your product analytics experience.
+
+**Query builder refinements**
+
+* Report tabs have been adjusted and color-coded to help you easily recognize where you are during an analysis.
+
+![Hovering the Insights report tab, which is color-coded, in the query builder](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/report-tab-colors.gif?s=85430d463c339bf1476f1002c802c339)
+
+* The query builder is much easier to scan, all thanks to the new way of adding event and cohort blocks via the header of each section.
+
+![Query builder section headers with plus buttons for adding events, formulas, filters, and breakdowns](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/query-builder-headers.gif?s=6d9142efc9c88467b7510ce8a168a0b7)
+
+* Query blocks feel super reactive with their new design that reflects all the possible states they can be in.
+
+![Count Total query block shown in its normal, hover, focus, and pressed states](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/query-block-states.jpeg?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=bb39ef4f7048a08415189b1763759c7c)
+
+* Headers, like **Event & Cohorts**, stick to the top so you don’t have to scroll back up to add other query blocks.
+
+![Query builder with the Events & Cohorts header staying at the top while the panel scrolls](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/sticky-query-headers.gif?s=7fb13a9fa764624a6581b9ca1181ad02)
+
+* We’ve added arrow controls for a quicker way to input your number of steps in Flows report.
+* Dragging and dropping query blocks that are partially populated (uncompleted) is now possible across the query builder.
+
+## Other updates
+
+* Flows report has been made even more intuitive - hover over a path to find the percent of users who performed that next step, and left-click on an event to pull up the action menu.
+
+![Flows report where hovering a path shows the percent of users who took that step](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/flows-path-hover.gif?s=bfeaefd0b40e30b0fb5129888ca507b6)
+
+* Dashboards feel quicker than ever now that loading times for report editing in a Dashboard have decreased considerably.
+* Build and rebuild your Dashboards faster than ever with supported Undo (⌘+Z) & Redo (Shift+⌘+Z).
+* Render optimizations to data tables have helped them feel snappier and scroll much smoother.
+* All dates in Mixpanel have been streamlined to one format, for example, *Thu Jul 14, 2022 7:00 AM*.
+
+**2022-11-07**
+
+## Accurate Event Ordering with Millisecond Precision
+
+Say hello to accurate event ordering with Millisecond Precision. Now, even if you have multiple events happening within the same second, Mixpanel has the power to decipher the exact sequence in which those events occurred.
+
+Check out any Flows report to view millisecond level of precision firsthand!
+
+**Before you can view events at Millisecond Precision, please make a note of two key points:**
+
+1. You need to update your SDK to ingest events with millisecond timestamps. All previous versions only track at second precision. The *minimum versions* that support *ms* time stamps are as follows:
+
+* Swift - 3.3.0
+* Obj-C - 4.2.0
+* Android - 6.3.0
+* Flutter - 1.6.0
+* React Native - 1.5.0
+* Unity - 3.3.0
+* Javascript - historical versions have already been tracking ms timestamp. No action is to be taken if using this SDK.
+
+> Note: If you are sending data into Mixpanel via a CDP or the DWH, no change is required at your end if you’re already tracking data at ms precision.
+
+2. Only forward-looking data will be tracked at ms precision. This means that once you update your SDK, it will take some time to accumulate data with ms precision before you can see it reflected in your analysis.
+
+**2022-11-03**
+
+## Sessions improvements and new functionality
+
+We’ve added two updates to session tracking in Mixpanel for more flexibility when defining your sessions and a simpler process to slice and dice this data. With Property Based Sessions and Sessions Properties, you can take advantage of a whole new way to analyze how users engage with your product:
+
+* **Property-Based Sessions:** have your own parameters that define a session? No worries - simply attach a Session ID property to your events, and Mixpanel will register all instances when a session starts and ends. Even if your sessions are complex — start from multiple events, have a max duration of 6 hours, and end after 30 minutes of inactivity — Property-Based Sessions can manage these parameters.
+* **Session Properties:** borrow any property from the events that define a Session Start or Session End to break down your user engagement data like never before.
+
+For example, you can now set the property “City” to your session events to compare how users across different cities start and end sessions as well as the duration of these sessions.
+
+**2022-07-08**
+
+## Reorient your view of charts and tables
+
+Mixpanel’s charts and tables both provide a unique way to view data and capture insights. But, sometimes you’re only in need of the table. Or, you need both the chart and table for a holistic analysis. That’s why we’ve introduced **Layout Controls** and **Visual Grouped** Sort to give you control over the orientation of your report.
+
+## Layout Controls
+
+![Retention report switching between chart focus, split view, and table focus using the layout buttons](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/layout-controls.gif?s=5eb129eacc92a7851748058226be49ea)
+
+We’ve added three buttons to give you control over the viewable area of your charts and tables:
+
+1. Chart Focus: expand your chart so it is the only focus
+2. Split View: split screen between both your chart and table
+3. Table Focus: hide the chart completely to view the full, un-collapsed table
+
+Now, you don’t have to scroll around trying to find the most relevant data view. Simply click your desired orientation and voila - the perfect view is automatically adjusted. Otherwise, you can drag the dividing handle to your preferred destination.
+
+## Visual Grouped Sort
+
+![Retention report table where rows are grouped by platform and gender for easier comparison](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/visual-grouped-sort.gif?s=a506353a4f4b83416a9b3b4977146780)
+
+Across all reports, data tables now include hierarchal structures that reduce repetitive information. This update makes it easier to group together the same metric so you can compare the results side-by-side. Checkout the before and after:
+
+### Before
+
+![Retention table before grouped sort, with platform and gender repeated on separate rows](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/grouped-sort-before.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=62736b8c4eb9e7e5471cd91b33bff95f)
+
+### After
+
+![Retention table after grouped sort, with platform values grouped over their gender rows](https://mintcdn.com/mixpanel-edb78807/QyTcttTNtoEYnjcn/images/grouped-sort-after.png?fit=max\&auto=format\&n=QyTcttTNtoEYnjcn\&q=85\&s=170bbb89732ee20f3292c63df9f4c1cb)
+
+**2022-07-01**
+
+## Uncover user insights with View Users
+
+Making sense of your data just got a whole lot easier. In just two clicks, you can now View Users contributing to any event, at any point in time, across Insights, Funnels, and Retention reports. Save this list as a cohort. Export it as a CSV. And just like that, you have the data to find groups of users experiencing friction or dig deeper into what specific users are driving feature adoption. You can expect View Users to help:
+
+**Learn what type of users are driving growth or stagnation:** Each user’s properties and recent activities are readily accessible in View Users. This makes uncovering user themes fast - plus, you don’t have to leave the context of your Mixpanel report for this deep level of exploration.
+
+**Take action on a group of users:** View Users also helps with turning discoveries into actionable next steps. For example, you can leverage the Export to CSV button to grab the emails of a specific user group and plug them into an email campaign. Then, save that same group as a cohort in order to track their product usage after you send an email.
+
+**2022-06-16**
+
+## Faster Workflows for Speedy Report Building
+
+Undo mistakes, shift query blocks and switch reports with lightning speed. Now, Mixpanel workflows are even faster with tools to quickly build, rebuild, and explore your reports.
+
+**Undo / Redo** We’ve added shortcuts to make iterating between changes in your analysis blazingly fast. Cmd + Z to undo; Cmd + Shift + Z to redo. Change filters, date ranges, line vs bar chart, and go back in one second to compare before and after, or fix the view. Speed is the only constant.
+
+**Drag & Drop Query Blocks**
+
+Save valuable time by dragging and dropping an existing query block into a different section. Want to change your breakdown by cities into a filter by those same cities? Click and drag your query block from the breakdown section, place it into the filter section, and voila - no need to recreate your queries, simply drag and drop existing ones.
+
+**Fluid Report Transitions**
+
+Realized you can find the answer to your question in a different report? No worries - Fluid Report Transitions preserves the parameters of your original question for quick, stress-free report switching. Start in Insights and switch into Funnels, then into Flows, and back to Insights all while keeping the events, filters, breakdowns and date ranges you set originally - zero rebuilding required.
+
+**2022-05-31**
+
+## Improved conversion analysis in Flows
+
+We’ve boosted Flows so you can better see which actions affect conversion. You can seamlessly switch from Funnels to Flows now, carrying over criteria like excluded steps, and you can break down paths by conversion & drop-off — all in a single, smooth visualization.
+
+[Read more here.](https://help.mixpanel.com/hc/en-us/articles/360057520772-Conversion-and-Drop-off-Flows)
+
+**2022-05-24**
+
+## Clarify context with more Lexicon support
+
+You can now use Lexicon descriptions for group profile properties, helping you add more context to your metrics. No more guesswork about what a property means.
+
+[Read more here](https://help.mixpanel.com/hc/en-us/articles/360001307806-Lexicon-Overview#adding-or-changing-descriptions).
+
+**2022-04-18**
+
+## Measure performance better with relative comparisons
+
+With our improved relative comparisons, you can now calculate & visualize metrics for specific segments relative to others. We’ve also enhanced time comparisons, adding visualizations like comparing percent change over baseline or plotting metrics like YoY.
+
+[Read more here.](https://help.mixpanel.com/hc/en-us/articles/4485419360916)
+
+**2022-03-29**
+
+## Tell a richer story with text on dashboards
+
+You can now add text to dashboards, making it easier to share the context behind your analysis or tell a compelling story around your data. Sometimes, a word is worth a thousand pictures.
